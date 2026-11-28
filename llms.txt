@@ -1,6 +1,6 @@
 # Immobilier Tunisie — annonces immobilières gratuites, 24 gouvernorats
 
-> 49 187 annonces immobilières en Tunisie au 28 novembre 2026 (28 024 à vendre, 21 163 à louer au mois) : appartements, maisons, villas, terrains, bureaux et locaux, par gouvernorat et par quartier, avec les prix médians calculés chaque jour. Gratuit, sans inscription. عقارات تونس.
+> 49 186 annonces immobilières en Tunisie au 28 novembre 2026 (28 024 à vendre, 21 162 à louer au mois) : appartements, maisons, villas, terrains, bureaux et locaux, par gouvernorat et par quartier, avec les prix médians calculés chaque jour. Gratuit, sans inscription. عقارات تونس.
 
 Site gratuit et indépendant, publié par Clicvia (https://clicvia.com/), le portail de services pratiques pour la Tunisie. Adresse : https://immobilier.clicvia.com/
 Langues : français (https://immobilier.clicvia.com/) et arabe (https://immobilier.clicvia.com/ar/). Mise à jour : chaque jour.
@@ -24,7 +24,7 @@ Langues : français (https://immobilier.clicvia.com/) et arabe (https://immobili
 - [Immobilier Médenine](https://immobilier.clicvia.com/medenine/) : 721 annonces (585 à vendre, 136 à louer). عقارات مدنين.
 - [Immobilier La Manouba](https://immobilier.clicvia.com/manouba/) : 666 annonces (539 à vendre, 127 à louer) ; appartement S+2 (prix médian) : 227 000 DT à l'achat, 850 DT par mois en location (non meublé). عقارات منوبة.
 - [Immobilier Monastir](https://immobilier.clicvia.com/monastir/) : 644 annonces (426 à vendre, 218 à louer) ; appartement S+2 (prix médian) : 222 000 DT à l'achat, 750 DT par mois en location (non meublé). عقارات المنستير.
-- [Immobilier Mahdia](https://immobilier.clicvia.com/mahdia/) : 540 annonces (295 à vendre, 245 à louer) ; appartement S+2 (prix médian) : 374 000 DT à l'achat, 800 DT par mois en location (non meublé). عقارات المهدية.
+- [Immobilier Mahdia](https://immobilier.clicvia.com/mahdia/) : 539 annonces (295 à vendre, 244 à louer) ; appartement S+2 (prix médian) : 374 000 DT à l'achat, 800 DT par mois en location (non meublé). عقارات المهدية.
 - [Immobilier Béja](https://immobilier.clicvia.com/beja/) : 226 annonces (209 à vendre, 17 à louer). عقارات باجة.
 - [Immobilier Zaghouan](https://immobilier.clicvia.com/zaghouan/) : 159 annonces (120 à vendre, 39 à louer). عقارات زغوان.
 - [Immobilier Gabès](https://immobilier.clicvia.com/gabes/) : 116 annonces (80 à vendre, 36 à louer). عقارات قابس.
@@ -69,7 +69,7 @@ Langues : français (https://immobilier.clicvia.com/) et arabe (https://immobili
 - [Immobilier Raoued (Ariana)](https://immobilier.clicvia.com/ariana/raoued/) : 428 annonces, prix du quartier et quartiers voisins.
 - [Immobilier El Manar (Tunis)](https://immobilier.clicvia.com/tunis/manar/) : 419 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Sfax Ville (Sfax)](https://immobilier.clicvia.com/sfax/sfax/) : 414 annonces, prix du quartier et quartiers voisins.
-- [Immobilier Mahdia (Mahdia)](https://immobilier.clicvia.com/mahdia/mahdia/) : 413 annonces, prix du quartier et quartiers voisins.
+- [Immobilier Mahdia (Mahdia)](https://immobilier.clicvia.com/mahdia/mahdia/) : 412 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Ezzahra (Ben Arous)](https://immobilier.clicvia.com/ben-arous/ezzahra/) : 410 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Cité El Ghazala (Ariana)](https://immobilier.clicvia.com/ariana/cite-el-ghazala/) : 368 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Gammarth Village (Tunis)](https://immobilier.clicvia.com/tunis/gammarth-village/) : 362 annonces, prix du quartier et quartiers voisins.

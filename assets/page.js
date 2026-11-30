@@ -899,10 +899,22 @@ window.commandePass = {
   effacer: function () { try { localStorage.removeItem(this.CLE); } catch (e) { /* navigation privée */ } },
   // lien WhatsApp de la preuve de paiement, pré-rempli avec le code (le client n'a rien à recopier)
   // nom : celui tapé dans le formulaire (gardé seulement pendant la visite, JAMAIS dans « pass-commande ») ; absent au retour sur la page
+  // 29/11/2026 (décision d'Ahmed) : « J'ai payé 49 DT, je joins la capture du paiement pour Immobilier Tunisie — code INV-… — Pass Investisseur
+  // (1 mois) — <nom>. » ; prix lu dans la formule (« … - 49 DT - … », valeur du formulaire) ; formule courte dans la langue de la page
+  FORMULES_WA: { "Pass Investisseur - 49 DT - 1 mois": ["Pass Investisseur (1 mois)", "باس المستثمر (شهر واحد)"],
+    "Pass Investisseur - 390 DT - 1 an": ["Pass Investisseur (1 an)", "باس المستثمر (سنة)"],
+    "Pass Propriétaire (vente) - 29 DT - 30 jours": ["Pass Propriétaire (vente, 30 jours)", "باس المالك (بيع، 30 يومًا)"],
+    "Pass Propriétaire (location) - 29 DT - 30 jours": ["Pass Propriétaire (location, 30 jours)", "باس المالك (كراء، 30 يومًا)"] },
   lienWa: function (code, formule, nom) {
     var ar = document.documentElement.lang === "ar";
-    var t = (ar ? "هذا وصل الدفع — Immobilier Tunisie — الرمز " : "Voici ma preuve de paiement — Immobilier Tunisie — code ") + code + (nom ? " — " + nom : "") + (formule ? " — " + formule : "");
-    return "https://wa.me/21624321390?text=" + encodeURIComponent(t);
+    var m = /(\d+) DT/.exec(formule || ""), prix = m ? Number(m[1]) : 0, r = prix % 100;
+    var dinars = r >= 3 && r <= 10 ? "دنانير" : r >= 11 ? "دينارًا" : "دينار";
+    var debut = prix ? (ar ? "دفعت " + prix + " " + dinars + "، وأرفق صورة الوصل لـImmobilier Tunisie" : "J'ai payé " + prix + " " + "DT, je joins la capture du paiement pour Immobilier Tunisie")
+                     : (ar ? "أرفق صورة الوصل لـImmobilier Tunisie" : "Je joins la capture du paiement pour Immobilier Tunisie");
+    var f = this.FORMULES_WA[formule], p = [debut, (ar ? "الرمز " : "code ") + code];
+    if (formule) p.push(f ? f[ar ? 1 : 0] : formule);
+    if (nom) p.push(nom);
+    return "https://wa.me/21624321390?text=" + encodeURIComponent(p.join(" — ") + ".");
   },
   // bloc « Dernière étape » (code en gros + explication + filet + « Nouvelle commande ») ; enAttente : retour sur la page plus tard
   html: function (code, formule, enAttente, idNouvelle) {
@@ -918,7 +930,8 @@ window.commandePass = {
       (this.EMAIL_AUTO ? " " + T2("Vous le recevez aussi par e-mail.", "يصلك أيضًا عبر البريد الإلكتروني.") : "") + "</p>" +
       '<ol class="pass-etapes"><li>' + T2("Payez le Pass ci-dessous (D17 ou IZI).", "ادفع الباس أدناه (D17 أو IZI).") + "</li><li>" +
       T2("Motif du paiement : votre code de commande.", "سبب الدفع: رقم طلبك.") + "</li><li>" +
-      T2("Envoyez la preuve par WhatsApp (bouton vert) : le Pass s’ouvre ici, le jour même.", "أرسل الوصل عبر واتساب (الزر الأخضر): يُفتح الباس هنا في نفس اليوم.") + "</li></ol>" +
+      T2("Envoyez la capture du reçu par WhatsApp (bouton vert « J'ai payé : envoyer la capture du reçu ») : le Pass s’ouvre ici, le jour même. Sans capture et sans paiement reçu, votre Pass n'est pas ouvert.",
+         "أرسل صورة الوصل عبر واتساب (الزر الأخضر «دفعت: أرسل صورة الوصل»): يُفتح الباس هنا في نفس اليوم. بدون صورة الوصل وبدون وصول الدفع، لا تُفتح باقتك.") + "</li></ol>" +
       '<p class="pass-filet">' + T2("Vous avez oublié le code dans le motif ? Ce n'est pas grave : envoyez quand même la preuve sur WhatsApp, nous retrouvons votre demande.",
         "نسيت الرمز في سبب الدفع؟ لا بأس: أرسل الوصل على واتساب وسنجد طلبك.") + "</p>" +
       '<p class="pass-nouvelle"><button type="button" class="pass-nouvelle-btn" id="' + idNouvelle + '">' + T2("Nouvelle commande", "طلب جديد") + "</button></p>";

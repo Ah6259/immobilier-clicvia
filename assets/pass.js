@@ -144,7 +144,7 @@
     boite.innerHTML = h;
     var wa = el("pass-preuve"), cw = window.commandePass ? window.commandePass.lire("INV-") : null;
     if (wa) wa.href = window.commandePass ? window.commandePass.lienWa(etat.code, cw && cw.code === etat.code ? cw.formule : "", nomDemande)
-                                          : "https://wa.me/21624321390?text=" + encodeURIComponent("Mon code Pass : " + etat.code);
+                                          : "https://wa.me/21624321390";
     var nv = el("pass-nouvelle");
     if (nv) nv.onclick = function () {   // « Nouvelle commande » : on oublie la commande en attente (pas un Pass payé : il n'a pas ce bouton)
       window.commandePass.effacer(); etat = null; codeDemande = null; vientDEnvoyer = false; nomDemande = "";

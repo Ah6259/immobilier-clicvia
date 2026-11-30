@@ -22,6 +22,8 @@
       // pas de bandeau ni de page « Dernière étape » du module : c'est le Pass qui les écrit (ids absents de la page)
       ids: { form: form.id, statut: form.id + "-statut", apres: form.id + "-sans-apres", attente: form.id + "-sans-attente", nouvelle: form.id + "-sans-nouvelle" },
       classeStatut: "achat-statut",
+      // le bouton « J'ai payé… » (#pass-preuve) est rempli par chaque Pass (commandePass.lienWa, message du module commun) : le module n'y touche pas
+      selecteurWa: "a.btn-wa[data-wa-module]",
       code: {
         fournir: function () { return o.code(); },
         format: /^(INV-[A-Z0-9]{4,8}|VEN-[A-Z0-9]{6})$/   // commande gardée : codes des DEUX Pass (même mémoire sur toutes les pages)
@@ -35,7 +37,8 @@
       // e-mail automatique en service : l'étiquette dit ce qu'on y reçoit (jamais avant : la promesse serait fausse)
       brancher: function (p) {
         var e = p.champ("email"), etq = e && e.id ? p.form.querySelector('label[for="' + e.id + '"]') : null;
-        if (cp.EMAIL_AUTO && etq) etq.appendChild(document.createTextNode(document.documentElement.lang === "ar" ? " (يصلك عليه رمزك وخطوات الدفع)" : " (vous y recevez votre code et les étapes du paiement)"));
+        // texte COMMUN du module (30/11/2026) : jamais écrit ici
+        if (cp.EMAIL_AUTO && etq) etq.appendChild(document.createTextNode(" " + window.PassCommun.texteCommun("promesseEmail", document.documentElement.lang === "ar" ? "ar" : "fr")));
       },
       formspree: function (d, c) {
         d.set("email", c.email);
@@ -45,5 +48,6 @@
       pourActiver: function (c) { return "code: " + c.code + " ; formule: " + c.formule + " ; nom: " + c.nom + " ; telephone: " + c.tel + " ; email: " + c.email; },
       derniereEtape: function (x) { o.fini(x.code, x.formule, x.nom); }
     });
+    if (cp.liensDeDepart) cp.liensDeDepart();     // bouton « J'ai payé… » avant toute commande : message commun sans code
   };
 })();

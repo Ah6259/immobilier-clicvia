@@ -905,36 +905,38 @@ window.commandePass = {
     "Pass Investisseur - 390 DT - 1 an": ["Pass Investisseur (1 an)", "باس المستثمر (سنة)"],
     "Pass Propriétaire (vente) - 29 DT - 30 jours": ["Pass Propriétaire (vente, 30 jours)", "باس المالك (بيع، 30 يومًا)"],
     "Pass Propriétaire (location) - 29 DT - 30 jours": ["Pass Propriétaire (location, 30 jours)", "باس المالك (كراء، 30 يومًا)"] },
+  // 30/11/2026 : le message vient du MODULE COMMUN (PassCommun.lienWaMessage : même texte sur tous les sites et dans l'e-mail) ;
+  // ici seulement ce qui est propre au site : nom du site, prix lu dans la formule, formule courte. Sans code : message « sans commande ».
   lienWa: function (code, formule, nom) {
-    var ar = document.documentElement.lang === "ar";
-    var m = /(\d+) DT/.exec(formule || ""), prix = m ? Number(m[1]) : 0, r = prix % 100;
-    var dinars = r >= 3 && r <= 10 ? "دنانير" : r >= 11 ? "دينارًا" : "دينار";
-    var debut = prix ? (ar ? "دفعت " + prix + " " + dinars + "، وأرفق صورة الوصل لـImmobilier Tunisie" : "J'ai payé " + prix + " " + "DT, je joins la capture du paiement pour Immobilier Tunisie")
-                     : (ar ? "أرفق صورة الوصل لـImmobilier Tunisie" : "Je joins la capture du paiement pour Immobilier Tunisie");
-    var f = this.FORMULES_WA[formule], p = [debut, (ar ? "الرمز " : "code ") + code];
-    if (formule) p.push(f ? f[ar ? 1 : 0] : formule);
-    if (nom) p.push(nom);
-    return "https://wa.me/21624321390?text=" + encodeURIComponent(p.join(" — ") + ".");
+    var ar = document.documentElement.lang === "ar", PCm = window.PassCommun;
+    if (!PCm || !PCm.lienWaMessage) return "https://wa.me/21624321390";
+    var m = /(\d+) DT/.exec(formule || ""), f = this.FORMULES_WA[formule];
+    return PCm.lienWaMessage({ langue: ar ? "ar" : "fr", site: "Immobilier Tunisie", prix: m ? Number(m[1]) : 0, code: code,
+                               formule: formule ? (f ? f[ar ? 1 : 0] : formule) : "", nom: nom });
+  },
+  // bouton « J'ai payé… » de la page, avant toute commande : message commun sans code (le Pass met ensuite celui avec le code)
+  liensDeDepart: function () {
+    var a = document.getElementById("pass-preuve");
+    if (a && !/\?text=/.test(a.getAttribute("href") || "")) a.setAttribute("href", this.lienWa("", "", ""));
   },
   // bloc « Dernière étape » (code en gros + explication + filet + « Nouvelle commande ») ; enAttente : retour sur la page plus tard
   html: function (code, formule, enAttente, idNouvelle) {
     var T2 = function (fr, ar) { return document.documentElement.lang === "ar" ? ar : fr; };
+    // textes COMMUNS du parcours d'achat (30/11/2026) : ceux du module commun (PassCommun.texteCommun), jamais écrits ici
+    var tc = function (cle) { return window.PassCommun ? window.PassCommun.texteCommun(cle, document.documentElement.lang === "ar" ? "ar" : "fr") : ""; };
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     return '<p class="pass-derniere">' + T2("Dernière étape : le paiement", "الخطوة الأخيرة: الدفع") + "</p>" +
       (enAttente ? '<p class="pass-titre pass-attente"><b>' + T2("Votre commande en attente : code ", "طلبك في الانتظار: الرمز ") + '<bdi dir="ltr">' + esc(code) + "</bdi>" +
                    (formule ? " — " + esc(formule) : "") + "</b><br>" + T2("En attente de votre paiement.", "في انتظار دفعتك.") + "</p>"
                  : '<p class="pass-titre"><b>' + T2("Votre code Pass est prêt", "رمز الباس جاهز") + "</b></p>") +
       '<p class="pass-code pass-code-gros"><bdi dir="ltr">' + esc(code) + "</bdi></p>" +
-      '<p class="pass-code-phrase">' + T2("C'est votre numéro de commande : écrivez-le dans le motif du paiement, il nous sert à reconnaître votre paiement.",
-        "هذا رقم طلبك: اكتبه في خانة سبب الدفع، يساعدنا على التعرّف على دفعتك.") +
-      (this.EMAIL_AUTO ? " " + T2("Vous le recevez aussi par e-mail.", "يصلك أيضًا عبر البريد الإلكتروني.") : "") + "</p>" +
+      '<p class="pass-code-phrase">' + tc("phraseCode") + (this.EMAIL_AUTO ? " " + tc("phraseEmail") : "") + "</p>" +
       '<ol class="pass-etapes"><li>' + T2("Payez le Pass ci-dessous (D17 ou IZI).", "ادفع الباس أدناه (D17 أو IZI).") + "</li><li>" +
       T2("Motif du paiement : votre code de commande.", "سبب الدفع: رقم طلبك.") + "</li><li>" +
-      T2("Envoyez la capture du reçu par WhatsApp (bouton vert « J'ai payé : envoyer la capture du reçu ») : le Pass s’ouvre ici, le jour même. Sans capture et sans paiement reçu, votre Pass n'est pas ouvert.",
-         "أرسل صورة الوصل عبر واتساب (الزر الأخضر «دفعت: أرسل صورة الوصل»): يُفتح الباس هنا في نفس اليوم. بدون صورة الوصل وبدون وصول الدفع، لا تُفتح باقتك.") + "</li></ol>" +
-      '<p class="pass-filet">' + T2("Vous avez oublié le code dans le motif ? Ce n'est pas grave : envoyez quand même la preuve sur WhatsApp, nous retrouvons votre demande.",
-        "نسيت الرمز في سبب الدفع؟ لا بأس: أرسل الوصل على واتساب وسنجد طلبك.") + "</p>" +
-      '<p class="pass-nouvelle"><button type="button" class="pass-nouvelle-btn" id="' + idNouvelle + '">' + T2("Nouvelle commande", "طلب جديد") + "</button></p>";
+      T2("Envoyez la capture du reçu par WhatsApp (bouton vert « " + tc("boutonPreuve") + " ») : le Pass s’ouvre ici, le jour même. ",
+         "أرسل صورة الوصل عبر واتساب (الزر الأخضر «" + tc("boutonPreuve") + "»): يُفتح الباس هنا في نفس اليوم. ") + tc("sansCapturePass") + "</li></ol>" +
+      '<p class="pass-filet">' + tc("filet") + "</p>" +
+      '<p class="pass-nouvelle"><button type="button" class="pass-nouvelle-btn" id="' + idNouvelle + '">' + tc("nouvelleCommande") + "</button></p>";
   }
 };
 

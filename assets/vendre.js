@@ -688,7 +688,7 @@
       if (a.ok && window.commandePass) window.commandePass.effacer();   // Pass activé : la commande gardée n'a plus lieu d'être
       if (a.ok || etat.debut || !window.commandePass) h += '<p class="pass-code">' + T2("Code", "الرمز") + ' : <b><bdi dir="ltr">' + esc(etat.code) + "</bdi></b></p>";
       var wa = el("pass-preuve");
-      if (wa) wa.href = window.commandePass ? window.commandePass.lienWa(etat.code, fcmd, nomDemande) : "https://wa.me/21624321390?text=" + encodeURIComponent("Mon code Pass : " + etat.code);
+      if (wa) wa.href = window.commandePass ? window.commandePass.lienWa(etat.code, fcmd, nomDemande) : "https://wa.me/21624321390";
     }
     b.innerHTML = h;
     var o = el("v-offert");

@@ -931,7 +931,7 @@ window.commandePass = {
                  : '<p class="pass-titre"><b>' + T2("Votre code Pass est prêt", "رمز الباس جاهز") + "</b></p>") +
       '<p class="pass-code pass-code-gros"><bdi dir="ltr">' + esc(code) + "</bdi></p>" +
       '<p class="pass-code-phrase">' + tc("phraseCode") + (this.EMAIL_AUTO ? " " + tc("phraseEmail") : "") + "</p>" +
-      '<ol class="pass-etapes"><li>' + T2("Payez le Pass ci-dessous (D17 ou IZI).", "ادفع الباس أدناه (D17 أو IZI).") + "</li><li>" +
+      '<ol class="pass-etapes"><li>' + T2("Payez le Pass ci-dessous (D17, izi, Flouci ou Wafacash).", "ادفع الباس أدناه (D17 أو izi أو Flouci أو Wafacash).") + "</li><li>" +
       T2("Motif du paiement : votre code de commande.", "سبب الدفع: رقم طلبك.") + "</li><li>" +
       T2("Envoyez la capture du reçu par WhatsApp (bouton vert « " + tc("boutonPreuve") + " ») : le Pass s’ouvre ici, le jour même. ",
          "أرسل صورة الوصل عبر واتساب (الزر الأخضر «" + tc("boutonPreuve") + "»): يُفتح الباس هنا في نفس اليوم. ") + tc("sansCapturePass") + "</li></ol>" +

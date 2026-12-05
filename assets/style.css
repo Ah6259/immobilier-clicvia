@@ -1768,3 +1768,12 @@ html[dir="rtl"] .aide-une{right:auto;left:-7px}
 .lien-comment a{display:inline-flex;align-items:center;min-height:44px}
 .tn-b text{font-size:10.5px;letter-spacing:-.2px}
 .tn-b:focus-visible circle{stroke:var(--encre);stroke-width:3}
+/* DESIGN.1 (§ 77, 05/12/2026, grille UI UX Pro Max, comme voiture.clicvia.com) : cibles d'au moins 24 px à toucher, sans rien déplacer :
+   liens du pied de page 44 px ; « Grande carte » 44 px (marge négative) ; « Pourquoi ? » et noms des gouvernorats de « Le marché en bref » :
+   zone invisible ::after au-dessus et au-dessous (aucun débordement sur les côtés). */
+.pied nav{gap:0 18px}
+.pied nav a{display:inline-flex;align-items:center;min-height:44px}
+.cp-zone-outils .cp-grande{padding-block:11px;margin-block:-11px}
+.an-ia-plus summary,.marche-liste a{position:relative}
+.an-ia-plus summary::after,.marche-liste a::after{content:"";position:absolute;inset:-7px 0}
+.marche-liste a{white-space:nowrap}   /* un nom de deux mots (« بن عروس ») ne se coupe plus sur deux lignes, posé sur ses voisins */

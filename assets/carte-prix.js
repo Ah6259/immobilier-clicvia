@@ -54,9 +54,13 @@
     [].forEach.call(document.querySelectorAll(".cp-btn[data-type]"), function (x) { x.classList.toggle("actif", x.getAttribute("data-type") === type); });
   }
   function nomType() { return { appartement: T("appartements", "شقق"), maison: T("maisons", "منازل"), terrain: T("terrains", "أراضٍ"), tout: T("tous types", "كل الأنواع") }[type]; }
-  function donnees() { var D = window.CARTE_PRIX || {}; return { q: D.q || (Array.isArray(D) ? D : []), g: D.g || [], d: D.d || [] }; }
+  function donnees() { var D = window.CARTE_PRIX || {}; return { q: D.q || (Array.isArray(D) ? D : []), g: D.g || [], d: D.d || [], s: D.s || [] }; }
   var NIV_DELEG = 9, NIV_QUARTIER = 12;     // zoom à partir duquel on voit les délégations, puis les quartiers
   function niveau() { var z = carte ? carte.getZoom() : 0; return z >= NIV_QUARTIER ? 3 : z >= NIV_DELEG && donnees().d.length ? 2 : 1; }
+  // SOUS-SECTEURS (10/12/2026, IMM.CARTE.DETAIL étape 2, « étape 2 oui » d'Ahmed, modèle SeLoger) : au zoom d'un quartier, de petits ronds
+  // pour ses sous-secteurs (« Les Berges du Lac 2 », « Hammamet Sud »…) dès 10 annonces sûres ; données D.s (donnees_sous_secteurs)
+  var NIV_SECTEUR = 13;
+  function secteurs() { return !!carte && carte.getZoom() >= NIV_SECTEUR && (window.CARTE_PRIX || {}).s && window.CARTE_PRIX.s.length > 0; }
 
   function dessiner() {
     var D = donnees(), f = champ(), pts = D.q.filter(aUnPrix);
@@ -209,19 +213,48 @@
         : L.circleMarker(x.p, { radius: Math.max(7, Math.min(18, 5 + Math.sqrt(n) * 1.6)), color: "#fff", weight: 2, fillColor: c, fillOpacity: 0.85 }))
         .bindPopup(h + fq[0]).bindTooltip(fq[1] && fq[0] && SURVOL ? fq[1] : bulle, fq[0] && SURVOL ? { className: "cp-info", direction: "top" } : undefined).addTo(couche);
     });
+    // petits ronds des sous-secteurs : même échelle de couleurs que les quartiers ; précision « bonne » (positions GPS, bord plein) ou
+    // « moyenne » (nom du secteur, bord pointillé) ; prix médian + plus bas / plus haut, achat et loyer à part (bouton Acheter / Louer)
+    var ss = secteurs() ? D.s.filter(aUnPrix) : [];
+    // rien qui se chevauche (grille de design, D7) : un petit rond trop près (< 26 px) d'une bulle de quartier ou d'un autre petit rond
+    // attend un zoom plus fort ; les plus fournis d'abord
+    var px = typeof carte.latLngToLayerPoint === "function" ? function (p) { return carte.latLngToLayerPoint(p); } : null;
+    var occupes = px ? pts.concat(sansPrix).map(function (x) { return px(x.p); }) : [];
+    ss = ss.sort(function (a, c) { return nombre(c) - nombre(a); }).filter(function (x) {
+      if (!px) return true;
+      var pt = px(x.p);
+      if (occupes.some(function (o) { return o.distanceTo(pt) < 26; })) return false;
+      occupes.push(pt); return true;
+    });
+    ss.forEach(function (x) {
+      var nom = esc(ar() ? (x.ar || "قطاع من " + x.qar) : x.fr), nomQ = esc(ar() && x.qar ? x.qar : x.qfr);
+      var k = f ? [f, (CHAMP[type][mode] || CHAMP[type].m2)[1], type] : principal(x);
+      var c = COULEURS[classe(x[k[0]], f ? b : (bt[k[0]] || b))] || COULEURS[2];
+      var prec = x.pr === "b" ? T("précision bonne (positions GPS)", "دقة جيدة (مواقع GPS)") : T("précision moyenne (nom du secteur)", "دقة متوسطة (اسم القطاع)");
+      var lignes = (f ? [k] : TOUT[mode].filter(function (t) { return x[t[0]]; })).map(function (t) {
+        var r = x["r" + t[0]] || [];
+        return "<br>" + T(NOM_1[t[2]][0], NOM_1[t[2]][1]) + " : <b>" + nb(x[t[0]]) + unite() + "</b> <small>(" + T("de ", "من ") + nb(r[0]) + T(" à ", " إلى ") +
+          nb(r[1]) + " · " + x[t[1]] + T(" annonces", " إعلانًا") + ")</small>";
+      }).join("");
+      var h = "<b>" + nom + "</b><br><small>" + T("Secteur du quartier ", "قطاع من حي ") + nomQ + " · " + prec + "</small>" + lignes +
+        '<br><a href="' + racine + x.g + "/" + x.q + '/#liste">' + T("Voir les annonces du quartier", "شاهد إعلانات الحي") + "</a>";
+      L.marker(x.p, { icon: L.divIcon({ className: "cp-q cp-s cp-qc" + COULEURS.indexOf(c) + (x.pr === "b" ? " cp-sb" : ""), html: "<span>" + court(x[k[1]]) + "</span>", iconSize: [22, 22] }), zIndexOffset: 400 })
+        .bindPopup(h).bindTooltip(nom + " · " + nb(x[k[0]]) + unite() + " · " + prec).addTo(couche);
+    });
     var lg = document.getElementById("cp-legende");
     if (lg && niv === 2) { lg.innerHTML = '<span class="cp-leg"><i class="cp-g"></i>' + legBleu() + '</span><span class="cp-unite">' +
       T("zoomez sur une délégation pour voir les prix de ses quartiers", "قرّب على معتمدية لرؤية أسعار أحيائها") + "</span>"; return; }
+    var legSect = ss.length ? '<span class="cp-leg"><i class="cp-s-leg"></i>' + T("petits ronds : sous-secteurs (au moins 10 annonces)", "دوائر صغيرة: قطاعات (10 إعلانات على الأقل)") + "</span>" : "";
     var legGris = sansPrix.length ? '<span class="cp-leg"><i class="cp-gris"></i>' + T("annonces, prix pas encore connu", "إعلانات، السعر غير معروف بعد") + "</span>" : "";
     if (lg && !pts.length) lg.innerHTML = '<span class="cp-unite">' + T("Pas encore assez d’annonces pour ce choix.", "لا توجد بعد إعلانات كافية لهذا الاختيار.") + "</span>";
     if (lg && pts.length && !f) lg.innerHTML = COULEURS.map(function (c, i) { return '<span class="cp-leg"><i class="cp-c' + i + '"></i></span>'; }).join("") +
       '<span class="cp-unite">' + T("du moins cher au plus cher, comparé aux quartiers du même type de bien ; touchez un rond pour les prix", "من الأرخص إلى الأغلى، مقارنة بأحياء نفس نوع العقار؛ المس دائرة للأسعار") +
-      '</span><span class="cp-leg"><i class="cp-g"></i>' + legBleu() + "</span>" + legGris;
+      '</span><span class="cp-leg"><i class="cp-g"></i>' + legBleu() + "</span>" + legGris + legSect;
     if (lg && pts.length && f) {
       var v = pts.map(function (x) { return x[f]; }), lim = [Math.min.apply(null, v)].concat(b).concat([Math.max.apply(null, v)]);
       lg.innerHTML = COULEURS.map(function (c, i) {
         return '<span class="cp-leg"><i class="cp-c' + i + '"></i>' + nb(lim[i]) + "–" + nb(lim[i + 1]) + "</span>";   // classes : la CSP refuse les styles écrits dans la page
-      }).join("") + '<span class="cp-unite">' + unite() + '</span><span class="cp-leg"><i class="cp-g"></i>' + legBleu() + "</span>" + legGris;
+      }).join("") + '<span class="cp-unite">' + unite() + '</span><span class="cp-leg"><i class="cp-g"></i>' + legBleu() + "</span>" + legGris + legSect;
     }
     entourer();
   }
@@ -325,8 +358,8 @@
     if (window.ResizeObserver) new ResizeObserver(recadrer).observe(zone); else window.addEventListener("resize", recadrer);
     dessiner();
     zoneDemarrer();
-    var dernierNiv = niveau();
-    carte.on("zoomend", function () { if (niveau() !== dernierNiv) { dernierNiv = niveau(); dessiner(); } });
+    var etat = function () { return niveau() + (secteurs() ? "s" + carte.getZoom() : ""); }, dernierNiv = etat();
+    carte.on("zoomend", function () { if (etat() !== dernierNiv) { dernierNiv = etat(); dessiner(); } });
   }
   // DESSINER MA ZONE (25/10/2026, Ahmed) : le visiteur trace un contour au doigt ou à la souris ; la liste ne garde que les annonces
   // dedans (filtre dans passe() d'app.js : liste, nombres des menus et ligne sous la carte = même calcul). Zone gardée dans l'adresse (?z=).

@@ -304,6 +304,9 @@ html[lang="ar"] .tampon{font-family:var(--arabe);letter-spacing:0}
 .avis-note{font-size:12.5px;color:var(--doux);margin:0}
 
 /* ---------------------------------------------------------------- pied de page */
+/* LANGUES.LIENS (10/12/2026) : lien lisible sans script vers la même page dans l'autre langue (robot/langues.py) */
+.autre-langue{margin:28px auto 0;text-align:center;font-size:14px}
+.autre-langue a{color:var(--terre-f);font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:10px 8px}
 .pied{margin-top:40px;background:#1A2328;color:#C9C2B8;font-size:14px}
 .pied .wrap{padding-top:30px;padding-bottom:30px}
 .pied-logo{display:flex;align-items:center;gap:9px;font-family:var(--titres);font-size:18px;color:#fff;margin-bottom:14px}
@@ -986,6 +989,8 @@ html[dir="rtl"] .avantage summary{padding:9px 12px 9px 34px}
 .leaflet-marker-icon.cp-deleg{font-size:11.5px;border-width:2px}
 .leaflet-marker-icon.cp-q{display:flex!important;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;font-size:11px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);text-shadow:0 0 2px rgba(0,0,0,.45)}
 .cp-q span{line-height:1;white-space:nowrap;letter-spacing:-.3px}
+.leaflet-marker-icon.cp-s{font-size:9px;border:2px dashed #fff;opacity:.95}.leaflet-marker-icon.cp-s.cp-sb{border-style:solid}
+.cp-s-leg{display:inline-block;width:10px;height:10px;border-radius:50%;background:#7FB33D;border:2px dashed currentColor;vertical-align:middle;margin-inline-end:4px}
 .cp-qc0{background:#2E7D4F}.cp-qc1{background:#7FB33D}.cp-qc2{background:#F2B33D}.cp-qc3{background:#E8793A}.cp-qc4{background:#C0392B}.cp-qgris{background:#98A2A8}
 .cp-leg i.cp-g{background:var(--bleu)}
 

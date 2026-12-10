@@ -88,7 +88,11 @@ jobs:
         run: |
           git config user.name "robot-immobilier"
           git config user.email "robot-immobilier@users.noreply.github.com"
-          git add donnees/lieux-auto.json journaux/ donnees-internes/archive-annonces.jsonl
+          git add donnees/lieux-auto.json journaux/
+          # § 84 (10/12/2026) : archive du modèle en un fichier par mois (donnees-internes/archive-annonces/, robot/archive.py) ;
+          # l'ancien fichier unique, effacé à la 1re écriture, aussi (sa suppression). « || true » : un chemin absent n'arrête rien
+          git add -A donnees-internes/archive-annonces 2>/dev/null || true
+          git add -A donnees-internes/archive-annonces.jsonl 2>/dev/null || true
           # IMM.DECOUPE (10/12/2026) : annonces découpées dans donnees/stock-annonces/ (l'ancien fichier unique, effacé, aussi : sa suppression)
           git add -A donnees/stock-annonces 2>/dev/null || true
           git add -A donnees/annonces.json 2>/dev/null || true

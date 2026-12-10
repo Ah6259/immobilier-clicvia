@@ -18,7 +18,7 @@ env:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 50   # 21/11/2026 : 7-13 min, coupé à 15 ; 02/12/2026 : 22-28 min, coupé 2 fois à 30 ; limite = 2 fois la durée (règle § 34)
+    timeout-minutes: 90   # 21/11/2026 : 7-13 min, coupé à 15 ; 02/12/2026 : 22-28 min, coupé 2 fois à 30 ; 10/12/2026 : 28-48 min, coupé à 50 ; limite = 2 fois la durée (règle § 34)
     steps:
       - uses: actions/checkout@v4
         with:

@@ -144,7 +144,7 @@ jobs:
             *) echo "GitHub ne répond pas ($code) : vérification du dépôt privé impossible cette fois, revue à la prochaine publication.";;
           esac
           python -c "import sys; sys.path.insert(0, 'moteur/tools'); import publier; f = publier.fuites('public'); print('ÉCHEC - fichiers interdits publiés : ' + ', '.join(f) if f else 'Partie publiée propre'); sys.exit(1 if f else 0)"
-          for chemin in donnees/annonces.json robot/collecter.py tools/publier.py journaux/maj.log donnees-internes/modele-complet.json; do
+          for chemin in donnees/annonces.json donnees/stock-annonces donnees/stock-annonces/index.json robot/collecter.py tools/publier.py journaux/maj.log donnees-internes/modele-complet.json; do
             [ -e "public/$chemin" ] && { echo "ÉCHEC - $chemin est dans la partie publique"; exit 1; }
           done
           echo "Audit après publication : OK"

@@ -82,13 +82,16 @@ jobs:
           SAUVER_PAR_SOURCE: "1"
       # 15/10/2026 (Ahmed : « assure-toi que les annonces soient enregistrées ») : deux relevés de 2 h perdus le même jour, parce qu'un
       # test du site avait échoué APRÈS la collecte. Les annonces lues sont maintenant enregistrées TOUT DE SUITE (seulement le fichier
-      # du robot, donnees/annonces.json : les pages et donnees/annonces.js, lus par les visiteurs, ne changent qu'après les tests).
+      # du robot, donnees/stock-annonces/ (avant le 10/12/2026 donnees/annonces.json) : les pages et donnees/annonces.js, lus par les visiteurs, ne changent qu'après les tests).
       - name: Garder les annonces lues (même si une étape suivante échoue)
         if: steps.jour.outputs.oui == '1' && steps.collecte.outcome == 'success'
         run: |
           git config user.name "robot-immobilier"
           git config user.email "robot-immobilier@users.noreply.github.com"
-          git add donnees/annonces.json donnees/lieux-auto.json journaux/ donnees-internes/archive-annonces.jsonl
+          git add donnees/lieux-auto.json journaux/ donnees-internes/archive-annonces.jsonl
+          # IMM.DECOUPE (10/12/2026) : annonces découpées dans donnees/stock-annonces/ (l'ancien fichier unique, effacé, aussi : sa suppression)
+          git add -A donnees/stock-annonces 2>/dev/null || true
+          git add -A donnees/annonces.json 2>/dev/null || true
           git add donnees/agences.json donnees/agences-decouvertes.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "Annonces lues le $(date +%d/%m/%Y) (avant les pages)"

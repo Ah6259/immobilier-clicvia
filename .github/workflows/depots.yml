@@ -2,7 +2,7 @@
 # le code privé avec la clé CLE_MOTEUR, garde son journal détaillé DANS le dépôt privé (journaux/), puis demande la publication.
 # Robot LÉGER des annonces déposées sur notre formulaire — tourne sur GitHub, sans PC.
 # Toutes les 2 h de 8h à 22h (heure de Tunis) : lit SEULEMENT l'onglet « public » de la feuille des réponses
-# (robot/sources/depot.py ; les autres sources ne sont pas relues, leurs annonces restent celles de donnees/annonces.json),
+# (robot/sources/depot.py ; les autres sources ne sont pas relues, leurs annonces restent celles de donnees/stock-annonces/),
 # vérifie automatiquement, reconstruit les pages, teste, puis enregistre SEULEMENT si quelque chose a changé.
 # Journal : lignes « depot : refusé : raison » (sans nom ni numéro) et « ÉCHEC » si la feuille ne répond pas.
 name: depots
@@ -48,14 +48,17 @@ jobs:
           if git diff --quiet -- donnees/; then echo "oui=non" >> "$GITHUB_OUTPUT"; echo "Rien de nouveau : pas de reconstruction"; else echo "oui=oui" >> "$GITHUB_OUTPUT"; fi
       # 28/10/2026 : le travail du robot des liens (textes lus, fiches complétées, annonces disparues) était PERDU chaque fois qu'une
       # étape suivante échouait ou dépassait le temps (robot annulé depuis le 27/10 : 980 annonces Tecnocasa et 13 El Moustakbal restées
-      # sans texte, robot maj rouge). Comme maj.yml : le fichier du robot (donnees/annonces.json) est enregistré TOUT DE SUITE ; les pages
+      # sans texte, robot maj rouge). Comme maj.yml : le fichier du robot (donnees/stock-annonces/, ex-annonces.json) est enregistré TOUT DE SUITE ; les pages
       # et les données publiques (lues par les visiteurs) ne changent qu'après les tests.
       - name: Garder les liens vérifiés (même si une étape suivante échoue)
         if: steps.change.outputs.oui == 'oui'
         run: |
           git config user.name "robot-immobilier"
           git config user.email "robot-immobilier@users.noreply.github.com"
-          git add donnees/annonces.json journaux/depots.log
+          git add journaux/depots.log
+          # IMM.DECOUPE (10/12/2026) : annonces découpées dans donnees/stock-annonces/ (l'ancien fichier unique, effacé, aussi : sa suppression)
+          git add -A donnees/stock-annonces 2>/dev/null || true
+          git add -A donnees/annonces.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "Liens vérifiés le $(date +'%d/%m/%Y %Hh%M') (avant les pages)"
           for essai in 1 2 3 4; do

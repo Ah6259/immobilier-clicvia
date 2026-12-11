@@ -1,6 +1,6 @@
 # Immobilier Tunisie — annonces immobilières gratuites, 24 gouvernorats
 
-> 51 778 annonces immobilières en Tunisie au 11 décembre 2026 (29 303 à vendre, 22 475 à louer au mois) : appartements, maisons, villas, terrains, bureaux et locaux, par gouvernorat et par quartier, avec les prix médians calculés chaque jour. Gratuit, sans inscription. عقارات تونس.
+> 51 758 annonces immobilières en Tunisie au 11 décembre 2026 (29 289 à vendre, 22 469 à louer au mois) : appartements, maisons, villas, terrains, bureaux et locaux, par gouvernorat et par quartier, avec les prix médians calculés chaque jour. Gratuit, sans inscription. عقارات تونس.
 
 Site gratuit et indépendant, publié par Clicvia (https://clicvia.com/), le portail de services pratiques pour la Tunisie. Adresse : https://immobilier.clicvia.com/
 Langues : français (https://immobilier.clicvia.com/) et arabe (https://immobilier.clicvia.com/ar/). Mise à jour : chaque jour.
@@ -14,16 +14,16 @@ Langues : français (https://immobilier.clicvia.com/) et arabe (https://immobili
 
 ## Gouvernorats
 
-- [Immobilier Tunis](https://immobilier.clicvia.com/tunis/) : 18 531 annonces (6 911 à vendre, 11 620 à louer) ; appartement S+2 (prix médian) : 369 000 DT à l'achat, 1 500 DT par mois en location (non meublé). عقارات تونس.
-- [Immobilier Ariana](https://immobilier.clicvia.com/ariana/) : 8 745 annonces (4 656 à vendre, 4 089 à louer) ; appartement S+2 (prix médian) : 372 000 DT à l'achat, 1 200 DT par mois en location (non meublé). عقارات أريانة.
+- [Immobilier Tunis](https://immobilier.clicvia.com/tunis/) : 18 526 annonces (6 910 à vendre, 11 616 à louer) ; appartement S+2 (prix médian) : 369 000 DT à l'achat, 1 500 DT par mois en location (non meublé). عقارات تونس.
+- [Immobilier Ariana](https://immobilier.clicvia.com/ariana/) : 8 742 annonces (4 653 à vendre, 4 089 à louer) ; appartement S+2 (prix médian) : 372 000 DT à l'achat, 1 200 DT par mois en location (non meublé). عقارات أريانة.
 - [Immobilier Nabeul](https://immobilier.clicvia.com/nabeul/) : 8 333 annonces (6 498 à vendre, 1 835 à louer) ; appartement S+2 (prix médian) : 350 000 DT à l'achat, 1 200 DT par mois en location (non meublé). عقارات نابل.
-- [Immobilier Sousse](https://immobilier.clicvia.com/sousse/) : 5 314 annonces (3 705 à vendre, 1 609 à louer) ; appartement S+2 (prix médian) : 330 000 DT à l'achat, 1 100 DT par mois en location (non meublé). عقارات سوسة.
+- [Immobilier Sousse](https://immobilier.clicvia.com/sousse/) : 5 304 annonces (3 696 à vendre, 1 608 à louer) ; appartement S+2 (prix médian) : 330 000 DT à l'achat, 1 100 DT par mois en location (non meublé). عقارات سوسة.
 - [Immobilier Ben Arous](https://immobilier.clicvia.com/ben-arous/) : 4 069 annonces (2 374 à vendre, 1 695 à louer) ; appartement S+2 (prix médian) : 205 000 DT à l'achat, 1 100 DT par mois en location (non meublé). عقارات بن عروس.
 - [Immobilier Bizerte](https://immobilier.clicvia.com/bizerte/) : 1 667 annonces (1 210 à vendre, 457 à louer) ; appartement S+2 (prix médian) : 180 000 DT à l'achat, 600 DT par mois en location (non meublé). عقارات بنزرت.
-- [Immobilier Sfax](https://immobilier.clicvia.com/sfax/) : 1 310 annonces (1 015 à vendre, 295 à louer) ; appartement S+2 (prix médian) : 175 000 DT à l'achat, 650 DT par mois en location (non meublé). عقارات صفاقس.
+- [Immobilier Sfax](https://immobilier.clicvia.com/sfax/) : 1 309 annonces (1 014 à vendre, 295 à louer) ; appartement S+2 (prix médian) : 175 000 DT à l'achat, 650 DT par mois en location (non meublé). عقارات صفاقس.
 - [Immobilier Médenine](https://immobilier.clicvia.com/medenine/) : 826 annonces (684 à vendre, 142 à louer). عقارات مدنين.
 - [Immobilier La Manouba](https://immobilier.clicvia.com/manouba/) : 685 annonces (556 à vendre, 129 à louer) ; appartement S+2 (prix médian) : 238 000 DT à l'achat, 850 DT par mois en location (non meublé). عقارات منوبة.
-- [Immobilier Monastir](https://immobilier.clicvia.com/monastir/) : 650 annonces (422 à vendre, 228 à louer) ; appartement S+2 (prix médian) : 225 000 DT à l'achat, 750 DT par mois en location (non meublé). عقارات المنستير.
+- [Immobilier Monastir](https://immobilier.clicvia.com/monastir/) : 649 annonces (422 à vendre, 227 à louer) ; appartement S+2 (prix médian) : 225 000 DT à l'achat, 750 DT par mois en location (non meublé). عقارات المنستير.
 - [Immobilier Mahdia](https://immobilier.clicvia.com/mahdia/) : 499 annonces (290 à vendre, 209 à louer) ; appartement S+2 (prix médian) : 380 000 DT à l'achat, 880 DT par mois en location (non meublé). عقارات المهدية.
 - [Immobilier Béja](https://immobilier.clicvia.com/beja/) : 203 annonces (189 à vendre, 14 à louer). عقارات باجة.
 - [Immobilier Zaghouan](https://immobilier.clicvia.com/zaghouan/) : 150 annonces (115 à vendre, 35 à louer). عقارات زغوان.
@@ -42,22 +42,22 @@ Langues : français (https://immobilier.clicvia.com/) et arabe (https://immobili
 ## Quartiers et villes (les plus fournis)
 
 - [Immobilier Hammamet (Nabeul)](https://immobilier.clicvia.com/nabeul/hammamet/) : 4 581 annonces, prix du quartier et quartiers voisins.
-- [Immobilier La Marsa (Tunis)](https://immobilier.clicvia.com/tunis/la-marsa/) : 2 490 annonces, prix du quartier et quartiers voisins.
-- [Immobilier Les Berges du Lac (Tunis)](https://immobilier.clicvia.com/tunis/les-berges-du-lac/) : 2 270 annonces, prix du quartier et quartiers voisins.
+- [Immobilier La Marsa (Tunis)](https://immobilier.clicvia.com/tunis/la-marsa/) : 2 489 annonces, prix du quartier et quartiers voisins.
+- [Immobilier Les Berges du Lac (Tunis)](https://immobilier.clicvia.com/tunis/les-berges-du-lac/) : 2 268 annonces, prix du quartier et quartiers voisins.
 - [Immobilier La Soukra (Ariana)](https://immobilier.clicvia.com/ariana/la-soukra/) : 2 021 annonces, prix du quartier et quartiers voisins.
 - [Immobilier L'Aouina (Tunis)](https://immobilier.clicvia.com/tunis/aouina/) : 1 648 annonces, prix du quartier et quartiers voisins.
-- [Immobilier Aïn Zaghouan (Tunis)](https://immobilier.clicvia.com/tunis/ain-zaghouan/) : 1 541 annonces, prix du quartier et quartiers voisins.
+- [Immobilier Aïn Zaghouan (Tunis)](https://immobilier.clicvia.com/tunis/ain-zaghouan/) : 1 540 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Jardins de Carthage (Tunis)](https://immobilier.clicvia.com/tunis/jardins-de-carthage/) : 1 380 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Nabeul (Nabeul)](https://immobilier.clicvia.com/nabeul/nabeul/) : 1 227 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Gammarth (Tunis)](https://immobilier.clicvia.com/tunis/gammarth/) : 1 084 annonces, prix du quartier et quartiers voisins.
-- [Immobilier Cité Ennasr 2 (Ariana)](https://immobilier.clicvia.com/ariana/cite-ennasr-2/) : 1 035 annonces, prix du quartier et quartiers voisins.
+- [Immobilier Cité Ennasr 2 (Ariana)](https://immobilier.clicvia.com/ariana/cite-ennasr-2/) : 1 034 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Kélibia (Nabeul)](https://immobilier.clicvia.com/nabeul/kelibia/) : 856 annonces, prix du quartier et quartiers voisins.
 - [Immobilier El Menzah (Tunis)](https://immobilier.clicvia.com/tunis/el-menzah/) : 842 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Bizerte Nord (Bizerte)](https://immobilier.clicvia.com/bizerte/bizerte-nord/) : 803 annonces, prix du quartier et quartiers voisins.
-- [Immobilier Chott Meriem (Sousse)](https://immobilier.clicvia.com/sousse/chott-meriam/) : 779 annonces, prix du quartier et quartiers voisins.
-- [Immobilier Hammam Sousse (Sousse)](https://immobilier.clicvia.com/sousse/hammam-sousse/) : 753 annonces, prix du quartier et quartiers voisins.
+- [Immobilier Chott Meriem (Sousse)](https://immobilier.clicvia.com/sousse/chott-meriam/) : 778 annonces, prix du quartier et quartiers voisins.
+- [Immobilier Hammam Sousse (Sousse)](https://immobilier.clicvia.com/sousse/hammam-sousse/) : 751 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Sousse centre-ville (Sousse)](https://immobilier.clicvia.com/sousse/sousse-centre-ville/) : 700 annonces, prix du quartier et quartiers voisins.
-- [Immobilier Chotrana (Ariana)](https://immobilier.clicvia.com/ariana/chotrana/) : 695 annonces, prix du quartier et quartiers voisins.
+- [Immobilier Chotrana (Ariana)](https://immobilier.clicvia.com/ariana/chotrana/) : 694 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Sahloul (Sousse)](https://immobilier.clicvia.com/sousse/sahloul/) : 685 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Ennasr (Ariana)](https://immobilier.clicvia.com/ariana/ennasr/) : 601 annonces, prix du quartier et quartiers voisins.
 - [Immobilier Ariana Ville (Ariana)](https://immobilier.clicvia.com/ariana/ariana/) : 599 annonces, prix du quartier et quartiers voisins.

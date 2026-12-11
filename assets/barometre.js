@@ -10,6 +10,8 @@
   var B = window.BAROMETRE || { zones: {} }, Z = B.zones || {};
   var COULEURS = ["#2C5872", "#B4532F", "#4F6B4A", "#B57E12", "#7A4E8E"];
   var MAX = 5;
+  // couleurs posées par le script (la CSP refuse un attribut style écrit dans innerHTML) — TDB.BOUTONS 11/12/2026
+  function colorer(boite) { if (boite) [].forEach.call(boite.querySelectorAll("[data-c]"), function (e) { e.style.setProperty("--c", COULEURS[+e.getAttribute("data-c")]); }); }
   var choisis = [], periode = 6, R = null;
   function T(fr, ar) { return document.documentElement.lang === "ar" ? ar : fr; }
   function ar() { return document.documentElement.lang === "ar"; }
@@ -57,7 +59,7 @@
     var z0 = el("baro-niveaux"); if (!z0) return;
     if (!choisis.length) { z0.innerHTML = "<p>" + T("Ajoutez un quartier ci-dessus.", "أضف حيًّا أعلاه.") + "</p>"; return; }
     z0.innerHTML = '<div class="baro-cartes">' + choisis.map(function (z, i) {
-      var x = Z[z], h = '<div class="baro-carte" style="--c:' + COULEURS[i] + '"><h4><i class="baro-puce"></i>' + esc(nom(z)) + "</h4>";
+      var x = Z[z], h = '<div class="baro-carte" data-c="' + i + '"><h4><i class="baro-puce"></i>' + esc(nom(z)) + "</h4>";
       [["v", "Prix de vente", "سعر البيع"], ["l", "Loyer", "الكراء"]].forEach(function (k) {
         var r = x[k[0]];
         if (!r) { h += "<p class=\"petit\">" + T(k[1] + " : pas assez d’annonces avec surface.", k[2] + ": إعلانات بمساحة غير كافية.") + "</p>"; return; }
@@ -68,6 +70,7 @@
       });
       return h + "</div>";
     }).join("") + "</div>";
+    colorer(z0);
   }
 
   // ---- graphiques SVG (prix, loyers) : une courbe par zone, mêmes zones sur les deux
@@ -128,7 +131,7 @@
     [["v", "Prix de vente au m²", "سعر البيع بالمتر المربع"], ["l", "Loyer au m² par mois", "الكراء بالمتر المربع في الشهر"]].forEach(function (k) {
       var series = choisis.map(function (z) { var d = BZ[z] && BZ[z][k[0]]; return d ? { z: z, pts: depuis(d.serie, periode), prev: d.p6 } : { z: z, pts: [] }; });
       h += "<h4>" + T(k[1], k[2]) + " <small>" + T(periode + " mois", periode + " أشهر") + "</small></h4>" + graphique(k[0], series) +
-        '<ul class="baro-legende">' + choisis.map(function (z, i) { return '<li><i class="baro-puce" style="--c:' + COULEURS[i] + '"></i>' + esc(nom(z)) + "</li>"; }).join("") + "</ul>";
+        '<ul class="baro-legende">' + choisis.map(function (z, i) { return '<li><i class="baro-puce" data-c="' + i + '"></i>' + esc(nom(z)) + "</li>"; }).join("") + "</ul>";
       h += "<h4>" + T("Prévision à 6 mois", "توقع 6 أشهر") + "</h4><ul class=\"baro-prevs\">" + choisis.map(function (z) { return prevLigne(z, k[0], BZ[z] && BZ[z][k[0]] ? BZ[z][k[0]].p6 : null, 6); }).join("") + "</ul>";
       h += "<h4>" + T("Prévision à 12 mois", "توقع 12 شهرًا") + "</h4><ul class=\"baro-prevs\">" + choisis.map(function (z) { return prevLigne(z, k[0], BZ[z] && BZ[z][k[0]] ? BZ[z][k[0]].p12 : null, 12); }).join("") + "</ul>";
     });
@@ -142,6 +145,7 @@
     h += '<p class="petit">' + T("Prévisions statistiques (droite de tendance sur les semaines passées, à annonces constantes), jamais des certitudes : prix demandés, pas signés. Historique depuis le " + (B.debut || "").split("-").reverse().join("/") + ".",
                                 "توقعات إحصائية (خط اتجاه على الأسابيع الماضية، بإعلانات ثابتة)، وليست يقينًا: أسعار معروضة لا موقّعة. السجل منذ " + (B.debut || "").split("-").reverse().join("/") + ".") + "</p>";
     c.innerHTML = h;
+    colorer(c);
   }
   function aPass() { try { var v = JSON.parse(localStorage.getItem("pass-immobilier") || "null"); return v && v.code ? v.code : ""; } catch (e) { return ""; } }
   var attente = null;
@@ -156,8 +160,9 @@
   // ---- la liste des zones choisies (ajout / retrait) et le dessin
   function choisisHtml() {
     var ul = el("baro-choisis"); if (!ul) return;
-    ul.innerHTML = choisis.map(function (z, i) { return '<li style="--c:' + COULEURS[i] + '"><i class="baro-puce"></i>' + esc(nom(z)) + ' <button type="button" class="baro-retirer" data-z="' + esc(z) + '" aria-label="' + T("Retirer", "إزالة") + '">×</button></li>'; }).join("") +
+    ul.innerHTML = choisis.map(function (z, i) { return '<li data-c="' + i + '"><i class="baro-puce"></i>' + esc(nom(z)) + ' <button type="button" class="baro-retirer" data-z="' + esc(z) + '" aria-label="' + T("Retirer", "إزالة") + '">×</button></li>'; }).join("") +
       (choisis.length >= MAX ? "<li class=\"petit\">" + T("5 quartiers au plus.", "5 أحياء على الأكثر.") + "</li>" : "");
+    colorer(ul);
   }
   function tout() { choisisHtml(); niveaux(); complet(); ecrireAdresse(); }
   function ajouter(z) { if (!z || choisis.indexOf(z) >= 0 || choisis.length >= MAX) return; choisis.push(z); tout(); }

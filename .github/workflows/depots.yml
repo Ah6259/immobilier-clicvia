@@ -1,15 +1,21 @@
 # 16/10/2026 : le CODE est PRIVÉ (Ah6259/immobilier-tunis) ; ce robot tourne ici (dépôt public, minutes gratuites), lit et écrit
 # le code privé avec la clé CLE_MOTEUR, garde son journal détaillé DANS le dépôt privé (journaux/), puis demande la publication.
 # Robot LÉGER des annonces déposées sur notre formulaire — tourne sur GitHub, sans PC.
-# Toutes les 2 h de 8h à 22h (heure de Tunis) : lit SEULEMENT l'onglet « public » de la feuille des réponses
+# Toutes les 3 h de 8h05 à 20h05 (heure de Tunis, décision d'Ahmed du 15/12/2026 ; avant : toutes les 2 h) : lit SEULEMENT l'onglet « public » de la feuille des réponses
 # (robot/sources/depot.py ; les autres sources ne sont pas relues, leurs annonces restent celles de donnees/stock-annonces/),
 # vérifie automatiquement, reconstruit les pages, teste, puis enregistre SEULEMENT si quelque chose a changé.
 # Journal : lignes « depot : refusé : raison » (sans nom ni numéro) et « ÉCHEC » si la feuille ne répond pas.
 name: depots
 on:
   schedule:
-    - cron: "5 7-21/2 * * *"   # 8h05, 10h05 … 22h05 heure de Tunis (UTC+1 toute l'année)
+    - cron: "5 7-19/3 * * *"   # SECOURS (job « deja ») : 8h05, 11h05, 14h05, 17h05, 20h05 heure de Tunis (UTC+1 toute l'année)
+    # 15/12/2026 (Ahmed) : toutes les 3 h au lieu de 2 h ; lancé à l'heure par le Worker reveil-publications (mêmes heures)
   workflow_dispatch:
+    inputs:
+      reveil:
+        description: "oui = lancé par le Worker reveil-publications"
+        required: false
+        default: ""
 concurrency:
   group: maj-site              # même groupe que maj.yml : jamais deux robots en même temps
   cancel-in-progress: false
@@ -21,7 +27,29 @@ env:
   PYTHONIOENCODING: utf-8
   CROISE_RAPIDE: "1"         # 21/10/2026 : lien vente / location, la mesure de la nuit (maj.yml) est reprise (limite de temps)
 jobs:
+  # § 88 (15/12/2026) : le vrai réveil est le Worker Cloudflare gratuit « reveil-publications » (projets-ahmed,
+  # outils communs/reveil-publications/worker.js) ; l'horaire GitHub (10 à 17 h de retard en décembre) n'est plus qu'un SECOURS :
+  # rien n'est refait si ce robot a déjà réussi depuis 2 h 30 ou s'il est en route. Sortie oui/non ; ~10 s, dépôt public (gratuit).
+  deja:
+    runs-on: ubuntu-latest
+    outputs:
+      fait: ${{ steps.v.outputs.fait }}
+    steps:
+      - name: Robot deja passe
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fait=non
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            n=$(gh run list -R "$GITHUB_REPOSITORY" -w depots.yml --created ">=$(date -u -d '150 minutes ago' +%Y-%m-%dT%H:%M:%SZ)" -L 20 \
+                --json databaseId,status,conclusion -q "[.[] | select(.databaseId != $GITHUB_RUN_ID and (.conclusion == \"success\" or .status != \"completed\"))] | length" || echo 0)
+            if [ "${n:-0}" -gt 0 ]; then fait=oui; fi
+          fi
+          echo "fait=$fait" | tee -a "$GITHUB_OUTPUT"
   depots:
+    needs: deja
+    if: needs.deja.outputs.fait != 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 110    # 19/11/2026 : 60 min dépassées (pages 22 min, ~50 000 annonces) ; règle § 34 = 2 fois la durée (40-56 min). 28/10/2026 : 30 -> 60
     steps:
@@ -29,6 +57,8 @@ jobs:
         with:
           repository: Ah6259/immobilier-tunis
           ssh-key: ${{ secrets.CLE_MOTEUR }}
+      - name: Version des donnees au debut (pour compter les annonces nouvelles, § 88)
+        run: echo "DEBUT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Bibliothèque de chiffrement (Pass chiffré, 17/10/2026)
@@ -93,6 +123,22 @@ jobs:
           git config user.name "robot-immobilier"
           git config user.email "robot-immobilier@users.noreply.github.com"
           bash tools/envoyer_robot.sh "Annonces déposées du $(date +'%d/%m/%Y %Hh%M')"   # conflit -> pages refaites (20/10/2026)
+      # § 88 (15/12/2026, Ahmed) : les alertes des abonnés (dépôt privé immobilier-abonnes) partent seulement s'il y a des annonces
+      # NOUVELLES. Ce robot compte les annonces ajoutées pendant son passage (identifiants « id » ajoutés dans donnees/stock-annonces/,
+      # moins ceux seulement déplacés) ; s'il y en a, l'étape « Signal pour les alertes des abonnes » passe au vert. Le Worker gratuit
+      # « reveil-publications » (projets-ahmed) lit cette étape et lance les alertes après la publication du site (de 8h à 22h à Tunis ;
+      # la nuit -> 8h00). Journal muet : seulement un nombre (audit du 16/10/2026). Ne change RIEN au site.
+      - name: Nouvelles annonces pour les alertes
+        id: nouv
+        if: always()
+        run: |
+          n=$(git diff "$DEBUT" HEAD -- donnees/stock-annonces 2>/dev/null | grep -E '^[+-] *"id": *"' | sed -E 's/^([+-]) *"id": *"([^"]*)".*/\1 \2/' \
+              | awk '$1=="+"{p[$2]=1} $1=="-"{m[$2]=1} END{n=0; for(k in p) if(!(k in m)) n++; print n}' || echo 0)
+          echo "Annonces nouvelles pendant ce passage : ${n:-0}"
+          if [ "${n:-0}" -gt 0 ]; then echo "oui=oui" >> "$GITHUB_OUTPUT"; else echo "oui=non" >> "$GITHUB_OUTPUT"; fi
+      - name: Signal pour les alertes des abonnes
+        if: always() && steps.nouv.outputs.oui == 'oui'
+        run: echo "Annonces nouvelles - le Worker reveil-publications lancera les alertes des abonnés après la publication (§ 88)"
       - name: Demander la publication du site
         if: always()
         env:

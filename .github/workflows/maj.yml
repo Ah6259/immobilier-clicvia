@@ -8,13 +8,17 @@
 name: maj
 on:
   schedule:
-    - cron: "17 1 * * *"       # CHAQUE JOUR 2h17 heure de Tunis (décision d'Ahmed 15/10/2026, pour que l'IA progresse jour après jour :
+    - cron: "17 1 * * *"       # SECOURS seulement depuis le 15/12/2026 (job « deja ») : le Worker reveil-publications lance ce robot à 2h15. CHAQUE JOUR 2h17 heure de Tunis (décision d'Ahmed 15/10/2026, pour que l'IA progresse jour après jour :
                                # chaque jour jusqu'au 15/11/2026, puis un jour sur deux ; ensuite Ahmed décidera). Avant : le lundi
                                # (11/10/2026). Ce dépôt est public : ses minutes GitHub sont gratuites. Étape « Jour de relevé ? ».
   workflow_dispatch:
     inputs:
       seulement:
         description: "Lire seulement ces sources (ex. immobiliere_tn) ; vide = toutes"
+        required: false
+        default: ""
+      reveil:
+        description: "oui = lancé par le Worker reveil-publications (fait comme un passage programmé : un jour sur deux)"
         required: false
         default: ""
 concurrency:
@@ -27,7 +31,29 @@ env:
   TZ: Africa/Tunis
   PYTHONIOENCODING: utf-8
 jobs:
+  # § 88 (15/12/2026) : le vrai réveil est le Worker Cloudflare gratuit « reveil-publications » (projets-ahmed,
+  # outils communs/reveil-publications/worker.js) ; l'horaire GitHub (10 à 17 h de retard en décembre) n'est plus qu'un SECOURS :
+  # rien n'est refait si ce robot a déjà réussi aujourd'hui (UTC) ou s'il est en route. Sortie oui/non ; ~10 s, dépôt public (gratuit).
+  deja:
+    runs-on: ubuntu-latest
+    outputs:
+      fait: ${{ steps.v.outputs.fait }}
+    steps:
+      - name: Robot deja passe
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fait=non
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            n=$(gh run list -R "$GITHUB_REPOSITORY" -w maj.yml --created ">=$(date -u -d 'today 00:00' +%Y-%m-%dT%H:%M:%SZ)" -L 20 \
+                --json databaseId,status,conclusion -q "[.[] | select(.databaseId != $GITHUB_RUN_ID and (.conclusion == \"success\" or .status != \"completed\"))] | length" || echo 0)
+            if [ "${n:-0}" -gt 0 ]; then fait=oui; fi
+          fi
+          echo "fait=$fait" | tee -a "$GITHUB_OUTPUT"
   maj:
+    needs: deja
+    if: needs.deja.outputs.fait != 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 300     # 13/11/2026 : 200 min dépassées (10/11 et 13/11 : collecte 150 min + pages 26 min -> annulé pendant les tests, pages non publiées) ; somme des limites des étapes ≈ 260 min, GitHub permet 360
     steps:
@@ -36,7 +62,7 @@ jobs:
         run: |
           j=$(date +%Y-%m-%d)
           n=$(( ( $(date -d "$j" +%s) - $(date -d 2026-11-15 +%s) ) / 86400 ))
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$n" -le 0 ] || [ $((n % 2)) -eq 0 ]; then
+          if { [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.reveil }}" != "oui" ]; } || [ "$n" -le 0 ] || [ $((n % 2)) -eq 0 ]; then
             echo "oui=1" >> "$GITHUB_OUTPUT"
           else
             echo "oui=0" >> "$GITHUB_OUTPUT"
@@ -46,6 +72,8 @@ jobs:
         with:
           repository: Ah6259/immobilier-tunis
           ssh-key: ${{ secrets.CLE_MOTEUR }}
+      - name: Version des donnees au debut (pour compter les annonces nouvelles, § 88)
+        run: echo "DEBUT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         if: steps.jour.outputs.oui == '1'
         with: { python-version: "3.12" }
@@ -168,6 +196,22 @@ jobs:
         if: steps.jour.outputs.oui == '1'
         run: |   # sans nom de source dans le journal public (audit du 16/10/2026)
           python tools/sources_en_panne.py > /dev/null 2>&1 || { echo "ÉCHEC - au moins une source est en panne, ou ses annonces arrivent vides (format changé ?), depuis plus de 2 jours (détail : python tools/sources_en_panne.py dans le dépôt privé)"; exit 1; }
+      # § 88 (15/12/2026, Ahmed) : les alertes des abonnés (dépôt privé immobilier-abonnes) partent seulement s'il y a des annonces
+      # NOUVELLES. Ce robot compte les annonces ajoutées pendant son passage (identifiants « id » ajoutés dans donnees/stock-annonces/,
+      # moins ceux seulement déplacés) ; s'il y en a, l'étape « Signal pour les alertes des abonnes » passe au vert. Le Worker gratuit
+      # « reveil-publications » (projets-ahmed) lit cette étape et lance les alertes après la publication du site (de 8h à 22h à Tunis ;
+      # la nuit -> 8h00). Journal muet : seulement un nombre (audit du 16/10/2026). Ne change RIEN au site.
+      - name: Nouvelles annonces pour les alertes
+        id: nouv
+        if: always()
+        run: |
+          n=$(git diff "$DEBUT" HEAD -- donnees/stock-annonces 2>/dev/null | grep -E '^[+-] *"id": *"' | sed -E 's/^([+-]) *"id": *"([^"]*)".*/\1 \2/' \
+              | awk '$1=="+"{p[$2]=1} $1=="-"{m[$2]=1} END{n=0; for(k in p) if(!(k in m)) n++; print n}' || echo 0)
+          echo "Annonces nouvelles pendant ce passage : ${n:-0}"
+          if [ "${n:-0}" -gt 0 ]; then echo "oui=oui" >> "$GITHUB_OUTPUT"; else echo "oui=non" >> "$GITHUB_OUTPUT"; fi
+      - name: Signal pour les alertes des abonnes
+        if: always() && steps.nouv.outputs.oui == 'oui'
+        run: echo "Annonces nouvelles - le Worker reveil-publications lancera les alertes des abonnés après la publication (§ 88)"
       - name: Demander la publication du site
         if: always()
         env:

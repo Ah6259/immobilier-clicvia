@@ -949,7 +949,7 @@ window.commandePass = {
 (function () {
   var TITRES = { "pass-investisseur-quartier": "Clic vers le Pass Investisseur (page d'un quartier)",
     "pass-proprietaire-quartier": "Clic vers le Pass Propriétaire (page d'un quartier)", "pass-accueil": "Clic « Où investir ? » (accueil)",
-    "estimer-annonce": "Clic « Estimer » sous une annonce", "achat-pass-investisseur": "Clic « Prendre le Pass Investisseur »" };
+    "gratuit-estimer-annonce": "Clic « Estimer » sous une annonce (estimation gratuite)", "achat-pass-investisseur": "Clic « Prendre le Pass Investisseur »" };
   function nomClic(a) {
     var n = (a.getAttribute("data-clic") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
     if (n) return n;

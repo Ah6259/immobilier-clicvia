@@ -977,8 +977,8 @@ window.commandePass = {
 
 /* 16/12/2026 (LIENS.SITES, demande d'Ahmed, même méthode que le site voiture) : « avant de signer », dans la fiche d'une annonce À LOUER,
    les modèles GRATUITS de documents.clicvia.com dans la langue de la page (français -> /fr/…, arabe -> adresse arabe) : logement ->
-   contrat de location, reçu de loyer, résiliation ; local, bureau, usine -> bail commercial, reçu de loyer. Rien pour une vente (aucun
-   modèle de vente immobilière sur Documents). Mêmes noms que DOCUMENTS_LOCATION de robot/construire_site.py. */
+   contrat de location, reçu de loyer, résiliation ; local, bureau, usine -> bail commercial, reçu de loyer. Vente : promesse de vente
+   (DOC.PROMESSE, 16/12/2026). Mêmes noms que DOCUMENTS_LOCATION de robot/construire_site.py. */
 (function () {
   var DOCS = { "location-maison": ["Contrat de location", "عقد كراء"], "recu-de-loyer": ["Reçu de loyer", "وصل خلاص الكراء"],
     "resiliation-de-bail": ["Résiliation de bail", "فسخ عقد الكراء"], "bail-commercial": ["Bail commercial", "عقد كراء تجاري"] };
@@ -994,6 +994,9 @@ window.commandePass = {
     if (carte.getAttribute("data-t") === "v") {
       return (ar ? "قبل الشراء: " : "Avant d’acheter : ") +
         lienSite("https://outils.clicvia.com/credit/", "https://outils.clicvia.com/ar/credit/", "Calculer votre crédit", "احسب قرضك", "outils-credit", ar) + " · " +
+        // 16/12/2026 (DOC.PROMESSE) : modèle gratuit de promesse de vente de Documents (même adresse que LIEN_PROMESSE du robot)
+        lienSite("https://documents.clicvia.com/fr/promesse-de-vente-immobiliere/", "https://documents.clicvia.com/promesse-de-vente-immobiliere/",
+          "Promesse de vente", "وعد بالبيع", "documents-promesse-de-vente", ar) + " · " +
         lienSite("https://avocats.clicvia.com/metier/notaire/", "https://avocats.clicvia.com/ar/metier/notaire/", "Notaires", "عدول الإشهاد", "avocats-notaires", ar);
     }
     if (carte.getAttribute("data-t") !== "l") return "";

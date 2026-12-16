@@ -246,7 +246,7 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
           // 21/10/2026 (Ahmed, contrepartie des accords des agences) : la liste des agences immobilières de Tunisie, sur notre annuaire
           // 16/12/2026 (robot liens-sites) : lien vers nos autres sites dans la langue de la page (page arabe -> adresse arabe)
           '<a href="' + T("https://pros.clicvia.com/metier/agence-immobiliere/", "https://pros.clicvia.com/ar/metier/agence-immobiliere/") + '" rel="noopener" target="_blank">' + T("Agences immobilières en Tunisie", "الوكالات العقارية في تونس") + '</a>' +
-        '<a href="' + T("https://clicvia.com/", "https://clicvia.com/ar/") + '" rel="noopener" target="_blank">' + T("Tous nos services", "كل خدماتنا") + '</a>' +
+        T('<a href="https://clicvia.com/"', '<a href="https://clicvia.com/ar/"') + ' rel="noopener" target="_blank">' + T("Tous nos services", "كل خدماتنا") + '</a>' +   // adresse écrite en entier : contrôle § 8 « lien vers le portail »
           // 17/11/2026 (règle commune § 58) : pages communes de clicvia.com (aussi écrites dans la page : PIED_LEGAL de construire_site.py)
           '<a href="' + T("https://clicvia.com/confidentialite/", "https://clicvia.com/ar/confidentialite/") + '" rel="noopener">' + T("Confidentialité", "الخصوصية") + '</a>' +
           '<a href="' + T("https://clicvia.com/conditions/", "https://clicvia.com/ar/conditions/") + '" rel="noopener">' + T("Conditions d’utilisation", "شروط الاستعمال") + '</a>' +

@@ -1783,3 +1783,8 @@ html[dir="rtl"] .aide-une{right:auto;left:-7px}
 .an-ia-plus summary,.marche-liste a{position:relative}
 .an-ia-plus summary::after,.marche-liste a::after{content:"";position:absolute;inset:-7px 0}
 .marche-liste a{white-space:nowrap}   /* un nom de deux mots (« بن عروس ») ne se coupe plus sur deux lignes, posé sur ses voisins */
+
+/* 16/12/2026 : ligne « Gratuits à remplir » (modèles de documents.clicvia.com) : page louer/ et fiche d'une annonce à louer */
+.liens-documents{font-size:.9rem;line-height:1.7;margin:.8rem auto;max-width:60rem;padding:0 1rem}
+.liens-documents a{display:inline-block;min-height:44px;line-height:44px;padding:0 .15rem}
+.fiche-source .liens-documents{padding:0;margin:.6rem 0 0}

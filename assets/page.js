@@ -244,8 +244,9 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
           '<a href="' + racine + '#avis">' + T("Votre avis", "رأيك") + '</a>' +
           '<a href="' + racine + 'video/">' + T("Vidéo de présentation", "الفيديو التقديمي") + '</a>' +
           // 21/10/2026 (Ahmed, contrepartie des accords des agences) : la liste des agences immobilières de Tunisie, sur notre annuaire
-          '<a href="https://pros.clicvia.com/metier/agence-immobiliere/" rel="noopener" target="_blank">' + T("Agences immobilières en Tunisie", "الوكالات العقارية في تونس") + '</a>' +
-        '<a href="https://clicvia.com/" rel="noopener" target="_blank">' + T("Tous nos services", "كل خدماتنا") + '</a>' +
+          // 16/12/2026 (robot liens-sites) : lien vers nos autres sites dans la langue de la page (page arabe -> adresse arabe)
+          '<a href="' + T("https://pros.clicvia.com/metier/agence-immobiliere/", "https://pros.clicvia.com/ar/metier/agence-immobiliere/") + '" rel="noopener" target="_blank">' + T("Agences immobilières en Tunisie", "الوكالات العقارية في تونس") + '</a>' +
+        '<a href="' + T("https://clicvia.com/", "https://clicvia.com/ar/") + '" rel="noopener" target="_blank">' + T("Tous nos services", "كل خدماتنا") + '</a>' +
           // 17/11/2026 (règle commune § 58) : pages communes de clicvia.com (aussi écrites dans la page : PIED_LEGAL de construire_site.py)
           '<a href="' + T("https://clicvia.com/confidentialite/", "https://clicvia.com/ar/confidentialite/") + '" rel="noopener">' + T("Confidentialité", "الخصوصية") + '</a>' +
           '<a href="' + T("https://clicvia.com/conditions/", "https://clicvia.com/ar/conditions/") + '" rel="noopener">' + T("Conditions d’utilisation", "شروط الاستعمال") + '</a>' +
@@ -458,6 +459,8 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
     var lien = carte && carte.querySelector(".an-fiche[data-url], a.an-contact, a.an-voir");
     var href = lien ? (lien.getAttribute("data-url") || lien.href || "") : "";
     if (/^https?:\/\//.test(href)) { var a = el("a", "fiche-lien", T("Voir l’annonce sur le site d’origine", "عرض الإعلان في الموقع الأصلي")); a.href = href; a.target = "_blank"; a.rel = "noopener nofollow"; zs.appendChild(a); }
+    var docs = window.docsAnnonce(carte);
+    if (docs) { var pd = el("p", "liens-documents"); pd.innerHTML = docs; zs.appendChild(pd); }
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "fiche" + location.pathname, title: "Fiche ouverte", event: true }); } catch (x) {}
     fetch(racine + "annonce/" + encodeURIComponent(id) + "/fiche.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       (Array.isArray(d.ph) ? d.ph : []).slice(0, 20).forEach(function (u, i) {
@@ -968,5 +971,44 @@ window.commandePass = {
     if (!nom) return;
     try { if (window.goatcounter && typeof window.goatcounter.count === "function")
       window.goatcounter.count({ path: "/immobilier-tunis/clic/" + nom, title: TITRES[nom] || "Clic " + nom, event: true }); } catch (x) {}
+  }, true);
+})();
+
+
+/* 16/12/2026 (LIENS.SITES, demande d'Ahmed, même méthode que le site voiture) : « avant de signer », dans la fiche d'une annonce À LOUER,
+   les modèles GRATUITS de documents.clicvia.com dans la langue de la page (français -> /fr/…, arabe -> adresse arabe) : logement ->
+   contrat de location, reçu de loyer, résiliation ; local, bureau, usine -> bail commercial, reçu de loyer. Rien pour une vente (aucun
+   modèle de vente immobilière sur Documents). Mêmes noms que DOCUMENTS_LOCATION de robot/construire_site.py. */
+(function () {
+  var DOCS = { "location-maison": ["Contrat de location", "عقد كراء"], "recu-de-loyer": ["Reçu de loyer", "وصل خلاص الكراء"],
+    "resiliation-de-bail": ["Résiliation de bail", "فسخ عقد الكراء"], "bail-commercial": ["Bail commercial", "عقد كراء تجاري"] };
+  var LOCAUX = { bureau: 1, commerce: 1, industriel: 1 };
+  function lienSite(urlFr, urlAr, fr, ar, nom, enArabe) {
+    return '<a href="' + (enArabe ? urlAr : urlFr) + '" target="_blank" rel="noopener" data-compteur="lien-site/' + nom + '">' + (enArabe ? ar : fr) + "</a>";
+  }
+  window.docsAnnonce = function (carte) {
+    if (!carte) return "";
+    var ar = document.documentElement.lang === "ar", y = carte.getAttribute("data-y") || "";
+    // 16/12/2026 (idées LS.1 / LS.3, « fais tes idées » d'Ahmed) : annonce À VENDRE -> côté acheteur, calcul du crédit (Outils
+    // pratiques) et notaires de notre annuaire ; même langue que la page ; mêmes adresses que LIENS_VENDEUR / LIEN_CREDIT du robot
+    if (carte.getAttribute("data-t") === "v") {
+      return (ar ? "قبل الشراء: " : "Avant d’acheter : ") +
+        lienSite("https://outils.clicvia.com/credit/", "https://outils.clicvia.com/ar/credit/", "Calculer votre crédit", "احسب قرضك", "outils-credit", ar) + " · " +
+        lienSite("https://avocats.clicvia.com/metier/notaire/", "https://avocats.clicvia.com/ar/metier/notaire/", "Notaires", "عدول الإشهاد", "avocats-notaires", ar);
+    }
+    if (carte.getAttribute("data-t") !== "l") return "";
+    if (y === "terrain" || y === "agricole" || y === "terrainind") return "";
+    var liste = LOCAUX[y] ? ["bail-commercial", "recu-de-loyer"] : ["location-maison", "recu-de-loyer", "resiliation-de-bail"];
+    return (ar ? "قبل الإمضاء، نماذج مجانية للتعمير: " : "Avant de signer, gratuits à remplir : ") + liste.map(function (m) {
+      return '<a href="https://documents.clicvia.com/' + (ar ? "" : "fr/") + m + '/" target="_blank" rel="noopener" data-compteur="lien-site/documents-' + m + '">' +
+        DOCS[m][ar ? 1 : 0] + "</a>"; }).join(" · ");
+  };
+  /* Clics vers nos autres sites (§ 90 : navigation, jamais une visite) : « /immobilier-tunis/lien-site/<nom> » dans GoatCounter */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[data-compteur]");
+    if (!a) return;
+    var nom = (a.getAttribute("data-compteur") || "").replace(/[^a-z0-9\/-]/g, "");
+    try { if (window.goatcounter && typeof window.goatcounter.count === "function")
+      window.goatcounter.count({ path: "/immobilier-tunis/" + nom, title: "Lien vers un autre site : " + nom, event: true }); } catch (x) {}
   }, true);
 })();

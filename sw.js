@@ -46,9 +46,27 @@ self.addEventListener("fetch", e => {
 });
 
 // Pages et données : le réseau d'abord, toujours ; le cache seulement si le réseau échoue.
+// 16/12/2026 (Ahmed : l'accueil et /ar/zaghouan/zaghouan-ville/ « ne s'ouvraient pas » dans Chrome, puis s'ouvraient après un
+// rafraîchissement) : une page demandée pendant une coupure brève (ou pendant la publication de ~3 500 pages) tombait tout de suite
+// sur « Hors connexion » ou sur une erreur 5xx du serveur. Maintenant : un 2e essai après 1,5 s ; une erreur 5xx d'une page déjà
+// gardée -> la copie gardée (jamais pour une 404 : une page retirée reste retirée).
+async function chercher(req) {
+  try {
+    return await fetch(req);
+  } catch (err) {
+    if (req.mode !== "navigate") throw err;
+    await new Promise(r => setTimeout(r, 1500));
+    return fetch(req);
+  }
+}
+
 async function reseauDabord(e, req) {
   try {
-    const rep = await fetch(req);
+    const rep = await chercher(req);
+    if (rep.status >= 500 && req.mode === "navigate") {
+      const garde = await (await caches.open(CACHE)).match(req);
+      if (garde) return garde;
+    }
     if (rep.ok && rep.status === 200 && rep.type === "basic") {
       const copie = rep.clone();
       e.waitUntil(caches.open(CACHE).then(c => c.put(req, copie)).catch(() => {}));

@@ -1788,3 +1788,6 @@ html[dir="rtl"] .aide-une{right:auto;left:-7px}
 .liens-documents{font-size:.9rem;line-height:1.7;margin:.8rem auto;max-width:60rem;padding:0 1rem}
 .liens-documents a{display:inline-block;min-height:44px;line-height:44px;padding:0 .15rem}
 .fiche-source .liens-documents{padding:0;margin:.6rem 0 0}
+/* 17/12/2026 (§ 93) : titre court de l'accueil en 2 lignes voulues, petite phrase dessous */
+.hero h1.titre-court{font-size:clamp(25px,6.4vw,40px);line-height:1.2;margin-bottom:6px}.hero h1.titre-court .l1,.hero h1.titre-court .l2{display:block}
+.hero .sous-titre{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--doux);text-wrap:pretty}

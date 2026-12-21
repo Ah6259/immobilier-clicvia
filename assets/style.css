@@ -1932,3 +1932,6 @@ html[dir="rtl"] .aide-une{right:auto;left:-7px}
   .tg-tampon{color:rgba(255,130,120,.22);border-color:rgba(255,130,120,.22)}
   .ia-vide b{color:#B9AEA4!important}   /* « — DT » en attente : gris clair en sombre, #857A71 en clair (§ 65) */
 }
+/* 21/12/2026 (Ahmed, § 87.5) : « Déjà inscrit ? Payer avec votre code » = petit lien, plus un gros bouton sous le formulaire */
+details.paiement>summary.lien-paiement{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:inherit;opacity:.9;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;list-style:none}
+details.paiement>summary.lien-paiement::-webkit-details-marker{display:none}

@@ -773,12 +773,13 @@
     if (plusF && (CLES_F.some(function (k) { return q.get(k); }) || compterFiltres())) plusF.open = true;
     form.addEventListener("change", compterFiltres); form.addEventListener("input", compterFiltres);
     form.addEventListener("reset", function () { setTimeout(compterFiltres, 0); });
-    // Acheter / Louer (dans l'onglet « Annonces », 22/10/2026) : un choix déjà fait se désélectionne d'un 2e toucher (= tout)
+    // Acheter / Louer (dans l'onglet « Annonces », 22/10/2026) : un choix déjà fait touché une 2e fois -> « Les deux » (24/12/2026)
     [].forEach.call(form.querySelectorAll('.seg input[name="t"], .onglet input[name="t"]'), function (r) {
       var avant = false;
       r.parentNode.addEventListener("pointerdown", function () { avant = r.checked; });
       r.addEventListener("click", function () {
-        if (avant) { r.checked = false; avant = false; r.dispatchEvent(new Event("change", { bubbles: true })); }
+        var deux = form.querySelector('input[name="t"][value=""]');
+        if (avant && r.value) { if (deux) deux.checked = true; else r.checked = false; avant = false; r.dispatchEvent(new Event("change", { bubbles: true })); }
       });
     });
     // 3 onglets (22/10/2026, Ahmed) : « Annonces » (recherche, filtres, bouton « Être alerté ») ou « Estimer votre bien » (prix de

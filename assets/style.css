@@ -1577,11 +1577,9 @@ html[dir="rtl"] .fiche-boite h2{margin:0 0 10px 40px}
 :is([data-page="investir"],[data-page="vendre"],[data-page="louer"]) .inv-aiguillage{border-inline-start-color:var(--terre)}
 :is([data-page="investir"],[data-page="vendre"],[data-page="louer"]) .ia-bloc{background:var(--carte);border-color:var(--ligne)}
 :is([data-page="investir"],[data-page="vendre"],[data-page="louer"]) .ia-bloc h2 svg{color:var(--terre-t)}
-/* 27/10/2026 (Ahmed) : « ou » entre Acheter et Louer tant qu'aucun n'est choisi ; un choix fait -> « ou » disparaît */
-.ligne-transaction{grid-template-columns:1fr auto 1fr;align-items:center}
-.seg-ou{padding:0 4px;font-size:14px;font-weight:600;color:var(--doux);font-style:italic}
-.ligne-transaction:has(input:checked){grid-template-columns:1fr 1fr}
-.ligne-transaction:has(input:checked) .seg-ou{display:none}
+/* 24/12/2026 (Ahmed : « comme Neuf / Occasion / Les deux d'Auto Moto ») : Acheter · Louer · Les deux, un seul toujours choisi (§ 101.2) */
+.ligne-transaction{grid-template-columns:repeat(3,1fr);align-items:center}
+.ligne-transaction .seg{min-height:44px;text-align:center}
 /* « Prix de vente » / « Loyer » soulignés : on voit tout de suite la différence entre les deux boutons (27/10/2026, Ahmed) */
 .panneau-estimer u{text-decoration-thickness:2px;text-underline-offset:4px}
 .onglets-5 .onglet[aria-pressed="true"] span{font-size:12px;letter-spacing:-.02em}

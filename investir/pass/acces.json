@@ -1,5 +1,10 @@
 {
- "maj": null,
- "codes": {},
+ "maj": "2026-12-24",
+ "codes": {
+  "adfaa1bea534822358af50d64ba848dd": {
+   "fin": "2027-01-22",
+   "k": "QuYlMSxScAQ96VU9+9t4l5YYr1KbJSFMkmakrjKcF60VqoQiJnI9Gc0Z6s6t9qb1mP3PlGyVn9VfpRVr"
+  }
+ },
  "avant": {}
 }

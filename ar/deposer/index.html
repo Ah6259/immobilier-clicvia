@@ -36,13 +36,13 @@
 <meta name="apple-mobile-web-app-title" content="Immobilier">
 <!-- clicvia-ds (§ 91, 17/12/2026) : design system commun, police hébergée dans le site (plus de Google Fonts) -->
 <link rel="preload" href="../../assets/clicvia-ds/fonts/noto-kufi-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/clicvia-ds/clicvia-ds.css?v=8443097cee">
-<link rel="stylesheet" href="../../assets/style.css?v=8443097cee"><script defer src="../../assets/clicvia-ds/theme.js?v=8443097cee"></script>
-<script src="../../assets/page.js?v=8443097cee"></script>
+<link rel="stylesheet" href="../../assets/clicvia-ds/clicvia-ds.css?v=e67120db35">
+<link rel="stylesheet" href="../../assets/style.css?v=e67120db35"><script defer src="../../assets/clicvia-ds/theme.js?v=e67120db35"></script>
+<script src="../../assets/page.js?v=e67120db35"></script>
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://immobilier.clicvia.com/"}, {"@type": "ListItem", "position": 2, "name": "Déposer une annonce", "item": "https://immobilier.clicvia.com/deposer/"}]}</script>
 </head>
-<body data-maj="2026-12-25" data-cv="21f9d78d1f" data-nb="53975" data-page="deposer">
+<body data-maj="2026-12-26" data-cv="70c0f68127" data-nb="53271" data-page="deposer">
 <header id="entete" class="entete"></header>
 <section class="hero hero-page hero-depot">
   <div class="wrap">
@@ -53,11 +53,15 @@
 </section>
 <main class="wrap">
 <section class="bloc comment-marche"><h2><span data-l="ar">كيف يعمل؟</span></h2><ol class="etapes-ico etapes-3"><li><span class="etape-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span class="etape-num">1</span></span><h3><span data-l="ar">املأ</span></h3><p><span data-l="ar"></span></p></li><li><span class="etape-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span class="etape-num">2</span></span><h3><span data-l="ar">تحقق آلي</span></h3><p><span data-l="ar"></span></p></li><li><span class="etape-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span class="etape-num">3</span></span><h3><span data-l="ar">يُنشر في ساعتين</span></h3><p><span data-l="ar"></span></p></li></ol></section>
+<aside class="bloc affiche-promo">
+  <img src="../../assets/panneau-exemple.svg" alt="مثال للافتة كراء فيها رمز QR ورقم هاتف" width="297" height="210">
+  <p><b><span data-l="ar">انشر واحصل على لافتتك مجانًا</span></b><span><span data-l="ar">« للكراء » أو « للبيع » مع رمز QR: جاهزة للطباعة.</span></span></p>
+</aside>
 <section class="bloc formulaire-depot">
   <!-- Envoi : Google Forms d'Ahmed (assets/deposer.js, DEPOT_URL). Publication : robot depots.yml toutes les 2 h -->
   <!-- (robot/sources/depot.py lit l'onglet « public » de la feuille des réponses : jamais l'e-mail ni l'adresse).   -->
   <div class="tampon" id="tampon-depot" hidden><span data-l="ar">مغلق حاليًا</span></div>
-  <form id="depot-form" novalidate>
+  <form id="depot-form" novalidate data-email-affiche="non">
   <fieldset class="depot-champs" id="depot-champs">
     <legend><span data-l="ar">الصنف والعنوان</span></legend>
     <div class="grille-champs">
@@ -97,6 +101,14 @@
     <p id="depot-statut" role="status"></p>
   </fieldset>
   </form>
+  <div class="depot-affiche" id="depot-affiche" hidden>
+    <h2><span data-l="ar">لافتتك جاهزة</span></h2>
+    <img src="../../assets/panneau-exemple.svg" alt="لافتتك" width="297" height="210" loading="lazy">
+    <a class="btn-depot" href="#depot-affiche"><span data-l="ar">تحميل اللافتة (PDF)</span></a>
+    <p class="aide"><span data-l="ar">ورقة A4 بشكل أفقي. للشرفة، أرسل نفس الملف إلى مطبعة: يمكنها تكبيره دون فقدان الجودة.</span></p>
+    <p class="aide"><span data-l="ar">يفتح رمز QR إعلانك بمجرد نشره (حوالي ساعتين).</span></p>
+    <p class="aide affiche-mail" hidden><span data-l="ar">أرسلناها لك أيضًا بالبريد الإلكتروني.</span></p>
+  </div>
 </section>
 <section class="bloc regles">
   <h2><span data-l="ar">القواعد ببساطة</span></h2>
@@ -116,6 +128,7 @@
 <p class="autre-langue wrap"><a href="../../deposer/" hreflang="fr" rel="alternate">هذه الصفحة بالفرنسية</a></p>
 <footer id="pied" class="pied"><div class="wrap"><p class="pied-legal"><span data-l="ar"><a href="https://clicvia.com/ar/confidentialite/" rel="noopener">الخصوصية</a> · <a href="https://clicvia.com/ar/conditions/" rel="noopener">شروط الاستعمال</a></span></p></div></footer>
 <script src="../../donnees/decoupage.js?v=d4e3f18d33" defer></script>
-<script src="../../assets/deposer.js?v=8443097cee" defer></script>
+<script src="../../assets/panneau.js?v=e67120db35" defer></script>
+<script src="../../assets/deposer.js?v=e67120db35" defer></script>
 </body>
 </html>

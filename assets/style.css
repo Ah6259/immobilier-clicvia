@@ -1933,3 +1933,11 @@ html[dir="rtl"] .aide-une{right:auto;left:-7px}
 /* 21/12/2026 (Ahmed, § 87.5) : « Déjà inscrit ? Payer avec votre code » = petit lien, plus un gros bouton sous le formulaire */
 details.paiement>summary.lien-paiement{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:inherit;opacity:.9;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;list-style:none}
 details.paiement>summary.lien-paiement::-webkit-details-marker{display:none}
+/* AFFICHE « À louer / À vendre » (26/12/2026) : exemple au-dessus du formulaire de dépôt, puis la vraie après l'envoi */
+.affiche-promo{display:flex;align-items:center;gap:14px;padding:12px}
+.affiche-promo img{width:132px;height:auto;flex:none;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.affiche-promo p{margin:0;display:grid;gap:4px;font-size:14.5px;line-height:1.4}
+.affiche-promo b{font-size:16px}
+.depot-affiche:not([hidden]){display:grid;gap:12px;justify-items:start;margin-top:20px;scroll-margin-top:90px}
+.depot-affiche h2,.depot-affiche p{margin:0}
+.depot-affiche img{width:100%;max-width:460px;height:auto;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.28)}

@@ -73,6 +73,26 @@
     return (tyt + (ch !== "" && /^\d+$/.test(ch) ? " S+" + ch : "") + (tr === "vente" ? " à vendre" : " à louer") + (lieu ? " — " + lieu : "")).slice(0, 70);
   }
 
+  // AFFICHE (26/12/2026, idée d'Ahmed) : après l'envoi, « À LOUER » / « À VENDRE » prête à imprimer (assets/panneau.js, module commun avec le service
+  // d'e-mails, ne pas le modifier ici) ; jamais de prix ; téléphone seulement si la case « afficher » est cochée ; QR code -> l'annonce (code = son identifiant).
+  function codeAffiche() { return [].map.call(crypto.getRandomValues(new Uint8Array(5)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function montrerAffiche(form, a) {
+    var z = document.getElementById("depot-affiche"); if (!z) return;
+    try {
+      a.url = PANNEAU.adresse(a.gouvernorat, a.code);
+      z.querySelector("img").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PANNEAU.svg(a));
+      var b = z.querySelector("a.btn-depot"), fichier = new Blob([PANNEAU.pdf(a)], { type: "application/pdf" });
+      b.href = URL.createObjectURL(fichier); b.download = PANNEAU.nom(a);
+      z.hidden = false; if (z.scrollIntoView) z.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) { z.hidden = true; }
+    // copie par e-mail (service commun api-email.clicvia.com) : jamais bloquant ; interrupteur = EMAIL_AFFICHE de construire_site.py
+    if (form.getAttribute("data-email-affiche") === "oui") try {
+      fetch("https://api-email.clicvia.com/affiche", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ site: "immobilier",
+        langue: document.documentElement.lang === "ar" ? "ar" : "fr", email: a.email, transaction: a.transaction, type: a.type, chambres: a.chambres, telephone: a.telephone, gouvernorat: a.gouvernorat, code: a.code })
+      }).then(function (r) { var m = z.querySelector(".affiche-mail"); if (r.ok && m) m.hidden = false; }, function () {});
+    } catch (e) { /* le PDF est déjà proposé */ }
+  }
+
   function demarrer() {
     var form = document.getElementById("depot-form");
     if (!form) return;
@@ -155,6 +175,10 @@
       e.preventDefault();
       if (!ouvert) return;
       if (!form.checkValidity()) { statut.textContent = T("Vérifiez les champs obligatoires.", "تحقق من الخانات الإجبارية."); return; }
+      var v = function (n) { var c = form.querySelector('[name="' + n + '"]'); return !c ? "" : c.type === "checkbox" ? (c.checked ? c.value : "") : c.value.trim(); };
+      var code = fb || v("transaction") === "demande" || !window.PANNEAU ? "" : codeAffiche();     // affiche « À louer / À vendre »
+      var affiche = code && { transaction: v("transaction") === "vente" ? "vente" : "location", type: v("type"), chambres: v("chambres"), gouvernorat: v("gouvernorat"), code: code,
+        telephone: v("afficher_telephone") ? v("telephone") : "", email: v("email") };
       var d = new FormData();
       Object.keys(CHAMPS).forEach(function (k) {
         var c = form.querySelector('[name="' + k + '"]' + "");
@@ -167,7 +191,8 @@
         else if (k === "description" && fb) d.append(CHAMPS[k], c.value.trim() + "\n#fb:" + fb.value.trim());
         else if (k === "titre" && fb && c.value.trim().length < 5) d.append(CHAMPS[k], titreFb(form));
         else if (k === "email" && fb) d.append(CHAMPS[k], "facebook@immobilier.clicvia.com");
-        else if (k === "description" && avant) d.append(CHAMPS[k], c.value.trim() + "\n#avant-" + avant);
+        else if (k === "description" && avant) d.append(CHAMPS[k], c.value.trim() + "\n#avant-" + avant + (code ? "\n#code-" + code : ""));
+        else if (k === "description" && code) d.append(CHAMPS[k], c.value.trim() + "\n#code-" + code);
         else d.append(CHAMPS[k], c.value);
       });
       statut.textContent = T("Envoi…", "جارٍ الإرسال…");
@@ -176,6 +201,7 @@
         delegations(form);
         statut.textContent = T("Merci ! Votre annonce est bien reçue : elle sera en ligne dans environ 2 heures, après vérification automatique.",
                                "شكرًا! وصلنا إعلانك: سيُنشر في حوالي ساعتين بعد التحقق الآلي.");
+        if (affiche) montrerAffiche(form, affiche);
       }, function () { statut.textContent = T("Échec de l’envoi : vérifiez votre connexion.", "تعذّر الإرسال: تحقق من الاتصال."); });
     });
   }

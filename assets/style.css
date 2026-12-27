@@ -1941,3 +1941,21 @@ details.paiement>summary.lien-paiement::-webkit-details-marker{display:none}
 .depot-affiche:not([hidden]){display:grid;gap:12px;justify-items:start;margin-top:20px;scroll-margin-top:90px}
 .depot-affiche h2,.depot-affiche p{margin:0}
 .depot-affiche img{width:100%;max-width:460px;height:auto;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.28)}
+
+/* Photos des annonces déposées (27/12/2026, IM.29) */
+.depot-photos:not([hidden]){display:grid;gap:8px;margin:14px 0}
+.dp-titre{font-weight:600;font-size:14px}
+.dp-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dp-liste:empty,.dp-note:empty{display:none}
+.dp-liste li{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden}
+.dp-liste img{width:100%;height:100%;object-fit:cover;display:block}
+.dp-liste button{position:absolute;top:0;inset-inline-end:0;width:44px;height:44px;border:0;background:none;color:#fff;font-size:15px;cursor:pointer}
+.dp-liste button::before{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(0,0,0,.65);z-index:-1}
+.dp-liste button{isolation:isolate}
+.dp-ajouter:not([hidden]){position:relative;display:flex}
+.dp-ajouter input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dp-ajouter>span{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:2px dashed var(--terre-t);border-radius:10px;color:var(--terre-t);font-weight:600}
+.dp-ajouter>input:focus-visible+span{outline:3px solid var(--or,#F2B33D);outline-offset:2px}
+.dp-ajouter svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.depot-photos p{margin:0;font-size:14px}
+.an-signaler{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;opacity:.8}

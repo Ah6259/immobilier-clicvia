@@ -299,7 +299,12 @@
       '<h3 class="an-titre">' + titre + '</h3>' + sous + '<p class="an-lieu">' + ICO.lieu + lieu + '</p>' +
       // a.an : annonce de plus de 3 mois (90 jours) gardée pour un gouvernorat faible (17/10/2026), même texte que construire_site.py
       (a.an ? '<p class="an-ancienne">' + L("⏳ Annonce de plus de 3 mois : vérifiez qu’elle est toujours disponible.", "⏳ إعلان عمره أكثر من 3 أشهر: تأكّد أنه ما زال متاحًا.") + '</p>' : "") +
-      texte + actions(a, racine) + lienEstimer(a, racine) + '</div></article>';
+      texte + signaler(a) + actions(a, racine) + lienEstimer(a, racine) + '</div></article>';
+  }
+  // photos d'une annonce déposée chez nous (27/12/2026, IM.29) : « Signaler les photos » (assets/page.js) ; même bouton que bouton_signaler() du robot
+  function signaler(a) {
+    var m = /^https:\/\/photos\.clicvia\.com\/immobilier\/([0-9a-f]{10})\//.exec(a.ph || "");
+    return m ? '<button type="button" class="an-signaler" data-signaler="' + m[1] + '">' + L("Signaler les photos", "الإبلاغ عن الصور") + '</button>' : "";
   }
   // « Nouveau » (nw : vue il y a 3 jours au plus) et « Prix baissé de X % » (pb) : calculés par le robot (collecter.py), même texte
   function badgesPrix(a, court) {
@@ -315,7 +320,7 @@
   // même calcul que id_partage() du robot et window.idPartage (page.js peut être chargé après ce fichier)
   function idFiche(a) { return String(a.i).replace(/[^a-z0-9-]/g, function (c) { return "-x" + c.charCodeAt(0).toString(16) + "-"; }); }
   function boutonFiche(a) {
-    return a.fd ? '<button class="an-fiche" type="button" data-fiche="' + E(idFiche(a)) + '" data-url="' + U(a.u) + '">' +
+    return a.v === "d" ? "" : a.fd ? '<button class="an-fiche" type="button" data-fiche="' + E(idFiche(a)) + '" data-url="' + U(a.u) + '">' +
       L("Description et contact", "الوصف والاتصال") + '</button>' : "";   // 27/10/2026 (Ahmed) : les photos glissent sur la carte
   }
   function actions(a, racine) { return boutonFiche(a) + actionsContact(a, racine); }

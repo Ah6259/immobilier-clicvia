@@ -49,7 +49,7 @@
       var n = a[k];
       if (n.length === 1) return n[0];
       var v = x[n[0]];
-      k = (v === null || v === undefined) ? (n[2] ? n[3] : n[4]) : (v <= n[1] ? n[3] : n[4]);
+      k = (v === null || v === undefined) ? (n[2] ? n[3] : n[4]) : (v <= n[1] + 1e-12 ? n[3] : n[4]);   // marge : MARGE_SEUIL de robot/modele_ia.py (27/12/2026)
     }
   }
   var SORTES_SPECIALES = ["etage_villa", "duplex", "penthouse", "studio", "villa", "maison_trad"];   // = SPECIAUX de robot/modele_ia.py

@@ -569,6 +569,16 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
     window.ouvrirFiche(b.getAttribute("data-fiche"), b.closest("article, .annonce"));
   });
 
+  // « Signaler les photos » d'une annonce déposée chez nous (27/12/2026, IM.29) : service photos.clicvia.com, cachées après 2 signalements
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest(".an-signaler"); if (!b || b.disabled) return;
+    if (!window.confirm(T("Signaler ces photos (fausses, volées ou choquantes) ?", "الإبلاغ عن هذه الصور (كاذبة أو مسروقة أو صادمة)؟"))) return;
+    b.disabled = true;
+    fetch("https://photos.clicvia.com/signaler", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ site: "immobilier", code: b.getAttribute("data-signaler") }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); b.textContent = T("Merci, c’est signalé", "شكرًا، تم الإبلاغ"); })
+      .catch(function () { b.disabled = false; b.textContent = T("Échec : réessayez", "فشل: أعد المحاولة"); });
+  });
+
   // ---- Protection légère contre la copie (sans gêner les visiteurs) ----
   try {
     if (window.top !== window.self && window.top.location.hostname !== location.hostname) window.top.location = location.href;

@@ -93,6 +93,46 @@
     } catch (e) { /* le PDF est déjà proposé */ }
   }
 
+  // PHOTOS (27/12/2026, IM.29, Ahmed : « 4 photos par annonce ») : 4 au plus, réduites et réécrites dans le téléphone (la position GPS disparaît), envoyées
+  // au service photos.clicvia.com (projets-ahmed, « outils communs/depot-photos ») au moment de l'envoi, une par une ; « #photos-N » à la fin du texte
+  // (robot/sources/depot.py). Une photo ratée ne bloque jamais l'annonce.
+  var API_PHOTOS = "https://photos.clicvia.com", MAX_PHOTOS = 4, MAX_OCTETS = 215 * 1024;
+  function ouvrirImage(f) {
+    var secours = function () { return new Promise(function (ok, non) {
+      var u = URL.createObjectURL(f), i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { URL.revokeObjectURL(u); non(new Error("image")); }; i.src = u; }); };
+    return window.createImageBitmap ? createImageBitmap(f, { imageOrientation: "from-image" }).catch(secours) : secours();
+  }
+  function dessiner(i, cote) {
+    var l = i.width, h = i.height, k = Math.min(1, cote / Math.max(l, h)), c = document.createElement("canvas");
+    if (!l || !h) throw new Error("image");
+    c.width = Math.max(1, Math.round(l * k)); c.height = Math.max(1, Math.round(h * k));
+    var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height);
+    return c;
+  }
+  function reduire(f) {
+    return ouvrirImage(f).then(function (i) {
+      var essais = [[1280, .8], [1280, .68], [1280, .55], [1024, .6], [800, .55], [640, .5]], mini = dessiner(i, 220).toDataURL("image/jpeg", .7);
+      function suite(n) {
+        if (n >= essais.length) return Promise.reject(new Error("poids"));
+        return new Promise(function (ok) { dessiner(i, essais[n][0]).toBlob(ok, "image/jpeg", essais[n][1]); })
+          .then(function (b) { return b && b.type === "image/jpeg" && b.size <= MAX_OCTETS ? { blob: b, mini: mini } : suite(n + 1); });
+      }
+      return suite(0);
+    });
+  }
+  // -> nombre de photos vraiment reçues (elles se suivent toujours : 0, 1, 2, 3)
+  function envoyerPhotos(photos, code, dire) {
+    var cle = [].map.call(crypto.getRandomValues(new Uint8Array(16)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""), recues = 0;
+    function une(b, essai) {
+      return fetch(API_PHOTOS + "/photo?site=immobilier&code=" + code + "&n=" + recues + "&cle=" + cle, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: b })
+        .then(function (r) { return r.ok || (essai && r.status === 409) ? true : r.status >= 500 && !essai ? une(b, 1) : false; },
+              function () { return essai ? false : une(b, 1); });
+    }
+    return photos.reduce(function (p, x, i) {
+      return p.then(function () { dire(i + 1); return une(x.blob, 0); }).then(function (ok) { if (ok) recues++; });
+    }, Promise.resolve()).then(function () { return recues; });
+  }
+
   function demarrer() {
     var form = document.getElementById("depot-form");
     if (!form) return;
@@ -167,19 +207,55 @@
       var cond = form.querySelector('[name="conditions"]'); if (cond) { cond.checked = true; }
       var ti = form.querySelector('[name="titre"]'); if (ti) { ti.required = false; ti.placeholder = T("(facultatif : fait tout seul)", "(اختياري)"); }
     }
-    var ouvert = !!DEPOT_URL;
+    // choix des photos : aperçus, retrait, 4 au plus ; caché pour une demande et pour un lien Facebook
+    var zp = document.getElementById("depot-photos"), photos = [], enCours = 0;
+    var sansPhotos = function () { return !!fb || form.querySelector('[name="transaction"]').value === "demande"; };
+    var note = function (t) { var n = zp && zp.querySelector(".dp-note"); if (n) n.textContent = t; };
+    function montrerPhotos() {
+      if (!zp) return;
+      zp.hidden = sansPhotos();
+      var l = zp.querySelector(".dp-liste"); l.innerHTML = "";
+      photos.forEach(function (x, i) {
+        var li = document.createElement("li"), im = document.createElement("img"), b = document.createElement("button");
+        im.src = x.mini; im.alt = T("Photo ", "صورة ") + (i + 1); b.type = "button"; b.textContent = "✕"; b.setAttribute("aria-label", T("Retirer la photo ", "حذف الصورة ") + (i + 1));
+        b.addEventListener("click", function () { photos.splice(i, 1); note(""); montrerPhotos(); });
+        li.appendChild(im); li.appendChild(b); l.appendChild(li);
+      });
+      zp.querySelector(".dp-ajouter").hidden = photos.length + enCours >= MAX_PHOTOS;
+    }
+    if (zp) {
+      zp.querySelector("input").addEventListener("change", function (e) {
+        var place = MAX_PHOTOS - photos.length - enCours, tous = [].slice.call(e.target.files || []), f = tous.slice(0, Math.max(0, place)), rate = 0;
+        e.target.value = "";
+        if (!f.length) return;
+        enCours += f.length; montrerPhotos(); note(T("Préparation des photos…", "جارٍ تجهيز الصور…"));
+        f.reduce(function (p, x) {
+          return p.then(function () { return reduire(x); }).then(function (r) { photos.push(r); }, function () { rate++; }).then(function () { enCours--; montrerPhotos(); });
+        }, Promise.resolve()).then(function () {
+          note(rate ? T("Une photo n’a pas pu être lue : essayez-en une autre.", "تعذّرت قراءة صورة: جرّب صورة أخرى.") : tous.length > f.length ? T("4 photos au plus.", "4 صور على الأكثر.") : "");
+        });
+      });
+      form.addEventListener("change", function (e) { if (e.target.name === "transaction") montrerPhotos(); });
+      montrerPhotos();
+    }
+    var ouvert = !!DEPOT_URL, envoiEnCours = false;
     document.getElementById("depot-champs").disabled = !ouvert;
     var tampon = document.getElementById("tampon-depot"); if (tampon) tampon.hidden = ouvert;
     var statut = document.getElementById("depot-statut");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!ouvert) return;
+      if (!ouvert || envoiEnCours) return;
+      if (enCours) { statut.textContent = T("Un instant : vos photos se préparent.", "لحظة: صورك قيد التجهيز."); return; }
       if (!form.checkValidity()) { statut.textContent = T("Vérifiez les champs obligatoires.", "تحقق من الخانات الإجبارية."); return; }
       var v = function (n) { var c = form.querySelector('[name="' + n + '"]'); return !c ? "" : c.type === "checkbox" ? (c.checked ? c.value : "") : c.value.trim(); };
       var code = fb || v("transaction") === "demande" || !window.PANNEAU ? "" : codeAffiche();     // affiche « À louer / À vendre »
       var affiche = code && { transaction: v("transaction") === "vente" ? "vente" : "location", type: v("type"), chambres: v("chambres"), gouvernorat: v("gouvernorat"), code: code,
         telephone: v("afficher_telephone") ? v("telephone") : "", email: v("email") };
-      var d = new FormData();
+      var aEnvoyer = code && !sansPhotos() ? photos.slice() : [];
+      envoiEnCours = true;
+      (aEnvoyer.length ? envoyerPhotos(aEnvoyer, code, function (i) { statut.textContent = T("Envoi des photos : " + i + " sur " + aEnvoyer.length + "…", "إرسال الصور: " + i + " من " + aEnvoyer.length + "…"); })
+                       : { then: function (f) { f(0); } }).then(function (recues) {
+      var d = new FormData(), fin = code ? (recues ? "\n#photos-" + recues : "") + "\n#code-" + code : "";
       Object.keys(CHAMPS).forEach(function (k) {
         var c = form.querySelector('[name="' + k + '"]' + "");
         if (!c || !CHAMPS[k]) return;
@@ -191,18 +267,22 @@
         else if (k === "description" && fb) d.append(CHAMPS[k], c.value.trim() + "\n#fb:" + fb.value.trim());
         else if (k === "titre" && fb && c.value.trim().length < 5) d.append(CHAMPS[k], titreFb(form));
         else if (k === "email" && fb) d.append(CHAMPS[k], "facebook@immobilier.clicvia.com");
-        else if (k === "description" && avant) d.append(CHAMPS[k], c.value.trim() + "\n#avant-" + avant + (code ? "\n#code-" + code : ""));
-        else if (k === "description" && code) d.append(CHAMPS[k], c.value.trim() + "\n#code-" + code);
+        else if (k === "description" && avant) d.append(CHAMPS[k], c.value.trim() + "\n#avant-" + avant + fin);
+        else if (k === "description" && code) d.append(CHAMPS[k], c.value.trim() + fin);
         else d.append(CHAMPS[k], c.value);
       });
       statut.textContent = T("Envoi…", "جارٍ الإرسال…");
       fetch(DEPOT_URL, { method: "POST", mode: "no-cors", body: d }).then(function () {
+        envoiEnCours = false; photos = [];
         form.reset();
-        delegations(form);
+        delegations(form); montrerPhotos();
         statut.textContent = T("Merci ! Votre annonce est bien reçue : elle sera en ligne dans environ 2 heures, après vérification automatique.",
-                               "شكرًا! وصلنا إعلانك: سيُنشر في حوالي ساعتين بعد التحقق الآلي.");
+                               "شكرًا! وصلنا إعلانك: سيُنشر في حوالي ساعتين بعد التحقق الآلي.")
+          + (aEnvoyer.length > recues ? " " + T(recues ? "Seulement " + recues + " photo(s) sur " + aEnvoyer.length + " ont pu être envoyées." : "Vos photos n’ont pas pu être envoyées : l’annonce sera publiée sans photo.",
+                                                 recues ? "تم إرسال " + recues + " من " + aEnvoyer.length + " صور فقط." : "تعذّر إرسال الصور: سيُنشر الإعلان دون صور.") : "");
         if (affiche) montrerAffiche(form, affiche);
-      }, function () { statut.textContent = T("Échec de l’envoi : vérifiez votre connexion.", "تعذّر الإرسال: تحقق من الاتصال."); });
+      }, function () { envoiEnCours = false; statut.textContent = T("Échec de l’envoi : vérifiez votre connexion.", "تعذّر الإرسال: تحقق من الاتصال."); });
+      });
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else demarrer();

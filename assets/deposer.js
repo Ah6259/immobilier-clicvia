@@ -133,6 +133,39 @@
     }, Promise.resolve()).then(function () { return recues; });
   }
 
+  // POSITION (27/12/2026, Ahmed : GPS ou adresse, comme les plateformes infirmier / médecin) : assets/position.js (module commun). Seule une case d'environ
+  // 300 m part avec l'annonce (« #zone-lat,lon » à la fin du texte, robot/sources/depot.py) ; centres des lieux : prix/carte.js, lu au 1er toucher.
+  var centres = null;
+  function lireCentres() {
+    if (!centres) centres = new Promise(function (ok) {
+      if (window.CARTE_PRIX) return ok(window.CARTE_PRIX);
+      var s = document.createElement("script"); s.src = (document.documentElement.getAttribute("data-racine") || "") + "prix/carte.js";
+      s.onload = function () { ok(window.CARTE_PRIX || {}); }; s.onerror = function () { centres = null; ok({}); }; document.head.appendChild(s);
+    });
+    return centres;
+  }
+  function installerPosition(form, z) {
+    var v = function (n) { return form.querySelector('[name="' + n + '"]').value; };
+    // lieu choisi dans les listes : le plus précis qui a un centre connu
+    function lieu(D) {
+      var g = v("gouvernorat"), s = function (x) { return x.g === g && x.p; };
+      var q = v("localite") && (D.q || []).filter(function (x) { return s(x) && (slug(x.fr) === slug(v("localite")) || x.q === slug(v("localite"))); })[0];
+      var d = v("lieu") && (D.d || []).filter(function (x) { return s(x) && slug(x.fr) === slug(v("lieu")); })[0];
+      return { g: g, q: q, d: d, gv: (D.g || []).filter(s)[0] };
+    }
+    return window.POSITION_BIEN.installer(z, {
+      depart: function () { return lireCentres().then(function (D) { var l = lieu(D), x = l.q || l.d || l.gv; return x ? [x.p[0], x.p[1], l.q ? 15 : l.d ? 13 : 10] : null; }); },
+      controle: function (la, lo) { return lireCentres().then(function (D) {
+        var l = lieu(D), km = function (x) { return window.POSITION_BIEN.km(la, lo, x.p[0], x.p[1]); }, nom = function (x) { return document.documentElement.lang === "ar" && x.ar ? x.ar : x.fr; };
+        if (l.q && km(l.q) > 5) return nom(l.q);
+        // délégations de tailles très différentes : la bonne est parmi les 3 centres les plus proches du point
+        var pres = (D.d || []).filter(function (x) { return x.p; }).sort(function (a, b) { return km(a) - km(b); }).slice(0, 3);
+        if (l.d && !l.q && pres.indexOf(l.d) < 0) return nom(l.d);
+        return l.gv && !l.d && pres.length && !pres.some(function (x) { return x.g === l.g; }) ? nom(l.gv) : "";
+      }); }
+    });
+  }
+
   function demarrer() {
     var form = document.getElementById("depot-form");
     if (!form) return;
@@ -238,6 +271,10 @@
       form.addEventListener("change", function (e) { if (e.target.name === "transaction") montrerPhotos(); });
       montrerPhotos();
     }
+    var zpos = document.getElementById("depot-position"), pos = zpos && window.POSITION_BIEN ? installerPosition(form, zpos) : null;
+    var montrerPos = function () { if (zpos) zpos.hidden = !pos || sansPhotos(); };       // ni pour une demande, ni pour un lien Facebook
+    form.addEventListener("change", function (e) { if (e.target.name === "transaction") montrerPos(); });
+    montrerPos();
     var ouvert = !!DEPOT_URL, envoiEnCours = false;
     document.getElementById("depot-champs").disabled = !ouvert;
     var tampon = document.getElementById("tampon-depot"); if (tampon) tampon.hidden = ouvert;
@@ -247,6 +284,12 @@
       if (!ouvert || envoiEnCours) return;
       if (enCours) { statut.textContent = T("Un instant : vos photos se préparent.", "لحظة: صورك قيد التجهيز."); return; }
       if (!form.checkValidity()) { statut.textContent = T("Vérifiez les champs obligatoires.", "تحقق من الخانات الإجبارية."); return; }
+      if (pos && !zpos.hidden && pos.aConfirmer()) {
+        statut.textContent = T("Confirmez la position du bien (ou retirez-la), puis envoyez.", "أكّد موقع العقار (أو احذفه) ثم أرسل.");
+        if (zpos.scrollIntoView) zpos.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      var zone = pos && !zpos.hidden ? pos.valeur() : "";
       var v = function (n) { var c = form.querySelector('[name="' + n + '"]'); return !c ? "" : c.type === "checkbox" ? (c.checked ? c.value : "") : c.value.trim(); };
       var code = fb || v("transaction") === "demande" || !window.PANNEAU ? "" : codeAffiche();     // affiche « À louer / À vendre »
       var affiche = code && { transaction: v("transaction") === "vente" ? "vente" : "location", type: v("type"), chambres: v("chambres"), gouvernorat: v("gouvernorat"), code: code,
@@ -255,7 +298,7 @@
       envoiEnCours = true;
       (aEnvoyer.length ? envoyerPhotos(aEnvoyer, code, function (i) { statut.textContent = T("Envoi des photos : " + i + " sur " + aEnvoyer.length + "…", "إرسال الصور: " + i + " من " + aEnvoyer.length + "…"); })
                        : { then: function (f) { f(0); } }).then(function (recues) {
-      var d = new FormData(), fin = code ? (recues ? "\n#photos-" + recues : "") + "\n#code-" + code : "";
+      var d = new FormData(), fin = code ? (zone ? "\n#zone-" + zone : "") + (recues ? "\n#photos-" + recues : "") + "\n#code-" + code : "";
       Object.keys(CHAMPS).forEach(function (k) {
         var c = form.querySelector('[name="' + k + '"]' + "");
         if (!c || !CHAMPS[k]) return;
@@ -274,10 +317,11 @@
       statut.textContent = T("Envoi…", "جارٍ الإرسال…");
       fetch(DEPOT_URL, { method: "POST", mode: "no-cors", body: d }).then(function () {
         envoiEnCours = false; photos = [];
-        form.reset();
-        delegations(form); montrerPhotos();
+        form.reset(); if (pos) pos.effacer();
+        delegations(form); montrerPhotos(); montrerPos();
         statut.textContent = T("Merci ! Votre annonce est bien reçue : elle sera en ligne dans environ 2 heures, après vérification automatique.",
                                "شكرًا! وصلنا إعلانك: سيُنشر في حوالي ساعتين بعد التحقق الآلي.")
+          + (affiche && form.getAttribute("data-email-affiche") === "oui" ? " " + T("Dès qu’elle est en ligne, vous recevez un e-mail avec votre affiche.", "بمجرد نشره، تصلك رسالة بريد إلكتروني مع لافتتك.") : "")
           + (aEnvoyer.length > recues ? " " + T(recues ? "Seulement " + recues + " photo(s) sur " + aEnvoyer.length + " ont pu être envoyées." : "Vos photos n’ont pas pu être envoyées : l’annonce sera publiée sans photo.",
                                                  recues ? "تم إرسال " + recues + " من " + aEnvoyer.length + " صور فقط." : "تعذّر إرسال الصور: سيُنشر الإعلان دون صور.") : "");
         if (affiche) montrerAffiche(form, affiche);

@@ -236,6 +236,7 @@
   }
   var POS = null, POS_DE = null;
   function posDe(a) {                      // position du quartier de l'annonce, ou null (quartier inconnu ou pas encore placé)
+    if (a.po) return a.po;                 // annonce déposée chez nous : zone d'environ 300 m donnée par l'annonceur (27/12/2026)
     var C = window.CARTE_PRIX;
     if (!C || !C.q) return null;
     if (POS_DE !== C) { POS = {}; POS_DE = C; C.q.forEach(function (x) { if (x.p) POS[x.g + "/" + x.q] = x.p; }); }
@@ -299,9 +300,13 @@
       '<h3 class="an-titre">' + titre + '</h3>' + sous + '<p class="an-lieu">' + ICO.lieu + lieu + '</p>' +
       // a.an : annonce de plus de 3 mois (90 jours) gardée pour un gouvernorat faible (17/10/2026), même texte que construire_site.py
       (a.an ? '<p class="an-ancienne">' + L("⏳ Annonce de plus de 3 mois : vérifiez qu’elle est toujours disponible.", "⏳ إعلان عمره أكثر من 3 أشهر: تأكّد أنه ما زال متاحًا.") + '</p>' : "") +
-      texte + signaler(a) + actions(a, racine) + lienEstimer(a, racine) + '</div></article>';
+      texte + zoneBien(a) + signaler(a) + actions(a, racine) + lienEstimer(a, racine) + '</div></article>';
   }
   // photos d'une annonce déposée chez nous (27/12/2026, IM.29) : « Signaler les photos » (assets/page.js) ; même bouton que bouton_signaler() du robot
+  // zone d'environ 300 m donnée par l'annonceur (27/12/2026) ; même lien que lien_zone() du robot
+  function zoneBien(a) {
+    return a.po ? '<a class="an-signaler an-zone" href="https://www.openstreetmap.org/#map=16/' + (+a.po[0]).toFixed(3) + '/' + (+a.po[1]).toFixed(3) + '" target="_blank" rel="noopener nofollow">' + L("Voir la zone du bien (environ 300 m)", "عرض منطقة العقار (حوالي 300 م)") + '</a>' : "";
+  }
   function signaler(a) {
     var m = /^https:\/\/photos\.clicvia\.com\/immobilier\/([0-9a-f]{10})\//.exec(a.ph || "");
     return m ? '<button type="button" class="an-signaler" data-signaler="' + m[1] + '">' + L("Signaler les photos", "الإبلاغ عن الصور") + '</button>' : "";

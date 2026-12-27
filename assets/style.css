@@ -1959,3 +1959,19 @@ details.paiement>summary.lien-paiement::-webkit-details-marker{display:none}
 .dp-ajouter svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 .depot-photos p{margin:0;font-size:14px}
 .an-signaler{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;opacity:.8}
+
+/* Position du bien dans le formulaire de dépôt (27/12/2026, assets/position.js) */
+.depot-position:not([hidden]){display:grid;gap:8px;margin:14px 0}
+.depot-position p{margin:0;font-size:14px}
+.pb-aide{color:var(--doux)}
+.pb-choix{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pb-choix button,.pb-ok,.pb-retirer{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:6px 8px;border-radius:10px;border:2px solid var(--terre-t);background:none;color:var(--terre-t);font:inherit;font-weight:600;font-size:14.5px;line-height:1.25;cursor:pointer}
+.pb-choix svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+.pb-bloc:not([hidden]){display:grid;gap:8px}
+.pb-carte{height:300px;border-radius:10px;overflow:hidden;isolation:isolate;z-index:0}
+.pb-etat:empty{display:none}
+.pb-ok:not([hidden]){background:#2E6B4A;border-color:#2E6B4A;color:#fff}
+.pb-ok[hidden]{display:none}
+.pb-retirer{min-height:44px;border:0;text-decoration:underline;font-weight:400}
+.pb-epingle{background:none;border:0}
+a.an-zone{display:inline-flex;align-items:center}

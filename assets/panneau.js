@@ -1,6 +1,6 @@
 /* PANNEAU « À LOUER / À VENDRE » (26/12/2026, idée d'Ahmed) : affiche A4 HORIZONTALE en PDF d'imprimeur (contours, aucune police à installer,
    agrandissable sans perte). Règles d'Ahmed : horizontale, JAMAIS de prix, français seulement, peu de mots, téléphone très gros,
-   orange = à louer, rouge = à vendre, QR code vers l'annonce, immobilier.clicvia.com en bas.
+   orange = à louer, rouge = à vendre, QR code vers l'annonce, immobilier.clicvia.com (ou voiture.clicvia.com : a.site = "voiture") en bas.
    Source : projets-ahmed « outils communs/email-clients/panneau/panneau.src.js » -> fabriquer.py -> panneau.js (copié tel quel dans le site
    immobilier : assets/panneau.js, et inséré dans le Worker par deployer.py). NE PAS MODIFIER panneau.js À LA MAIN. */
 var PANNEAU = (function () {
@@ -10,6 +10,9 @@ var PANNEAU = (function () {
   var L = 297, H = 210, NOIR = "#111111", BLANC = "#FFFFFF";
   var TYPES = { appartement: "Appartement", maison: "Maison", bureau: "Bureau", commerce: "Local commercial", industriel: "Entrepôt", terrain: "Terrain à bâtir",
                 terrainind: "Terrain industriel", agricole: "Terrain agricole", autre: "Bien immobilier", duplex: "Duplex" };
+  // site voiture (27/12/2026, « oui » d'Ahmed) : a.site = "voiture" -> marque + modèle + année, sinon la catégorie
+  var VEHICULES = { voiture: "Voiture", moto: "Moto", utilitaire: "Utilitaire", camion: "Camion", bus: "Bus", camping: "Camping-car", chantier: "Engin de chantier", agricole: "Matériel agricole", chariot: "Chariot élévateur", piece: "Pièce auto" };
+  var SIGLES = /^(bmw|mg|byd|ds|gmc|baic|dfsk|ktm|sym|jac|man|daf|jcb|vw|zx)$/i;
 
   /* ---- QR code (octets, correction M, versions 1 à 10) ---- */
   var BLOCS = [0, [10, 1, 16], [16, 1, 28], [26, 1, 44], [18, 2, 32], [24, 2, 43], [16, 4, 27], [18, 4, 31], [22, 2, 38, 2, 39], [22, 3, 36, 2, 37], [26, 4, 43, 1, 44]];
@@ -97,18 +100,36 @@ var PANNEAU = (function () {
     return "M" + [x + r, y] + "L" + [X - r, y] + "C" + [X - k, y, X, y + k, X, y + r] + "L" + [X, Y - r] + "C" + [X, Y - k, X - k, Y, X - r, Y] + "L" + [x + r, Y] + "C" + [x + k, Y, x, Y - k, x, Y - r] + "L" + [x, y + r] + "C" + [x, y + k, x + k, y, x + r, y] + "Z";
   }
   function numero(t) { var c = String(t || "").replace(/\D/g, "").replace(/^(00)?216(?=\d{8}$)/, ""); return /^[2-57-9]\d{7}$/.test(c) ? c.slice(0, 2) + " " + c.slice(2, 5) + " " + c.slice(5) : ""; }
+  // seulement les lettres que l'imprimerie connaît (jamais d'arabe ni d'emoji : règle d'Ahmed)
+  function propre(t, max) { return String(t || "").normalize("NFC").split("").filter(function (c) { return LETTRES[c]; }).join("").replace(/ +/g, " ").trim().slice(0, max).trim(); }
+  function vehicule(a) {
+    var ma = propre(a.marque, 30).split(" ").map(function (m) { return SIGLES.test(m) ? m.toUpperCase() : m.replace(/(^|-)([a-zéè])/g, function (t, x, c) { return x + c.toUpperCase(); }); }).join(" ");
+    var mo = propre(a.modele, 40), n = /^(19|20)\d\d$/.test(String(a.annee || "")) ? String(a.annee) : "", nu = function (t) { return t.toLowerCase(); };
+    if (mo && ma && (nu(mo) === nu(ma) || nu(mo).indexOf(nu(ma) + " ") === 0)) ma = "";          // « Renault » + « Renault Clio »
+    mo = mo.replace(/^[a-zéè]/, function (c) { return c.toUpperCase(); });
+    var x = [ma, mo].filter(Boolean).join(" ");
+    return x.length > 1 ? x + (n ? " " + n : "") : VEHICULES[a.cat] || VEHICULES.voiture;
+  }
+  // une ligne si elle reste grande, sinon deux lignes coupées à l'espace qui les équilibre
+  function lignes(t, large) {
+    var m = t.split(" "), mieux = [t], w = largeur(t);
+    if (large / w >= 19) return mieux;
+    for (var i = 1; i < m.length; i++) { var a = m.slice(0, i).join(" "), b = m.slice(i).join(" "), x = Math.max(largeur(a), largeur(b)); if (x < w) { w = x; mieux = [a, b]; } }
+    return mieux;
+  }
   // a : { transaction: vente | location, type, chambres, telephone (vide = pas affiché), url, exemple }
   function formes(a) {
-    var F = [], vente = a.transaction === "vente", couleur = vente ? "#D9121B" : "#EA5B0C";
+    var auto = a.site === "voiture", F = [], vente = a.transaction === "vente", couleur = vente ? "#D9121B" : "#EA5B0C";
     var quoi = TYPES[a.type] || TYPES.autre, ch = String(a.chambres == null ? "" : a.chambres);
-    if (/^\d$/.test(ch) && /^(appartement|maison|duplex)$/.test(a.type)) quoi += " S+" + ch;
+    if (auto) quoi = vehicule(a); else if (/^\d$/.test(ch) && /^(appartement|maison|duplex)$/.test(a.type)) quoi += " S+" + ch;
     F.push({ d: rect(0, 0, L, H), f: BLANC }, { d: rect(0, 0, L, 76), f: couleur });
     ecrire(F, vente ? "À VENDRE" : "À LOUER", L / 2, vente ? 57 : 59, 60, BLANC, "milieu", 266, -20);
     var cote = 49, qx = L - 14 - cote, qy = 81, M = qr(a.url), m = cote / M.length, d = "";
     M.forEach(function (l, y) { for (var x = 0; x < l.length; x++) if (l[x]) { var n = 1; while (l[x + n]) n++; d += rect(+(qx + x * m).toFixed(3), +(qy + y * m).toFixed(3), +(n * m).toFixed(3), +(m + .01).toFixed(3)); x += n; } });
     F.push({ d: d, f: "#000000" });
     ecrire(F, "Scannez l’annonce", qx + cote / 2, qy + cote + 6.6, 5.8, NOIR, "milieu", cote);
-    var t = Math.min(27, (qx - 24) / largeur(quoi)); ecrire(F, quoi, 14, 111.5 + t * .35, t, NOIR);
+    var li = auto ? lignes(quoi, qx - 24) : [quoi], t = Math.min.apply(null, li.map(function (x) { return Math.min(li[1] ? 24 : 27, (qx - 24) / largeur(x)); }));
+    li.forEach(function (x, i) { ecrire(F, x, 14, 111.5 + t * .35 + (i - (li.length - 1) / 2) * t * 1.12, t, NOIR); });
     F.push({ d: rect(0, 143, L, 45), f: NOIR });
     var tel = a.exemple ? "00 000 000" : numero(a.telephone);
     if (tel) {
@@ -116,8 +137,12 @@ var PANNEAU = (function () {
       F.push({ d: bouger(TELEPHONE, x0, 151.5, 28 / 24, 28 / 24), s: BLANC, l: 3 });
       ecrire(F, tel, x0 + 37, 180, 41, BLANC, "", 0, -10);
     } else ecrire(F, "Scannez le QR code", L / 2, 175.5, 28, BLANC, "milieu", 266);
-    var s = ecrire(F, "immobilier.clicvia.com", L / 2 + 8.5, 202.8, 13, NOIR, "milieu", 200), lx = s.gauche - 17;
-    F.push({ d: rond(lx, 192, 13, 13, 2.8), f: "#B4532F" }, { d: "M" + [lx + 2, 198.8] + "L" + [lx + 6.5, 194.4] + "L" + [lx + 11, 198.8] + "L" + [lx + 9.9, 198.8] + "L" + [lx + 9.9, 202.6] + "L" + [lx + 3.1, 202.6] + "L" + [lx + 3.1, 198.8] + "Z", f: BLANC },
+    var s = ecrire(F, auto ? "voiture.clicvia.com" : "immobilier.clicvia.com", L / 2 + 8.5, 202.8, 13, NOIR, "milieu", 200), lx = s.gauche - 17;
+    if (auto) {                                              // volant + pastille dorée (assets/logo.svg du site, dessiné à la main : le PDF ne connaît que les courbes)
+      var cx = lx + 6.5, cy = 198.5, rayon = function (x1, y1, x2, y2) { return "M" + [cx + x1, cy + y1] + "L" + [cx + x2, cy + y2]; }, cercle = function (x, y, z) { return rond(x - z, y - z, 2 * z, 2 * z, z); };
+      F.push({ d: rond(lx, 192, 13, 13, 2.8), f: "#121A33" }, { d: cercle(cx, cy, 4.3) + cercle(cx, cy, 1.3) + rayon(-4.3, 0, -1.3, 0) + rayon(1.3, 0, 4.3, 0) + rayon(.8, -1.1, 2.4, -3.5) + rayon(-.8, 1.1, -2.4, 3.5) + rayon(-2.4, -3.5, -.8, -1.1) + rayon(.8, 1.1, 2.4, 3.5), s: BLANC, l: .75 },
+             { d: cercle(lx + 9.9, 201.9, 2.3), f: "#F2B33D", s: "#121A33", l: .5 });
+    } else F.push({ d: rond(lx, 192, 13, 13, 2.8), f: "#B4532F" }, { d: "M" + [lx + 2, 198.8] + "L" + [lx + 6.5, 194.4] + "L" + [lx + 11, 198.8] + "L" + [lx + 9.9, 198.8] + "L" + [lx + 9.9, 202.6] + "L" + [lx + 3.1, 202.6] + "L" + [lx + 3.1, 198.8] + "Z", f: BLANC },
            { d: rect(lx + 5.4, 199.4, 2.2, 3.2), f: "#F2B33D" });
     if (a.exemple) { F.push({ d: rond(250, 193, 40, 11, 2), f: BLANC, s: "#C62828", l: 1 }); ecrire(F, "EXEMPLE", 270, 201, 7, "#C62828", "milieu"); }
     return F;
@@ -139,7 +164,7 @@ var PANNEAU = (function () {
     }).join("\n");
     var o = ["<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Kids[3 0 R]/Count 1>>",
       "<</Type/Page/Parent 2 0 R/MediaBox[0 0 " + (L * k).toFixed(2) + " " + (H * k).toFixed(2) + "]/Resources<<>>/Contents 4 0 R>>",
-      "<</Length " + c.length + ">>\nstream\n" + c + "\nendstream", "<</Title(Affiche " + (a.transaction === "vente" ? "a vendre" : "a louer") + ")/Creator(immobilier.clicvia.com)>>"];
+      "<</Length " + c.length + ">>\nstream\n" + c + "\nendstream", "<</Title(Affiche " + (a.transaction === "vente" ? "a vendre" : "a louer") + ")/Creator(" + (a.site === "voiture" ? "voiture" : "immobilier") + ".clicvia.com)>>"];
     var s = "%PDF-1.4\n", R = [];
     o.forEach(function (x, i) { R.push(s.length); s += (i + 1) + " 0 obj\n" + x + "\nendobj\n"; });
     var fin = s.length;
@@ -147,6 +172,7 @@ var PANNEAU = (function () {
     return s;          // caractères ASCII seulement : 1 caractère = 1 octet
   }
   function adresse(gouvernorat, code) { return "https://immobilier.clicvia.com/" + gouvernorat + "/?a=de-" + code + "&ref=affiche"; }
+  function adresseVoiture(code) { return "https://voiture.clicvia.com/annonce/?id=" + code + "&ref=affiche"; }
   function nom(a) { return "affiche-" + (a.transaction === "vente" ? "a-vendre" : "a-louer") + ".pdf"; }
-  return { svg: svg, pdf: pdf, qr: qr, numero: numero, adresse: adresse, nom: nom, TYPES: TYPES };
+  return { svg: svg, pdf: pdf, qr: qr, numero: numero, adresse: adresse, adresseVoiture: adresseVoiture, vehicule: vehicule, nom: nom, TYPES: TYPES, VEHICULES: VEHICULES };
 })();

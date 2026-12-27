@@ -76,6 +76,8 @@
   // AFFICHE (26/12/2026, idée d'Ahmed) : après l'envoi, « À LOUER » / « À VENDRE » prête à imprimer (assets/panneau.js, module commun avec le service
   // d'e-mails, ne pas le modifier ici) ; jamais de prix ; téléphone seulement si la case « afficher » est cochée ; QR code -> l'annonce (code = son identifiant).
   function codeAffiche() { return [].map.call(crypto.getRandomValues(new Uint8Array(5)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  // 27/12/2026 (Ahmed : « combien de fois le PDF est téléchargé ? ») : deux nombres anonymes, lus par le tableau de bord (collecte.py, affiches())
+  function compterAffiche(quoi) { try { window.goatcounter.count({ path: "/immobilier-tunis/bouton/affiche-" + quoi, title: "Affiche : " + quoi, event: true }); } catch (e) { /* rien */ } }
   function montrerAffiche(form, a) {
     var z = document.getElementById("depot-affiche"); if (!z) return;
     try {
@@ -83,6 +85,7 @@
       z.querySelector("img").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PANNEAU.svg(a));
       var b = z.querySelector("a.btn-depot"), fichier = new Blob([PANNEAU.pdf(a)], { type: "application/pdf" });
       b.href = URL.createObjectURL(fichier); b.download = PANNEAU.nom(a);
+      compterAffiche("prete"); b.onclick = function () { compterAffiche("pdf"); };
       z.hidden = false; if (z.scrollIntoView) z.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) { z.hidden = true; }
     // copie par e-mail (service commun api-email.clicvia.com) : jamais bloquant ; interrupteur = EMAIL_AFFICHE de construire_site.py

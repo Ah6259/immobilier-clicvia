@@ -1,14 +1,14 @@
 {
- "maj": "2026-12-27",
+ "maj": "2026-12-29",
  "agences": [
   {
    "nom": "1000 Immobilier",
    "site": "https://1000immobilier.com/",
    "facebook": null,
    "adresse": "Sousse, Tunisie",
-   "tel": "+216 55 664 494",
+   "tel": "+216 56 362 525",
    "gouvernorat": "sousse",
-   "annonces": 44
+   "annonces": 45
   },
   {
    "nom": "Agence Immobilière Kchaou",
@@ -17,7 +17,7 @@
    "adresse": "5 bis, rue Dag Hammarskjoeld, El Menzah 5",
    "tel": "+216 55 523 500",
    "gouvernorat": "ariana",
-   "annonces": 25
+   "annonces": 26
   },
   {
    "nom": "Keskes Immo et Services",
@@ -35,7 +35,7 @@
    "adresse": "8050 Mnaret Hammamet (Barreket Sahel), Route Yassmine Hammamet..",
    "tel": "+216 93 155 966",
    "gouvernorat": "nabeul",
-   "annonces": 52
+   "annonces": 2
   },
   {
    "nom": "ASPIS IMMO",
@@ -44,7 +44,7 @@
    "adresse": "Avenue du militant Abdelkader Dardouri, 8090, Kélibia, Tunisie.",
    "tel": "+216 29 760 700",
    "gouvernorat": "nabeul",
-   "annonces": 163
+   "annonces": 133
   },
   {
    "nom": "Ayoub Immobilier Hammamet",
@@ -62,7 +62,7 @@
    "adresse": "Khezama Ouest, rue Hassan Ben Said (près de librairie SIAB), 4051 Sousse",
    "tel": "+216 94 818 484",
    "gouvernorat": "sousse",
-   "annonces": 199
+   "annonces": 195
   },
   {
    "nom": "Cabinet Immo",
@@ -71,7 +71,7 @@
    "adresse": null,
    "tel": "+216 26 126 000",
    "gouvernorat": "tunis",
-   "annonces": 115
+   "annonces": 113
   },
   {
    "nom": "Agence Immobilière Cactus Immo",
@@ -80,7 +80,7 @@
    "adresse": "Résidence Horizon+, Local n°06, Cité el Wafa, Nabeul 8000, Tunisie.",
    "tel": "+216 56 103 783",
    "gouvernorat": "nabeul",
-   "annonces": 99
+   "annonces": 19
   },
   {
    "nom": "CASA IMMO",
@@ -89,7 +89,7 @@
    "adresse": "Avenue de république, Résidence Zaineb BLOC A, Magasin N° 7-1, La Nouvelle Médina, 2063, Ben Arous, Tunisie.",
    "tel": "+216 20 813 000",
    "gouvernorat": "ben-arous",
-   "annonces": 14
+   "annonces": 13
   },
   {
    "nom": "EDF IMMOBILIÈRE",
@@ -98,7 +98,7 @@
    "adresse": "Complexe commercial Bizerte Center, bureau n° 58.",
    "tel": "+216 29 276 849",
    "gouvernorat": "bizerte",
-   "annonces": 152
+   "annonces": 153
   },
   {
    "nom": "Expats and housing Immobilier",
@@ -107,7 +107,7 @@
    "adresse": "01 rue d'Amérique, La Marsa, Tunisie.",
    "tel": "+216 29 886 630",
    "gouvernorat": "tunis",
-   "annonces": 68
+   "annonces": 67
   },
   {
    "nom": "IGH International Golden House",
@@ -116,14 +116,14 @@
    "adresse": "Rue Bechir Sfar, immeuble Abed 1 ère étage appt N°2",
    "tel": "+216 54 549 054",
    "gouvernorat": "sousse",
-   "annonces": 375
+   "annonces": 323
   },
   {
    "nom": "Immobiliere Nour Ennasr",
    "site": "https://immobiliere-nour-ennasr.com/",
    "facebook": null,
    "adresse": null,
-   "tel": "+216 70 036 231",
+   "tel": "+216 20 400 655",
    "gouvernorat": "ben-arous",
    "annonces": 488
   },
@@ -134,7 +134,7 @@
    "adresse": null,
    "tel": "+216 29 343 143",
    "gouvernorat": "tunis",
-   "annonces": 168
+   "annonces": 167
   },
   {
    "nom": "Immoteam Immobilière Hammamet",
@@ -143,16 +143,16 @@
    "adresse": "8050 Mnaret Hammamet (Barreket Sahel) Route Yasmine Hammamet",
    "tel": "+216 29 256 234",
    "gouvernorat": "nabeul",
-   "annonces": 187
+   "annonces": 173
   },
   {
    "nom": "Agence immobilière Kerkouane",
    "site": "https://kelibiaimmo.tn/",
    "facebook": "https://www.facebook.com/Immobili%C3%A9re-Kerkouane-456975651053691",
    "adresse": "31 rue ibn khaldoun -Residencenajjar –kelibia-8090 tunisie.",
-   "tel": "+216 55 464 235",
+   "tel": "+216 55 461 455",
    "gouvernorat": "nabeul",
-   "annonces": 216
+   "annonces": 200
   },
   {
    "nom": "Agence Immobilière Klouz immo",
@@ -161,16 +161,16 @@
    "adresse": "Rue Jugurtha (à côté du magasin Aziza & du jardin public) 7000 Bhira Bizerte, Tunisie.",
    "tel": "+216 28 026 120",
    "gouvernorat": "bizerte",
-   "annonces": 415
+   "annonces": 377
   },
   {
    "nom": "Le Boulevard",
    "site": "https://leboulevardimmo.com/",
    "facebook": "https://www.facebook.com/LeBoulevard.immobiliere",
    "adresse": "Rue ibnou sina, oued souhil, Nabeul - 8000",
-   "tel": "+216 55 982 862",
+   "tel": "+216 22 232 885",
    "gouvernorat": "nabeul",
-   "annonces": 121
+   "annonces": 132
   },
   {
    "nom": "Le Carré 9",
@@ -179,7 +179,7 @@
    "adresse": "Le Carré 9 Lac 2",
    "tel": "+216 23 219 610",
    "gouvernorat": "tunis",
-   "annonces": 250
+   "annonces": 240
   },
   {
    "nom": "Luxury House",
@@ -188,7 +188,7 @@
    "adresse": "131 Avenue Khaled Ibn El Walid, l’Aouina 2045, Tunis.",
    "tel": "+216 99 308 359",
    "gouvernorat": "tunis",
-   "annonces": 236
+   "annonces": 239
   },
   {
    "nom": "Ma Maison Real Estate",
@@ -206,7 +206,7 @@
    "adresse": null,
    "tel": "+216 28 276 236",
    "gouvernorat": "tunis",
-   "annonces": 53
+   "annonces": 50
   },
   {
    "nom": "Agence Immobilière Metis",
@@ -224,7 +224,7 @@
    "adresse": "93 Route de la plage",
    "tel": "+216 98 502 988",
    "gouvernorat": "sousse",
-   "annonces": 239
+   "annonces": 240
   },
   {
    "nom": "Novacasa Immo",
@@ -233,7 +233,7 @@
    "adresse": "Avenue 14 janvier , kantaoui , Hammam Sousse, Tunisie.",
    "tel": "+216 53 361 361",
    "gouvernorat": "sousse",
-   "annonces": 70
+   "annonces": 66
   },
   {
    "nom": "Perla Immo",
@@ -242,7 +242,7 @@
    "adresse": null,
    "tel": "+216 98 617 607",
    "gouvernorat": "ariana",
-   "annonces": 398
+   "annonces": 396
   },
   {
    "nom": "PLAZA IMMO",
@@ -251,7 +251,7 @@
    "adresse": "Bureau A24 Résidence Laguna Square- 1053-LAC 2",
    "tel": "+216 23 262 470",
    "gouvernorat": "tunis",
-   "annonces": 223
+   "annonces": 212
   },
   {
    "nom": "Agence Immobilière Riahi",
@@ -260,7 +260,7 @@
    "adresse": "N°07, Rue Ribat, bureau N°105, corniche Sousse, Sousse Médina, IMMEUBLE Raouf Mfarj.",
    "tel": "+216 50 232 727",
    "gouvernorat": "sousse",
-   "annonces": 171
+   "annonces": 169
   },
   {
    "nom": "SAIEK & Belhouane Immobilier",
@@ -269,7 +269,7 @@
    "adresse": null,
    "tel": "+216 70 001 109",
    "gouvernorat": "bizerte",
-   "annonces": 369
+   "annonces": 360
   },
   {
    "nom": "Vecteurimmo",
@@ -278,7 +278,7 @@
    "adresse": "7 Bis rue de la Moselle Bellevue",
    "tel": "+216 22 308 176",
    "gouvernorat": "tunis",
-   "annonces": 46
+   "annonces": 45
   },
   {
    "nom": "ADAM Immobilière",
@@ -287,7 +287,7 @@
    "adresse": "29 Rue Sour, Neapolis, Nabeul 8000",
    "tel": "+216 24 388 922",
    "gouvernorat": "nabeul",
-   "annonces": 136
+   "annonces": 135
   },
   {
    "nom": "Colombus Immo",
@@ -296,7 +296,7 @@
    "adresse": "Centre Aida, Menzah 9 A, avenue Taher Ben Ammar, 1013 Tunis",
    "tel": "+216 98 271 714",
    "gouvernorat": "tunis",
-   "annonces": 48
+   "annonces": 45
   },
   {
    "nom": "Agence Immoblière Amine Djerba",
@@ -305,7 +305,7 @@
    "adresse": "Midoun Tezdaine à côté de mosquée Khaled ibn Walid",
    "tel": "+216 95 340 869",
    "gouvernorat": "medenine",
-   "annonces": 36
+   "annonces": 38
   },
   {
    "nom": "Kantaoui Immo",
@@ -314,7 +314,7 @@
    "adresse": null,
    "tel": "+216 23 404 112",
    "gouvernorat": "sousse",
-   "annonces": 623
+   "annonces": 626
   },
   {
    "nom": "IMMOBILIÉRE EL MOUSTAKBAL",
@@ -323,7 +323,7 @@
    "adresse": "Nabeul, Tunisie.",
    "tel": "+216 98 688 569",
    "gouvernorat": "nabeul",
-   "annonces": 75
+   "annonces": 72
   },
   {
    "nom": "Mouin Immobilier",
@@ -332,7 +332,7 @@
    "adresse": "Hammamet 8050",
    "tel": "+216 52 605 844",
    "gouvernorat": "nabeul",
-   "annonces": 202
+   "annonces": 184
   },
   {
    "nom": "Newkey Immobilier",
@@ -341,7 +341,7 @@
    "adresse": null,
    "tel": "+216 29 232 927",
    "gouvernorat": "tunis",
-   "annonces": 822
+   "annonces": 815
   },
   {
    "nom": "Nova Immo Sfax",
@@ -359,7 +359,7 @@
    "adresse": "Avenue de L'environnement - Boumhel - Ben Arous",
    "tel": "+216 28 600 612",
    "gouvernorat": "ben-arous",
-   "annonces": 223
+   "annonces": 217
   },
   {
    "nom": "Agence immobilière du Vieux Port Djerba",
@@ -377,16 +377,16 @@
    "adresse": null,
    "tel": "+216 21 067 029",
    "gouvernorat": "medenine",
-   "annonces": 30
+   "annonces": 29
   },
   {
    "nom": "Zarzidar",
    "site": "https://zarzidar.com/",
    "facebook": "https://www.facebook.com/profile.php?id=61565868279605",
    "adresse": "1ere etage,Bureau N° 2 Immeuble Baaboura",
-   "tel": "+216 22 285 809",
+   "tel": "+216 75 693 221",
    "gouvernorat": "medenine",
-   "annonces": 19
+   "annonces": 18
   },
   {
    "nom": "Zephyr Immo La Marsa",
@@ -395,7 +395,7 @@
    "adresse": "5 Rue El Manfalouti",
    "tel": "+216 29 226 466",
    "gouvernorat": "tunis",
-   "annonces": 230
+   "annonces": 220
   },
   {
    "nom": "Zitouna Immobilier",
@@ -404,7 +404,7 @@
    "adresse": null,
    "tel": "+216 27 336 375",
    "gouvernorat": "tunis",
-   "annonces": 200
+   "annonces": 195
   },
   {
    "nom": "Tecnocasa Ennasr 1",
@@ -428,7 +428,7 @@
    "tel": "+216 70 031 746",
    "gouvernorat": "ariana",
    "lu_le": "2026-12-21",
-   "annonces": 5
+   "annonces": 4
   },
   {
    "nom": "Tecnocasa Ennasr 3",
@@ -451,7 +451,7 @@
    "adresse": "Avenue d'Afrique N°38, Menzah 5 2080 Ariana",
    "tel": "+216 71 750 630",
    "gouvernorat": "ariana",
-   "lu_le": "2026-12-21",
+   "lu_le": "2026-12-29",
    "annonces": 4
   },
   {
@@ -463,7 +463,7 @@
    "adresse": "Avenue Mouaouia Ibn Abi Sofien N°72, Menzah 7 2037 Ariana",
    "tel": "+216 71 236 666",
    "gouvernorat": "ariana",
-   "lu_le": "2026-12-21",
+   "lu_le": "2026-12-29",
    "annonces": 5
   },
   {
@@ -476,7 +476,7 @@
    "tel": "+216 26 888 533",
    "gouvernorat": "bizerte",
    "lu_le": "2026-12-27",
-   "annonces": 10
+   "annonces": 8
   },
   {
    "nom": "Tecnocasa Immobilier Professionnel Tunis Nord",
@@ -500,7 +500,7 @@
    "tel": "+216 28 842 842",
    "gouvernorat": "kairouan",
    "lu_le": "2026-12-25",
-   "annonces": 15
+   "annonces": 13
   },
   {
    "nom": "Tecnocasa Mahdia Centre Ville",
@@ -535,8 +535,8 @@
    "adresse": "Avenue REJICHE, 5121 Mahdia",
    "tel": "+216 29 627 290",
    "gouvernorat": "mahdia",
-   "lu_le": "2026-12-21",
-   "annonces": 21
+   "lu_le": "2026-12-29",
+   "annonces": 23
   },
   {
    "nom": "Tecnocasa Kssour Essef, Salakta",
@@ -548,7 +548,7 @@
    "tel": "+216 29 697 962",
    "gouvernorat": "mahdia",
    "lu_le": "2026-12-25",
-   "annonces": 8
+   "annonces": 9
   },
   {
    "nom": "Tecnocasa Chebba",
@@ -583,7 +583,7 @@
    "adresse": "Rue De l'Environnement , 5043 Jemmal",
    "tel": "+216 51 411 414",
    "gouvernorat": "monastir",
-   "lu_le": "2026-12-21",
+   "lu_le": "2026-12-29",
    "annonces": 9
   },
   {
@@ -595,7 +595,7 @@
    "adresse": "Avenue De La République N° 3 Monastir, 5060 Monastir",
    "tel": "+216 73 505 111",
    "gouvernorat": "monastir",
-   "lu_le": "2026-12-21",
+   "lu_le": "2026-12-29",
    "annonces": 14
   },
   {
@@ -607,7 +607,7 @@
    "adresse": "Avenue El Fawez, Rond-point Faculté Dentaire, 5000 Monastir",
    "tel": "+216 31 180 180",
    "gouvernorat": "monastir",
-   "lu_le": "2026-12-19",
+   "lu_le": "2026-12-29",
    "annonces": 10
   },
   {
@@ -620,7 +620,7 @@
    "tel": "+216 29 694 990",
    "gouvernorat": "monastir",
    "lu_le": "2026-12-27",
-   "annonces": 15
+   "annonces": 14
   },
   {
    "nom": "Tecnocasa Ksar Hellal",
@@ -751,7 +751,7 @@
    "adresse": "Avenue Commandant Bejaoui, 4027 Sousse Centre Ville",
    "tel": "+216 73 339 061",
    "gouvernorat": "sousse",
-   "lu_le": "2026-12-19",
+   "lu_le": "2026-12-29",
    "annonces": 8
   },
   {
@@ -775,7 +775,7 @@
    "adresse": "Avenue Avenue Léopold Senghor , 4000 Sousse Jawhara",
    "tel": "+216 31 303 910",
    "gouvernorat": "sousse",
-   "lu_le": "2026-12-21",
+   "lu_le": "2026-12-29",
    "annonces": 14
   },
   {
@@ -812,7 +812,7 @@
    "tel": "+216 29 555 562",
    "gouvernorat": "sousse",
    "lu_le": "2026-12-27",
-   "annonces": 5
+   "annonces": 6
   },
   {
    "nom": "Tecnocasa Sahloul 4",
@@ -859,7 +859,7 @@
    "adresse": "Avenue Imam Moslem, 4071 Hammam Sousse",
    "tel": "+216 29 945 000",
    "gouvernorat": "sousse",
-   "lu_le": "2026-12-19",
+   "lu_le": "2026-12-29",
    "annonces": 12
   },
   {
@@ -871,7 +871,7 @@
    "adresse": "Route de Gremda Km4, Sidi Abbes, Immeuble Sawsen, Sfax 3002 Sfax",
    "tel": "+216 50 962 039",
    "gouvernorat": "sfax",
-   "lu_le": "2026-12-21",
+   "lu_le": "2026-12-29",
    "annonces": 15
   },
   {
@@ -884,7 +884,7 @@
    "tel": "+216 26 767 626",
    "gouvernorat": "sfax",
    "lu_le": "2026-12-23",
-   "annonces": 13
+   "annonces": 7
   },
   {
    "nom": "Tecnocasa Hergla",
@@ -895,8 +895,8 @@
    "adresse": "Avenue HABIB BOURGUIBA, HERGLA 4012 Hergla",
    "tel": "+216 31 303 905",
    "gouvernorat": "sousse",
-   "lu_le": "2026-12-19",
-   "annonces": 13
+   "lu_le": "2026-12-29",
+   "annonces": 12
   },
   {
    "nom": "Tecnocasa Kalâa Esghira",
@@ -907,7 +907,7 @@
    "adresse": "Avenue Habib Bourguiba Kalâa Esghira , Sousse 4021 Kalâa Seghira",
    "tel": "+216 27 549 882",
    "gouvernorat": "sousse",
-   "lu_le": "2026-12-21",
+   "lu_le": "2026-12-29",
    "annonces": 6
   },
   {
@@ -931,7 +931,7 @@
    "adresse": "Avenue Cheikh Neifar Ain Zaghouan , 1100 Aouina",
    "tel": "+216 28 600 115",
    "gouvernorat": "tunis",
-   "lu_le": "2026-12-21",
+   "lu_le": "2026-12-29",
    "annonces": 15
   },
   {
@@ -944,7 +944,7 @@
    "tel": "+216 28 509 000",
    "gouvernorat": "tunis",
    "lu_le": "2026-12-23",
-   "annonces": 10
+   "annonces": 8
   },
   {
    "nom": "Tecnocasa Le Lac 2",
@@ -980,7 +980,7 @@
    "tel": "+216 29 676 673",
    "gouvernorat": "ben-arous",
    "lu_le": "2026-12-17",
-   "annonces": 15
+   "annonces": 19
   },
   {
    "nom": "Tecnocasa Le Bardo",
@@ -992,7 +992,7 @@
    "tel": "+216 26 800 986",
    "gouvernorat": "tunis",
    "lu_le": "2026-12-23",
-   "annonces": 18
+   "annonces": 16
   },
   {
    "nom": "Tecnocasa Manouba",
@@ -1004,7 +1004,7 @@
    "tel": "+216 26 636 888",
    "gouvernorat": "manouba",
    "lu_le": "2026-12-23",
-   "annonces": 3
+   "annonces": 2
   },
   {
    "nom": "Tecnocasa Manouba El Waha",
@@ -1064,7 +1064,7 @@
    "tel": "+216 71 888 309",
    "gouvernorat": "tunis",
    "lu_le": "2026-12-25",
-   "annonces": 8
+   "annonces": 7
   },
   {
    "nom": "Tecnocasa Les Jardins d'El Menzah 2",
@@ -1100,7 +1100,7 @@
    "tel": "+216 29 070 621",
    "gouvernorat": "tunis",
    "lu_le": "2026-12-25",
-   "annonces": 28
+   "annonces": 30
   },
   {
    "nom": "Tecnocasa El Ghazela 2",
@@ -1280,7 +1280,7 @@
    "tel": "+216 23 373 737",
    "gouvernorat": "ben-arous",
    "lu_le": "2026-12-17",
-   "annonces": 6
+   "annonces": 4
   },
   {
    "nom": "Tecnocasa Medina Jadida",
@@ -1292,7 +1292,7 @@
    "tel": "+216 28 633 669",
    "gouvernorat": "ben-arous",
    "lu_le": "2026-12-15",
-   "annonces": 4
+   "annonces": 5
   },
   {
    "nom": "Tecnocasa Marsa Les Pins",
@@ -1328,7 +1328,7 @@
    "tel": "+216 28 864 849",
    "gouvernorat": "ben-arous",
    "lu_le": "2026-12-09",
-   "annonces": 5
+   "annonces": 4
   },
   {
    "nom": "Tecnocasa La Soukra 3",
@@ -1351,8 +1351,8 @@
    "adresse": "Mutuelleville",
    "tel": "+216 29 221 222",
    "gouvernorat": "tunis",
-   "lu_le": "2026-12-27",
-   "annonces": 21
+   "lu_le": "2026-12-29",
+   "annonces": 22
   },
   {
    "nom": "Century 21 Barros",
@@ -1363,8 +1363,8 @@
    "adresse": "Les berges du lac 2, Tunis, Tunisie.",
    "tel": "+216 23 024 000",
    "gouvernorat": "tunis",
-   "lu_le": "2026-12-27",
-   "annonces": 40
+   "lu_le": "2026-12-29",
+   "annonces": 39
   },
   {
    "nom": "Century 21 Blue Lagoon",
@@ -1375,8 +1375,8 @@
    "adresse": "Djerba Midoun",
    "tel": "+216 26 423 473",
    "gouvernorat": "medenine",
-   "lu_le": "2026-12-27",
-   "annonces": 51
+   "lu_le": "2026-12-29",
+   "annonces": 50
   },
   {
    "nom": "Century 21 Masters",
@@ -1387,8 +1387,8 @@
    "adresse": "Centre urbain nord, Tunis, Tunisie.",
    "tel": "+216 23 221 222",
    "gouvernorat": "tunis",
-   "lu_le": "2026-12-27",
-   "annonces": 72
+   "lu_le": "2026-12-29",
+   "annonces": 75
   },
   {
    "nom": "Century 21 Challenge",
@@ -1399,8 +1399,8 @@
    "adresse": "Nabeul, Tunisie.",
    "tel": "+216 26 577 000",
    "gouvernorat": "nabeul",
-   "lu_le": "2026-12-27",
-   "annonces": 60
+   "lu_le": "2026-12-29",
+   "annonces": 58
   },
   {
    "nom": "Century 21 Excellence",
@@ -1411,8 +1411,8 @@
    "adresse": "Villa Jade - La Marsa",
    "tel": "+216 26 447 474",
    "gouvernorat": "tunis",
-   "lu_le": "2026-12-27",
-   "annonces": 41
+   "lu_le": "2026-12-29",
+   "annonces": 40
   },
   {
    "nom": "Century 21 Horizon",
@@ -1423,7 +1423,7 @@
    "adresse": "12 Bis Ave Mouaouia ibn abi Sofiene, Ariana 2037",
    "tel": "+216 99 483 349",
    "gouvernorat": "ariana",
-   "lu_le": "2026-12-27",
+   "lu_le": "2026-12-29",
    "annonces": 29
   },
   {
@@ -1435,8 +1435,8 @@
    "adresse": "Ain zaghouan, Tunis, Tunisie.",
    "tel": "+216 25 794 794",
    "gouvernorat": "tunis",
-   "lu_le": "2026-12-27",
-   "annonces": 94
+   "lu_le": "2026-12-29",
+   "annonces": 95
   },
   {
    "nom": "Century 21 Invest",
@@ -1447,8 +1447,8 @@
    "adresse": "Jardins de carthage, Tunis, Tunisie.",
    "tel": "+216 50 950 000",
    "gouvernorat": "tunis",
-   "lu_le": "2026-12-27",
-   "annonces": 132
+   "lu_le": "2026-12-29",
+   "annonces": 133
   },
   {
    "nom": "Century 21 Karaouli",
@@ -1459,7 +1459,7 @@
    "adresse": "Rue Pasteur, Ennasr 1",
    "tel": "+216 54 707 471",
    "gouvernorat": "ariana",
-   "lu_le": "2026-12-27",
+   "lu_le": "2026-12-29",
    "annonces": 52
   },
   {
@@ -1471,7 +1471,7 @@
    "adresse": "Menzah 9, Tunis, Tunisie.",
    "tel": "+216 25 333 290",
    "gouvernorat": "tunis",
-   "lu_le": "2026-12-27",
+   "lu_le": "2026-12-29",
    "annonces": 33
   }
  ]

@@ -26,7 +26,7 @@ jobs:
   publier:
     runs-on: ubuntu-latest
     environment: github-pages   # § 96
-    timeout-minutes: 45     # 20/10/2026 : 17 666 pages de partage -> contrôles complets ≈ 16 min (limite de 20 trop juste : publication du 19/10 au soir coupée)
+    timeout-minutes: 90     # 29/12/2026 : 58 500 annonces, 40 min mesurées (limite = 2 fois la durée, § 34) ; 20/10/2026 : 17 666 pages de partage -> contrôles complets ≈ 16 min (limite de 20 trop juste : publication du 19/10 au soir coupée)
     steps:
       - uses: actions/checkout@v4
         with:

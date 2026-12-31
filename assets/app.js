@@ -1137,7 +1137,9 @@
         setTimeout(function () { var el = document.getElementById("partagee"); if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" }); }, 400);
       }); else Promise.resolve(window.LISTE_PRETE).then(function () {   // après la 1re liste (site léger : elle peut arriver après)
         zone.insertAdjacentHTML("afterbegin", '<p class="vide-msg partagee-absente">' +
-          L("Cette annonce n’est plus en ligne. Voici d’autres annonces.", "هذا الإعلان لم يعد متاحًا. إليك إعلانات أخرى.") + '</p>');
+          // le vendeur vient de la déposer (lien « Voir mon annonce » de deposer.js, 31/12/2026) : pas encore en ligne, jamais « plus en ligne »
+          (Date.now() - Number(q.get("depose") || 0) < 864e5 ? L("Votre annonce est bien reçue, elle n’est pas encore en ligne : revenez sur ce lien dans 2 heures environ (le matin si vous l’avez envoyée la nuit).", "وصلنا إعلانك ولم يُنشر بعد: عد إلى هذا الرابط بعد حوالي ساعتين (صباحًا إن أرسلته ليلًا).")
+            : L("Cette annonce n’est plus en ligne. Voici d’autres annonces.", "هذا الإعلان لم يعد متاحًا. إليك إعلانات أخرى.")) + '</p>');
       });
     }
   }

@@ -1981,3 +1981,6 @@ details.paiement>summary.lien-paiement::-webkit-details-marker{display:none}
 .pb-retirer{min-height:44px;border:0;text-decoration:underline;font-weight:400}
 .pb-epingle{background:none;border:0}
 a.an-zone{display:inline-flex;align-items:center}
+/* dépôt (31/12/2026, Ahmed) : cases alignées même quand un nom prend deux lignes ; bouton de la page « Merci » */
+@media (min-width:640px){.grille-champs{align-items:end}.grille-champs:has(.localite-autre:not([hidden])){align-items:start}}
+.df-autre{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}

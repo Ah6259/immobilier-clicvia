@@ -86,12 +86,12 @@
       var b = z.querySelector("a.btn-depot"), fichier = new Blob([PANNEAU.pdf(a)], { type: "application/pdf" });
       b.href = URL.createObjectURL(fichier); b.download = PANNEAU.nom(a);
       compterAffiche("prete"); b.onclick = function () { compterAffiche("pdf"); };
-      z.hidden = false; if (z.scrollIntoView) z.scrollIntoView({ behavior: "smooth", block: "start" });
+      z.hidden = false;
     } catch (e) { z.hidden = true; }
     // copie par e-mail (service commun api-email.clicvia.com) : jamais bloquant ; interrupteur = EMAIL_AFFICHE de construire_site.py
     if (form.getAttribute("data-email-affiche") === "oui") try {
       fetch("https://api-email.clicvia.com/affiche", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ site: "immobilier",
-        langue: document.documentElement.lang === "ar" ? "ar" : "fr", email: a.email, transaction: a.transaction, type: a.type, chambres: a.chambres, telephone: a.telephone, gouvernorat: a.gouvernorat, code: a.code })
+        langue: document.documentElement.lang === "ar" ? "ar" : "fr", email: a.email, transaction: a.transaction, type: a.type, chambres: a.chambres, telephone: a.telephone, gouvernorat: a.gouvernorat, code: a.code, cle: a.cle })
       }).then(function (r) { var m = z.querySelector(".affiche-mail"); if (r.ok && m) m.hidden = false; }, function () {});
     } catch (e) { /* le PDF est déjà proposé */ }
   }
@@ -124,11 +124,12 @@
     });
   }
   // -> nombre de photos vraiment reçues (elles se suivent toujours : 0, 1, 2, 3)
-  function envoyerPhotos(photos, code, dire) {
-    var cle = [].map.call(crypto.getRandomValues(new Uint8Array(16)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""), recues = 0;
+  function hasardCle() { return [].map.call(crypto.getRandomValues(new Uint8Array(16)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function envoyerPhotos(photos, code, dire, cle, encore) {
+    var recues = 0;
     function une(b, essai) {
       return fetch(API_PHOTOS + "/photo?site=immobilier&code=" + code + "&n=" + recues + "&cle=" + cle, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: b })
-        .then(function (r) { return r.ok || (essai && r.status === 409) ? true : r.status >= 500 && !essai ? une(b, 1) : false; },
+        .then(function (r) { return r.ok || ((essai || encore) && r.status === 409) ? true : r.status >= 500 && !essai ? une(b, 1) : false; },
               function () { return essai ? false : une(b, 1); });
     }
     return photos.reduce(function (p, x, i) {
@@ -278,7 +279,33 @@
     var montrerPos = function () { if (zpos) zpos.hidden = !pos || sansPhotos(); };       // ni pour une demande, ni pour un lien Facebook
     form.addEventListener("change", function (e) { if (e.target.name === "transaction") montrerPos(); });
     montrerPos();
-    var ouvert = !!DEPOT_URL, envoiEnCours = false;
+    var ouvert = !!DEPOT_URL, envoiEnCours = false, essaiDepot = null;
+    var A = window.DEPOT_ANNONCES, F = window.DEPOT_FORM, page = null, mienne = null, lien = fb ? null : A.gerer("immobilier");
+    var ch = function (n) { return form.querySelector('[name="' + n + '"]'); };
+    F.compteur(ch("description"));
+    // « Demande (je cherche) » (31/12/2026) : le robot ne la publie pas ; dit tout de suite, jamais « en ligne dans 2 heures »
+    var noteDemande = document.createElement("p"); noteDemande.className = "aide"; noteDemande.setAttribute("role", "status");
+    noteDemande.innerHTML = T("Les demandes ne sont pas encore publiées. Pour être prévenu des nouvelles annonces : ", "الطلبات لا تُنشر حاليًا. لتصلك الإعلانات الجديدة: ") + '<a href="../alertes/">' + T("voir les alertes", "انظر التنبيهات") + "</a>.";
+    ch("transaction").closest(".grille-champs").after(noteDemande);
+    var majDemande = function () { noteDemande.hidden = ch("transaction").value !== "demande"; };
+    form.addEventListener("change", majDemande); majDemande();
+    // LIEN PRIVÉ reçu par e-mail (31/12/2026, Ahmed) : modifier ou supprimer sa propre annonce, sans compte ; le robot applique à son prochain passage
+    if (lien) {
+      form.hidden = true;
+      A.lireMienne("immobilier", lien).then(function (r) {
+        var lab = function (n) { return ch(n).closest("label"); }, l = form.querySelectorAll("legend"), quand = T(" le site change en 2 à 4 heures, entre 8 h et 21 h.", " يتغير الموقع خلال 2 إلى 4 ساعات، بين 8 صباحًا و9 مساءً.");
+        page = F.gestion({ form: form, titre: document.querySelector(".hero-depot h1"), erreur: A.erreur, supprimer: function () { return A.supprimer("immobilier", lien); },
+          supprimee: T("Votre annonce est supprimée :", "تم حذف إعلانك:") + quand,
+          cacher: [document.querySelector(".hero-depot .intro"), document.querySelector(".comment-marche"), document.querySelector(".affiche-promo"), l[0], ch("transaction").closest(".grille-champs"), zpos, zp, lab("validite"), ch("nom").closest(".grille-champs"), lab("conditions")] });
+        if (!r.ok) { page.fini(A.erreur(r.erreur)); return; }
+        mienne = r.annonce; mienne.quand = quand;
+        ["titre", "prix", "surface", "chambres"].forEach(function (n) { ch(n).value = mienne[n] == null ? "" : mienne[n]; });
+        ch("description").value = mienne.texte || ""; ch("description").dispatchEvent(new Event("input", { bubbles: true }));
+        ch("afficher_telephone").checked = !!mienne.tel;
+        if (!mienne.tel) { lab("afficher_telephone").hidden = true; l[l.length - 1].hidden = true; }      // numéro jamais montré : il n'est pas dans la feuille publique
+        form.querySelector("[type=submit]").textContent = T("Voir l’aperçu, puis enregistrer", "المعاينة ثم الحفظ"); form.hidden = false;
+      });
+    }
     document.getElementById("depot-champs").disabled = !ouvert;
     var tampon = document.getElementById("tampon-depot"); if (tampon) tampon.hidden = ouvert;
     var statut = document.getElementById("depot-statut");
@@ -286,20 +313,48 @@
       e.preventDefault();
       if (!ouvert || envoiEnCours) return;
       if (enCours) { statut.textContent = T("Un instant : vos photos se préparent.", "لحظة: صورك قيد التجهيز."); return; }
-      if (!form.checkValidity()) { statut.textContent = T("Vérifiez les champs obligatoires.", "تحقق من الخانات الإجبارية."); return; }
-      if (pos && !zpos.hidden && pos.aConfirmer()) {
+      if (!mienne && !fb && ch("transaction").value === "demande") { F.marquer([ch("transaction")]); statut.textContent = T("Les demandes ne sont pas encore publiées : choisissez vente ou location.", "الطلبات لا تُنشر حاليًا: اختر البيع أو الكراء."); return; }
+      if (!F.verifier(form, statut)) return;      // module commun formulaire-depot.js : cases qui manquent en rouge, qui clignotent (31/12/2026, Ahmed)
+      if (!mienne && pos && !zpos.hidden && pos.aConfirmer()) {
         statut.textContent = T("Confirmez la position du bien (ou retirez-la), puis envoyez.", "أكّد موقع العقار (أو احذفه) ثم أرسل.");
         if (zpos.scrollIntoView) zpos.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
+      // APERÇU avant l'envoi (31/12/2026, Ahmed) : rien ne part avant « Publier mon annonce »
+      var val = function (n) { return (form.querySelector('[name="' + n + '"]') || {}).value || ""; };
+      var choix = function (n) { var s = form.querySelector('[name="' + n + '"]'), o = s && s.options[s.selectedIndex]; return o && o.value ? o.textContent.split(" · ")[0].trim() : ""; };
+      var tr = mienne ? mienne.tr : val("transaction"), tel = val("telephone").trim() || val("portable").trim(), montrer = form.querySelector('[name="afficher_telephone"]').checked;
+      var suffixe = tr === "location" ? T(" / mois", " / الشهر") : tr === "location-vacances" ? T(" / nuit", " / الليلة") : "";
+      if (mienne && mienne.tel) tel = tel || "✓";
+      vue = F.apercu({ form: form, statut: statut, modifier: !!mienne,
+        badge: tr === "vente" ? T("À vendre", "للبيع") : T("À louer", "للكراء"),
+        titre: val("titre").trim() || (fb ? titreFb(form) : ""), prix: val("prix") ? Number(val("prix")).toLocaleString("fr-FR") + T("\u00a0DT", "\u00a0د.ت") + suffixe : "",
+        faits: [mienne ? "" : choix("type"), choix("chambres"), val("surface") ? val("surface") + T("\u00a0m²", "\u00a0م²") : ""],
+        lieu: mienne ? [mienne.localite, mienne.lieu].filter(Boolean).join(", ") : [val("localite") === AUTRE ? autre.value.trim() : choix("localite"), choix("lieu"), choix("gouvernorat")].filter(Boolean).join(", "),
+        texte: val("description").trim(), photos: sansPhotos() ? [] : photos.slice(), publier: envoyer,
+        contact: fb ? "" : (val("nom").trim() ? val("nom").trim() + " · " : "") + (montrer && tel ? T("Numéro visible au clic : ", "الرقم يظهر عند النقر: ") + tel : T("Numéro caché", "الرقم مخفي")) });
+    });
+    var vue = null;
+    function envoyer() {
+      if (envoiEnCours) return;
+      if (mienne) { enregistrer(); return; }
       var zone = pos && !zpos.hidden ? pos.valeur() : "";
       var v = function (n) { var c = form.querySelector('[name="' + n + '"]'); return !c ? "" : c.type === "checkbox" ? (c.checked ? c.value : "") : c.value.trim(); };
-      var code = fb || v("transaction") === "demande" || !window.PANNEAU ? "" : codeAffiche();     // affiche « À louer / À vendre »
+      var code = fb || v("transaction") === "demande" || !window.PANNEAU ? "" : (essaiDepot = essaiDepot || { code: codeAffiche(), cle: hasardCle(), n: 0 }).code;     // affiche « À louer / À vendre »
       var affiche = code && { transaction: v("transaction") === "vente" ? "vente" : "location", type: v("type"), chambres: v("chambres"), gouvernorat: v("gouvernorat"), code: code,
         telephone: v("afficher_telephone") ? v("telephone") : "", email: v("email") };
       var aEnvoyer = code && !sansPhotos() ? photos.slice() : [];
-      envoiEnCours = true;
-      (aEnvoyer.length ? envoyerPhotos(aEnvoyer, code, function (i) { statut.textContent = T("Envoi des photos : " + i + " sur " + aEnvoyer.length + "…", "إرسال الصور: " + i + " من " + aEnvoyer.length + "…"); })
+      envoiEnCours = true; vue.occupe(true);
+      statut.textContent = T("Vérification…", "جارٍ التحقق…");
+      // CONTRÔLE TOUT DE SUITE (31/12/2026, Ahmed : plus d'annonce refusée en silence) : mêmes règles que le robot ; service muet = l'annonce part quand même
+      (code ? A.controler({ site: "immobilier", code: code, cle: essaiDepot.cle, conditions: true, email: v("email"), telephone: v("telephone"), afficher: !!v("afficher_telephone"), duree: +v("validite"),
+        champs: { tr: v("transaction"), type: v("type") === "duplex" ? "duplex-" + v("type_duplex") : v("type"), gouv: v("gouvernorat"), lieu: v("lieu"), localite: v("localite") === AUTRE ? autre.value.trim() : v("localite"),
+          titre: v("titre"), texte: v("description"), nom: v("nom"), prix: Math.round(+v("prix")), surface: v("surface") === "" ? "" : Math.round(+v("surface")), chambres: v("chambres") } }) : Promise.resolve({})).then(function (r) {
+      if (refuse(r)) return;
+      if (r.ok) A.garderCle("immobilier", code, essaiDepot.cle);
+      if (affiche && r.ok) affiche.cle = essaiDepot.cle;
+      var encore = essaiDepot && essaiDepot.n++;
+      (aEnvoyer.length ? envoyerPhotos(aEnvoyer, code, function (i) { statut.textContent = T("Envoi des photos : " + i + " sur " + aEnvoyer.length + "…", "إرسال الصور: " + i + " من " + aEnvoyer.length + "…"); }, essaiDepot.cle, encore)
                        : { then: function (f) { f(0); } }).then(function (recues) {
       var d = new FormData(), fin = code ? (zone ? "\n#zone-" + zone : "") + (recues ? "\n#photos-" + recues : "") + "\n#code-" + code : "";
       Object.keys(CHAMPS).forEach(function (k) {
@@ -319,18 +374,57 @@
       });
       statut.textContent = T("Envoi…", "جارٍ الإرسال…");
       fetch(DEPOT_URL, { method: "POST", mode: "no-cors", body: d }).then(function () {
-        envoiEnCours = false; photos = [];
+        envoiEnCours = false; photos = []; essaiDepot = null;
+        vue.fermer(true);
         form.reset(); if (pos) pos.effacer();
         delegations(form); montrerPhotos(); montrerPos();
-        statut.textContent = T("Merci ! Votre annonce est bien reçue : elle sera en ligne dans environ 2 heures, après vérification automatique.",
-                               "شكرًا! وصلنا إعلانك: سيُنشر في حوالي ساعتين بعد التحقق الآلي.")
+        statut.textContent = T("Votre annonce est bien reçue : elle sera en ligne dans environ 2 heures, après vérification automatique.",
+                               "وصلنا إعلانك: سيُنشر في حوالي ساعتين بعد التحقق الآلي.")
           + (affiche && form.getAttribute("data-email-affiche") === "oui" ? " " + T("Dès qu’elle est en ligne, vous recevez un e-mail avec votre affiche.", "بمجرد نشره، تصلك رسالة بريد إلكتروني مع لافتتك.") : "")
           + (aEnvoyer.length > recues ? " " + T(recues ? "Seulement " + recues + " photo(s) sur " + aEnvoyer.length + " ont pu être envoyées." : "Vos photos n’ont pas pu être envoyées : l’annonce sera publiée sans photo.",
                                                  recues ? "تم إرسال " + recues + " من " + aEnvoyer.length + " صور فقط." : "تعذّر إرسال الصور: سيُنشر الإعلان دون صور.") : "");
         if (affiche) montrerAffiche(form, affiche);
-      }, function () { envoiEnCours = false; statut.textContent = T("Échec de l’envoi : vérifiez votre connexion.", "تعذّر الإرسال: تحقق من الاتصال."); });
+        remercier(form, statut, code && affiche ? window.PANNEAU.adresse(affiche.gouvernorat, code) : "");
+      }, function () { envoiEnCours = false; vue.occupe(false); statut.textContent = T("Échec de l’envoi : vérifiez votre connexion.", "تعذّر الإرسال: تحقق من الاتصال."); });
       });
+      });
+    }
+    // refus dit tout de suite, dans la bonne case ; vrai = on s'arrête là
+    function refuse(r) {
+      var cases = { lien: "description", mot: "description", prix: "prix", titre: "titre", telephone: "telephone", email: "email", doublon: "titre", "trop d'annonces": "" };
+      if (!r || r.ok || !Object.prototype.hasOwnProperty.call(cases, r.erreur)) return false;
+      envoiEnCours = false; vue.fermer(); if (r.erreur !== "doublon") essaiDepot = null;
+      if (cases[r.erreur]) F.marquer([ch(cases[r.erreur])]);
+      statut.textContent = A.erreur(r.erreur);
+      return true;
+    }
+    function enregistrer() {
+      var n = function (x) { return ch(x).value.trim() === "" ? "" : Math.round(+ch(x).value); };
+      envoiEnCours = true; vue.occupe(true); statut.textContent = T("Envoi…", "جارٍ الإرسال…");
+      A.modifier("immobilier", lien, { afficher: ch("afficher_telephone").checked, champs: { tr: mienne.tr, gouv: mienne.gouv, type: mienne.type, titre: ch("titre").value.trim(), texte: ch("description").value.trim(), prix: n("prix"), surface: n("surface"), chambres: n("chambres") } }).then(function (r) {
+        if (refuse(r)) return;
+        envoiEnCours = false; vue.occupe(false);
+        if (!r.ok) { statut.textContent = A.erreur(r.erreur); return; }
+        vue.fermer(true); page.fini(T("C’est enregistré :", "تم الحفظ:") + mienne.quand);
+      });
+    }
+  }
+  // MERCI (31/12/2026, Ahmed) : confirmation, lien de l'annonce (il marche dès qu'elle est en ligne ; avant, « depose » fait dire « bientôt » à app.js), autre annonce
+  function remercier(form, statut, url) {
+    var z = document.createElement("section"), h = document.createElement("h2"), b = document.createElement("button"), place = document.createComment("statut");
+    z.className = "df-apercu depot-merci"; h.textContent = T("Merci ! Votre annonce est bien envoyée", "شكرًا! تم إرسال إعلانك"); h.tabIndex = -1; z.appendChild(h);
+    statut.parentNode.insertBefore(place, statut); z.appendChild(statut);
+    if (url) {
+      url = url.replace("&ref=affiche", ""); if (document.documentElement.lang === "ar") url = url.replace(".com/", ".com/ar/");
+      var l = window.DEPOT_FORM.lien(url, T("Voir mon annonce", "عرض إعلاني"), "btn-depot"); l.querySelector("a").href = url + "&depose=" + Date.now(); z.appendChild(l);
+    }
+    b.type = "button"; b.className = "df-autre"; b.textContent = T("Publier une autre annonce", "نشر إعلان آخر");
+    b.addEventListener("click", function () {
+      statut.textContent = ""; place.parentNode.replaceChild(statut, place); z.parentNode.removeChild(z); form.hidden = false;
+      document.getElementById("depot-affiche").hidden = true; if (form.scrollIntoView) form.scrollIntoView({ block: "start" });
     });
+    z.appendChild(b);
+    form.parentNode.insertBefore(z, form.nextSibling); h.focus({ preventScroll: true }); if (z.scrollIntoView) z.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else demarrer();
 })();

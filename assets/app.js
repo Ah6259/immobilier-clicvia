@@ -98,7 +98,7 @@
       var cm = m2 && c.s ? c.p / c.s : null;
       return "<li>" + dt(c.p) + (c.c != null ? " · " + iso("S+" + c.c) : "") + (c.s ? " · " + L(nb(c.s) + "\u00a0m²", iso(nb(c.s)) + "\u00a0م²") : "") +
         (cm ? " (" + dm2(cm < 100 ? Math.round(cm * 10) / 10 : Math.round(cm)) + ")" : "") +
-        (cl ? " · " + L(E(cl[0]), cl[1]) : "") + ' · <a href="' + (c.u ? U(c.u) : E((racine || "") + "annonce/" + idFiche(c) + "/")) + '" target="_blank" rel="noopener nofollow">' + L("voir", "شاهد") + "</a></li>";
+        (cl ? " · " + L(E(cl[0]), cl[1]) : "") + ' · <a href="' + E((racine || "") + (document.documentElement.lang === "ar" ? "ar/" : "") + c.g + "/?a=" + encodeURIComponent(c.i)) + '" target="_blank" rel="noopener nofollow">' + L("voir", "شاهد") + "</a></li>";
     }).join("");
     var quatre = (x.c || []).length === 4 && x.n > 4;
     var plus = (comps ? "<p>" + L("Annonces comparées" + (quatre ? " (la moins chère, deux au milieu, la plus chère)" : "") + " :", "الإعلانات المقارنة" + (quatre ? " (الأرخص، اثنان في الوسط، الأغلى)" : "") + ":") + "</p><ul>" + comps + "</ul>" : "") +
@@ -1143,6 +1143,22 @@
       });
     }
   }
+  // ANNONCES SEMBLABLES (31/12/2026, Ahmed : « garde le visiteur chez nous »), montrées dans la fiche (assets/page.js) : même gouvernorat,
+  // même type, même transaction (jamais une location de vacances avec un loyer au mois), avec un prix ; même quartier d'abord, puis le
+  // même nombre de pièces, puis le prix le plus proche. 3 au plus.
+  window.annoncesSemblables = function (id) {
+    var a = annonceParId(id);
+    if (!a) return [];
+    return window.ANNONCES.a.filter(function (x) {
+      return x.i !== id && x.g === a.g && x.t === a.t && x.y === a.y && !x.lc === !a.lc && !x.an && x.p != null;
+    }).map(function (x) {
+      return { x: x, n: (a.l && x.l === a.l ? 0 : 4) + (a.c != null && x.c !== a.c ? 2 : 0) + (a.p > 0 && x.p > 0 ? Math.min(3, Math.abs(Math.log(x.p / a.p)) * 2) : 0) };
+    }).sort(function (m, n) { return m.n - n.n; }).slice(0, 3).map(function (m) {
+      var li = m.x.l && window.LIEUX && window.LIEUX.l[m.x.g + "/" + m.x.l], ar = document.documentElement.lang === "ar";
+      return { a: m.x, id: idFiche(m.x), texte: [nb(m.x.p) + "\u00a0" + (ar ? "دينار" : "DT"), m.x.c != null && (m.x.y === "appartement" || m.x.y === "maison") ? "S+" + m.x.c : "",
+        m.x.s ? nb(m.x.s) + "\u00a0" + (ar ? "م²" : "m²") : "", li ? li[ar ? 1 : 0] : (m.x.n || "")].filter(Boolean) };
+    });
+  };
   window.carteAnnonce = carte;   // utilisé par les tests
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else demarrer();
 })();

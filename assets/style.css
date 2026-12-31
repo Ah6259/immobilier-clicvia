@@ -1460,6 +1460,12 @@ html[dir="rtl"] .fiche-boite h2{margin:0 0 10px 40px}
 .fiche-contact:empty{display:none}
 .fiche-desc{white-space:pre-line;font-size:15px;line-height:1.55;color:var(--encre);overflow-wrap:anywhere}
 .fiche-source{margin:14px 0 0;font-size:14px}
+/* 31/12/2026 : faits de l'annonce, annonces semblables et alerte dans la fiche */
+.fiche-faits{margin:0 0 12px;font-weight:600;font-size:15px;color:var(--encre)}
+.fiche-faits:empty,.fiche-suite:empty{display:none}
+.fiche-suite{margin-top:16px;border-top:1px solid var(--ligne);padding-top:12px}
+.fiche-suite h3{margin:0 0 8px;font-size:16px}
+.fiche-semblable{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;width:100%;min-height:48px;margin:0 0 8px;padding:8px 12px;border:1px solid var(--ligne);border-radius:var(--ds-r-sm);background:var(--carte);color:var(--encre);font:inherit;font-size:14.5px;text-align:start;cursor:pointer}
 .pub-affiche{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;
   background:rgba(18,38,50,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:pub-fond .25s ease-out}
 .pub-affiche[hidden]{display:none!important}

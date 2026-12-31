@@ -438,8 +438,8 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
     f.id = "fiche-annonce"; f.className = "fiche-fond"; f.hidden = true;
     f.setAttribute("role", "dialog"); f.setAttribute("aria-modal", "true"); f.setAttribute("aria-labelledby", "fiche-titre");
     f.innerHTML = '<div class="fiche-boite"><button type="button" class="fiche-fermer" aria-label="' + T("Fermer", "إغلاق") + '">×</button>' +
-      '<h2 id="fiche-titre"></h2><div class="fiche-photos"></div><div class="fiche-contact"></div><div class="fiche-desc"></div>' +
-      '<p class="fiche-source"></p></div>';
+      '<h2 id="fiche-titre"></h2><p class="fiche-faits"></p><div class="fiche-photos"></div><div class="fiche-contact"></div><div class="fiche-desc"></div>' +
+      '<p class="fiche-source"></p><div class="fiche-suite"></div></div>';
     document.body.appendChild(f);
     f.addEventListener("click", function (e) { if (e.target === f || (e.target.closest && e.target.closest(".fiche-fermer"))) fermerFiche(); });
     return f;
@@ -447,22 +447,78 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
   function fermerFiche() { var f = document.getElementById("fiche-annonce"); if (f) { f.hidden = true; document.documentElement.classList.remove("fiche-ouverte"); } }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermerFiche(); });
   function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
+  // texte d'un morceau de carte dans la langue de la page (les cartes portent les deux langues)
+  function texteLangue(n) {
+    if (!n) return "";
+    var c = n.cloneNode(true), lg = document.documentElement.lang === "ar" ? "ar" : "fr";
+    [].forEach.call(c.querySelectorAll("[data-l]"), function (x) { if (x.getAttribute("data-l") !== lg && x.parentNode) x.parentNode.removeChild(x); });
+    return c.textContent.replace(/\s+/g, " ").trim();
+  }
+  // 31/12/2026 (Ahmed : « garde le visiteur chez nous ») : au bas de chaque fiche, 3 annonces semblables ouvertes DANS la même fenêtre
+  // et l'alerte gratuite. Annonces pas encore lues (accueil léger) : lues maintenant, sauf si le téléphone économise ses données.
+  function suiteFiche(f, carte) {
+    var z = f.querySelector(".fiche-suite"), tour = (f._tour = (f._tour || 0) + 1), idA = carte && String(carte.id || "").replace(/^a-/, "");
+    z.innerHTML = "";
+    if (document.querySelector("header .btn-alerte, main .btn-alerte")) {
+      var al = el("button", "btn-alerte fiche-alerte", T("M’avertir des nouvelles annonces", "أعلمني بالإعلانات الجديدة"));
+      al.type = "button"; al.addEventListener("click", fermerFiche); z.appendChild(al);
+    }
+    if (!idA || !window.annoncesSemblables) return;
+    var eco = navigator.connection && navigator.connection.saveData;
+    (window.ANNONCES || eco || !window.chargerAnnonces ? Promise.resolve() : window.chargerAnnonces()).then(function () {
+      if (tour !== f._tour || !window.ANNONCES) return;
+      var l = window.annoncesSemblables(idA);
+      if (!l.length) return;
+      var b = el("div", "fiche-semblables"); b.appendChild(el("h3", "", T("Annonces semblables", "إعلانات مشابهة")));
+      l.forEach(function (s) {
+        var bt = el("button", "fiche-semblable"); bt.type = "button";
+        s.texte.forEach(function (t, i) { bt.appendChild(el(i ? "bdi" : "strong", "", t)); });
+        bt.addEventListener("click", function () {
+          var D = window.DETAILS_IMMO;
+          (D ? D.charger([s.a]) : Promise.resolve()).then(function () {
+            var t = document.createElement("div"); t.innerHTML = window.carteAnnonce(s.a, racine);
+            window.ouvrirFiche(s.a.fd ? s.id : null, t.firstChild);
+            compterFiche("semblable");
+          });
+        });
+        b.appendChild(bt);
+      });
+      z.insertBefore(b, z.firstChild);
+    });
+  }
+  function compterFiche(nom) { try { window.goatcounter.count({ path: "/immobilier-tunis/bouton/fiche-" + nom, title: "Fiche : " + nom, event: true }); } catch (x) {} }
   window.ouvrirFiche = function (id, carte) {
     var f = ficheFenetre(), boite = f.querySelector(".fiche-boite");
     var titre = carte && carte.querySelector(".an-titre, h3");
     var tl = titre && titre.querySelector('[data-l="' + (document.documentElement.lang === "ar" ? "ar" : "fr") + '"]');
     f.querySelector("#fiche-titre").textContent = tl ? tl.textContent : titre ? titre.textContent : T("Annonce", "إعلان");
     var zp = f.querySelector(".fiche-photos"), zc = f.querySelector(".fiche-contact"), zd = f.querySelector(".fiche-desc"), zs = f.querySelector(".fiche-source");
+    var zf = f.querySelector(".fiche-faits"); zf.innerHTML = "";
+    var faits = !carte ? [] : [carte.querySelector(".an-prix strong") ? ".an-prix strong" : ".an-prix", ".an-prix strong ~ .dt", ".dt-per", ".an-lieu"]
+      .map(function (s) { return texteLangue(carte.querySelector(s)); }).concat([].map.call(carte.querySelectorAll(".an-faits li"), texteLangue))
+      .filter(Boolean);
+    while (faits.length > 1 && /^(DT|\/)/.test(faits[1])) faits.splice(0, 2, faits[0] + "\u00a0" + faits[1]);   // « 310 000 DT », « / nuit »
+    faits.forEach(function (t, i) { if (i) zf.appendChild(document.createTextNode(" · ")); zf.appendChild(el("bdi", "", t)); });   // bdi : jamais « 000 310 » en arabe
+    suiteFiche(f, carte);
     zp.innerHTML = ""; zc.innerHTML = ""; zd.textContent = T("Chargement…", "جارٍ التحميل…"); zs.innerHTML = "";
-    f.hidden = false; document.documentElement.classList.add("fiche-ouverte");
+    f._id = id; f.hidden = false; document.documentElement.classList.add("fiche-ouverte");
     // lien d'origine : sur le bouton « Description et contact » (data-url, 27/10/2026 : plus de « Voir l'annonce » sur la carte)
     var lien = carte && carte.querySelector(".an-fiche[data-url], a.an-contact, a.an-voir");
     var href = lien ? (lien.getAttribute("data-url") || lien.href || "") : "";
-    if (/^https?:\/\//.test(href)) { var a = el("a", "fiche-lien", T("Voir l’annonce sur le site d’origine", "عرض الإعلان في الموقع الأصلي")); a.href = href; a.target = "_blank"; a.rel = "noopener nofollow"; zs.appendChild(a); }
+    if (/^https?:\/\//.test(href)) { var a = el("a", "fiche-lien", T("Voir l’annonce sur le site d’origine", "عرض الإعلان في الموقع الأصلي")); a.href = href; a.target = "_blank"; a.rel = "noopener nofollow"; if (!id) a.className += " an-contact"; zs.appendChild(a); }
     var docs = window.docsAnnonce(carte);
     if (docs) { var pd = el("p", "liens-documents"); pd.innerHTML = docs; zs.appendChild(pd); }
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "fiche" + location.pathname, title: "Fiche ouverte", event: true }); } catch (x) {}
+    if (boite.scrollTo) boite.scrollTo(0, 0);
+    if (!id) {                         // annonce sans fiche (9 % : Mubawab, Tecnocasa…) : sa photo, ses faits, puis le lien d'origine
+      var im0 = carte && carte.querySelector("img.an-img");
+      if (im0) { var ph0 = el("img"); ph0.src = im0.getAttribute("src"); ph0.alt = im0.alt; ph0.referrerPolicy = "no-referrer"; zp.appendChild(ph0); }
+      zp.hidden = !im0;
+      zd.textContent = T("La description et le contact sont sur le site d’origine.", "الوصف وبيانات الاتصال في الموقع الأصلي.");
+      return;
+    }
     fetch(racine + "annonce/" + encodeURIComponent(id) + "/fiche.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      if (f._id !== id) return;        // une autre fiche a été ouverte entre-temps
       (Array.isArray(d.ph) ? d.ph : []).slice(0, 20).forEach(function (u, i) {
         if (!/^https:\/\//.test(u)) return;
         var im = el("img"); im.src = u; im.alt = T("Photo ", "صورة ") + (i + 1); im.loading = i ? "lazy" : "eager";
@@ -567,6 +623,15 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
     if (!b) return;
     e.preventDefault();
     window.ouvrirFiche(b.getAttribute("data-fiche"), b.closest("article, .annonce"));
+  });
+
+  // 31/12/2026 : « Voir l'annonce » d'une carte SANS fiche ouvre d'abord notre fenêtre (le lien d'origine y est). Le vrai lien reste sur la
+  // carte : ouvrir dans un onglet (Ctrl, molette) et navigateur sans script marchent. Facebook garde son bouton direct.
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("article.annonce a.an-contact, article.annonce a.an-voir");
+    if (!a || a.classList.contains("an-fb") || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    window.ouvrirFiche(null, a.closest("article"));
   });
 
   // « Signaler les photos » d'une annonce déposée chez nous (27/12/2026, IM.29) : service photos.clicvia.com, cachées après 2 signalements

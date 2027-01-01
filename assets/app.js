@@ -422,6 +422,11 @@
     return true;
   }
 
+  // 01/01/2027 : au téléphone, la carte des pages de quartier et de gouvernorat passe SOUS les annonces (à droite du titre sur ordinateur)
+  (function () {
+    var c = document.querySelector(".hero-annonces .hero-carte"), ici = document.getElementById("carte");
+    if (c && ici && window.matchMedia && window.matchMedia("(max-width:899px)").matches) ici.appendChild(c);
+  })();
   function demarrer() {
     var form = document.getElementById("recherche");
     var zone = document.getElementById("annonces");
@@ -947,6 +952,20 @@
         }
       }
     }
+    // 01/01/2027 (Ahmed : un lien filtré semblait vide) : le titre de la liste dit ce qu'on voit : « 86 villas et maisons à louer à Ennasr »
+    var secL = document.getElementById("liste"), h2L = secL && secL.querySelector(".titre-tri h2"), h2Base = h2L ? h2L.innerHTML : "";
+    var NOMS_LISTE = { appartement: ["appartements", "شقق"], maison: ["villas et maisons", "فيلات ومنازل"], terrain: ["terrains à bâtir", "أراضٍ للبناء"],
+      bureau: ["bureaux", "مكاتب"], commerce: ["locaux commerciaux", "محلات تجارية"], industriel: ["usines et dépôts", "مصانع ومستودعات"],
+      agricole: ["terrains agricoles", "أراضٍ فلاحية"], terrainind: ["terrains industriels", "أراضٍ صناعية"], duplex: ["duplex", "دوبلكس"] };
+    function titreListe(v, n) {
+      if (!h2L || !secL.hasAttribute("data-lfr")) return;
+      if (!n || v.du === "c" || (!v.t && !NOMS_LISTE[v.y])) { h2L.innerHTML = h2Base; return; }
+      var nom = NOMS_LISTE[v.y] || (v.y ? ["biens", "عقارات"] : ["annonces", "إعلانات"]), lf = secL.getAttribute("data-lfr"), la = secL.getAttribute("data-lar");
+      var s = v.l && selL && selL.value ? selL : v.d && selD && selD.value ? selD : null;      // quartier choisi dans la recherche : son nom
+      if (s && !lFixe) { lf = la = s.options[s.selectedIndex].textContent.replace(/\s*\([^)]*\)\s*$/, ""); }
+      h2L.innerHTML = L(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f") + "\u00a0" + nom[0] + (v.t === "l" ? " à louer" : v.t === "v" ? " à vendre" : "") + " à " + E(lf),
+        iso(n) + "\u00a0" + nom[1] + (v.t === "l" ? " للكراء" : v.t === "v" ? " للبيع" : "") + " في " + E(la));
+    }
     function filtrer() {
       suivreGouv();
       var v = valeurs();
@@ -1009,6 +1028,7 @@
       }
       res.innerHTML = L(n + " annonce" + (n > 1 ? "s" : "") + (sansPrix ? " (" + sansPrix + " sans prix affiché, masquées par le prix maximum)" : ""),
                         iso(n) + " إعلان" + (sansPrix ? " (" + iso(sansPrix) + " دون سعر، أُخفيت بسبب السعر الأقصى)" : ""));
+      titreListe(v, n);
       if (v.z) res.innerHTML += L(" dans la zone dessinée" + (sansPos ? " (" + sansPos + " sans position connue, exclues)" : ""),
                                   " في المنطقة المرسومة" + (sansPos ? " (" + iso(sansPos) + " دون موقع معروف، مستبعدة)" : ""));
       // même nombre sur la carte et dans la liste : la ligne sous la carte est écrite ici, avec le résultat de passe()
@@ -1126,6 +1146,9 @@
     });
     ouChercher();
     filtrer();
+    // 01/01/2027 : un lien avec un choix (?y=maison&t=l, annonce retirée…) ouvre DIRECTEMENT sur les annonces, sauf si le visiteur a déjà défilé
+    if (secL && secL.hasAttribute("data-lfr") && secL.scrollIntoView && /[?&](t|y|d|l|c|p|pmin|a)=/.test(location.search) && !/^#(?!liste)./.test(location.hash) && (window.scrollY || 0) < 40)
+      Promise.resolve(window.LISTE_PRETE).then(function () { if (!document.getElementById("partagee")) secL.scrollIntoView({ block: "start" }); });
     // lien d'une annonce partagée (?a=<id>, 19/10/2026) : l'annonce en tête de la liste, avec « Annonce partagée avec vous »
     var qa = q.get("a");
     if (qa && zone) {

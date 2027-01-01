@@ -1993,3 +1993,21 @@ a.an-zone{display:inline-flex;align-items:center}
 /* dépôt (31/12/2026, Ahmed) : cases alignées même quand un nom prend deux lignes ; bouton de la page « Merci » */
 @media (min-width:640px){.grille-champs{align-items:end}.grille-champs:has(.localite-autre:not([hidden])){align-items:start}}
 .df-autre{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+/* ANNONCES EN HAUT (01/01/2027, Ahmed) : pages de quartier et de gouvernorat : titre court, une ligne de types qui glisse, recherche, annonces */
+.sauts{margin:0 0 8px;font-size:14.5px;color:var(--doux)} .sauts a{display:inline-block;padding:9px 4px;font-weight:600;color:var(--terre-ft)}
+.rac-types ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px} .rac-types ul::-webkit-scrollbar{display:none}
+@media (min-width:900px){.rac-types ul{flex-wrap:wrap;overflow:visible}}
+.rac-types li{flex:none} .rac-types a{min-height:44px;white-space:nowrap}
+#liste,#types,#quartiers,#carte,#prix{scroll-margin-top:76px}
+.liste-type{border-top:1px solid var(--ligne)} .liste-type:last-child{border-bottom:1px solid var(--ligne)}
+.liste-type summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none} .liste-type summary::-webkit-details-marker{display:none}
+.liste-type summary::before{content:"+";flex:none;width:18px;font-size:20px;line-height:1;color:var(--terre-t)} .liste-type[open] summary::before{content:"−"}
+.liste-type h3{margin:0;font-size:16px;font-weight:600} .liste-type summary b{margin-inline-start:auto;font-size:14px;color:var(--terre-ft)}
+.liste-type ul{list-style:none;margin:0;padding:0} .liste-type li a{display:block;padding:11px 0;color:var(--encre);font-size:15px}
+.liste-type p{margin:4px 0 14px} .lt-tout{display:inline-block;padding:10px 0;font-weight:600;color:var(--terre-ft)}
+@media (max-width:899px){
+  .hero-annonces .hero-grille > .hero-carte{display:none}
+  #carte .hero-carte{margin-top:14px}
+  .hero-annonces .hero-grille{padding-top:14px;padding-bottom:12px} .hero-annonces h1{font-size:21px;margin-bottom:8px} .hero-annonces .intro{font-size:14.5px;margin-bottom:0}
+  .hero-annonces + main .recherche-simple{margin-top:12px} .hero-annonces + main #liste{margin-top:18px} .hero-annonces + main .recherche-simple .plus-filtres{margin-bottom:0}
+}

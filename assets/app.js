@@ -297,7 +297,7 @@
       '<button type="button" class="an-partage" data-partage="' + E(a.i) + '" data-g="' + E(a.g) + '" aria-label="Partager l’annonce" title="Partager l’annonce">' + ICO_PART + '</button>' +
       (window.FAVORIS ? window.FAVORIS.bouton(a.i) : "") + '</div>' +
       '<div class="an-corps">' + prix + '<ul class="an-faits">' + faits + '</ul>' +
-      '<h3 class="an-titre">' + titre + '</h3>' + sous + '<p class="an-lieu">' + ICO.lieu + lieu + '</p>' +
+      '<h3 class="an-titre"><a class="an-lien" href="' + E((racine || "") + "annonce/" + idFiche(a) + "/") + '" rel="nofollow">' + titre + '</a></h3>' + sous + '<p class="an-lieu">' + ICO.lieu + lieu + '</p>' +
       // a.an : annonce de plus de 3 mois (90 jours) gardée pour un gouvernorat faible (17/10/2026), même texte que construire_site.py
       (a.an ? '<p class="an-ancienne">' + L("⏳ Annonce de plus de 3 mois : vérifiez qu’elle est toujours disponible.", "⏳ إعلان عمره أكثر من 3 أشهر: تأكّد أنه ما زال متاحًا.") + '</p>' : "") +
       texte + zoneBien(a) + signaler(a) + actions(a, racine) + lienEstimer(a, racine) + '</div></article>';
@@ -1130,6 +1130,11 @@
     var qa = q.get("a");
     if (qa && zone) {
       var ann = tout.filter(function (x) { return x.i === qa; })[0];
+      // 01/01/2027 : annonce retirée, lien sans autre choix -> les annonces du même genre au même endroit (petite page annonce/<id>/ du robot)
+      if (!ann && !q.get("t") && !q.get("l") && !q.get("depose") && window.fetch) fetch(racine + "annonce/" + idFiche({ i: qa }) + "/").then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) {
+        var m = /data-disparue="([a-z-]+\/\?[^"]+)"/.exec(h);
+        if (m && /[?;&]t=/.test(m[1])) location.replace(racine + (document.documentElement.lang === "ar" ? "ar/" : "") + m[1].replace(/&amp;/g, "&"));
+      }).catch(function () {});
       if (ann) (DET ? Promise.all([window.LISTE_PRETE, DET.charger([ann])]) : Promise.resolve()).then(function () {
         var ex = document.getElementById("a-" + qa); if (ex) ex.remove();
         zone.insertAdjacentHTML("afterbegin", '<div class="annonce-partagee" id="partagee"><p class="partagee-titre">' +
@@ -1139,6 +1144,7 @@
         zone.insertAdjacentHTML("afterbegin", '<p class="vide-msg partagee-absente">' +
           // le vendeur vient de la déposer (lien « Voir mon annonce » de deposer.js, 31/12/2026) : pas encore en ligne, jamais « plus en ligne »
           (Date.now() - Number(q.get("depose") || 0) < 864e5 ? L("Votre annonce est bien reçue, elle n’est pas encore en ligne : revenez sur ce lien dans 2 heures environ (le matin si vous l’avez envoyée la nuit).", "وصلنا إعلانك ولم يُنشر بعد: عد إلى هذا الرابط بعد حوالي ساعتين (صباحًا إن أرسلته ليلًا).")
+            : q.get("t") ? L("Cette annonce n’est plus en ligne. Voici des annonces du même genre.", "هذا الإعلان لم يعد متاحًا. إليك إعلانات من نفس النوع.")
             : L("Cette annonce n’est plus en ligne. Voici d’autres annonces.", "هذا الإعلان لم يعد متاحًا. إليك إعلانات أخرى.")) + '</p>');
       });
     }

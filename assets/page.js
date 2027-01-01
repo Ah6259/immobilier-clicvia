@@ -618,6 +618,17 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
       try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "appel" + location.pathname, title: "Numéro affiché", event: true }); } catch (x) {}
     }).catch(function () { b.dataset.lu = ""; b.textContent = T("Numéro indisponible : touchez « Description et contact »", "الرقم غير متوفر: المس « الوصف والاتصال »"); });
   });
+  // 01/01/2027 (liens faux dans ChatGPT) : le titre de chaque carte est le lien de CETTE annonce ; au toucher, la fiche s'ouvre sur place.
+  // Les liens « voir » des annonces comparées n'ont leur adresse que dans le navigateur : une IA les prenait pour le lien de la carte.
+  [].forEach.call(document.querySelectorAll("a[data-voir]"), function (a) {
+    a.setAttribute("href", racine + (document.documentElement.lang === "ar" ? "ar/" : "") + a.getAttribute("data-voir"));
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest && e.target.closest("a.an-lien");
+    if (!t || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    var c = t.closest("article, .annonce"), b = c && c.querySelector(".an-fiche, a.an-voir");
+    if (b) { e.preventDefault(); b.click(); }
+  });
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest && e.target.closest(".an-fiche");
     if (!b) return;

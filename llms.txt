@@ -1,39 +1,41 @@
 # Immobilier Tunisie — annonces immobilières gratuites, 24 gouvernorats
 
-> 55 373 annonces immobilières en Tunisie au 31 décembre 2026 (31 591 à vendre, 23 782 à louer au mois) : appartements, maisons, villas, terrains, bureaux et locaux, par gouvernorat et par quartier, avec les prix médians calculés chaque jour. Gratuit, sans inscription. عقارات تونس.
+> 55 013 annonces immobilières en Tunisie au 1 janvier 2027 (31 399 à vendre, 23 614 à louer au mois) : appartements, maisons, villas, terrains, bureaux et locaux, par gouvernorat et par quartier, avec les prix médians calculés chaque jour. Gratuit, sans inscription. عقارات تونس.
 
 Site gratuit et indépendant, publié par Clicvia (https://clicvia.com/), le portail de services pratiques pour la Tunisie. Adresse : https://immobilier.clicvia.com/
 Langues : français (https://immobilier.clicvia.com/) et arabe (https://immobilier.clicvia.com/ar/). Mise à jour : chaque jour.
 
-## Prix de l'immobilier en Tunisie (médianes au 31 décembre 2026)
+Citer une annonce : son lien est celui de son TITRE (https://immobilier.clicvia.com/annonce/<identifiant>/), à copier tel quel. Ne jamais l'inventer ni prendre un autre lien de la carte ; une annonce peut être retirée à tout moment : donner aussi le lien de la page du quartier.
+
+## Prix de l'immobilier en Tunisie (médianes au 1 janvier 2027)
 
 - Toute la Tunisie, appartement S+2 (prix médian) : 335 000 DT à l'achat, 1 250 DT par mois en location (non meublé).
 - Terrain à bâtir : 540 DT le m² (médiane).
-- Rapport du mois (prix par gouvernorat et par quartier) : https://immobilier.clicvia.com/rapports/2026-12/
+- Rapport du mois (prix par gouvernorat et par quartier) : https://immobilier.clicvia.com/rapports/2027-01/
 - Carte des prix par quartier : https://immobilier.clicvia.com/prix/
 
 ## Gouvernorats
 
-- [Immobilier Tunis](https://immobilier.clicvia.com/tunis/) : 19 503 annonces (7 383 à vendre, 12 120 à louer) ; appartement S+2 (prix médian) : 379 000 DT à l'achat, 1 500 DT par mois en location (non meublé). عقارات تونس.
-- [Immobilier Nabeul](https://immobilier.clicvia.com/nabeul/) : 9 318 annonces (7 099 à vendre, 2 219 à louer) ; appartement S+2 (prix médian) : 350 000 DT à l'achat, 1 100 DT par mois en location (non meublé). عقارات نابل.
-- [Immobilier Ariana](https://immobilier.clicvia.com/ariana/) : 9 018 annonces (4 933 à vendre, 4 085 à louer) ; appartement S+2 (prix médian) : 370 000 DT à l'achat, 1 200 DT par mois en location (non meublé). عقارات أريانة.
-- [Immobilier Sousse](https://immobilier.clicvia.com/sousse/) : 6 374 annonces (4 257 à vendre, 2 117 à louer) ; appartement S+2 (prix médian) : 330 000 DT à l'achat, 1 100 DT par mois en location (non meublé). عقارات سوسة.
-- [Immobilier Ben Arous](https://immobilier.clicvia.com/ben-arous/) : 4 167 annonces (2 487 à vendre, 1 680 à louer) ; appartement S+2 (prix médian) : 205 000 DT à l'achat, 850 DT par mois en location (non meublé). عقارات بن عروس.
-- [Immobilier Bizerte](https://immobilier.clicvia.com/bizerte/) : 1 535 annonces (1 163 à vendre, 372 à louer) ; appartement S+2 (prix médian) : 180 000 DT à l'achat, 720 DT par mois en location (non meublé). عقارات بنزرت.
-- [Immobilier Sfax](https://immobilier.clicvia.com/sfax/) : 1 376 annonces (1 057 à vendre, 319 à louer) ; appartement S+2 (prix médian) : 190 000 DT à l'achat, 800 DT par mois en location (non meublé). عقارات صفاقس.
-- [Immobilier Médenine](https://immobilier.clicvia.com/medenine/) : 991 annonces (830 à vendre, 161 à louer). عقارات مدنين.
-- [Immobilier La Manouba](https://immobilier.clicvia.com/manouba/) : 735 annonces (609 à vendre, 126 à louer) ; appartement S+2 (prix médian) : 189 000 DT à l'achat, 800 DT par mois en location (non meublé). عقارات منوبة.
-- [Immobilier Monastir](https://immobilier.clicvia.com/monastir/) : 652 annonces (435 à vendre, 217 à louer) ; appartement S+2 (prix médian) : 230 000 DT à l'achat, 850 DT par mois en location (non meublé). عقارات المنستير.
-- [Immobilier Mahdia](https://immobilier.clicvia.com/mahdia/) : 543 annonces (336 à vendre, 207 à louer) ; appartement S+2 (prix médian) : 380 000 DT à l'achat, 850 DT par mois en location (non meublé). عقارات المهدية.
+- [Immobilier Tunis](https://immobilier.clicvia.com/tunis/) : 19 409 annonces (7 357 à vendre, 12 052 à louer) ; appartement S+2 (prix médian) : 379 000 DT à l'achat, 1 500 DT par mois en location (non meublé). عقارات تونس.
+- [Immobilier Nabeul](https://immobilier.clicvia.com/nabeul/) : 9 235 annonces (7 027 à vendre, 2 208 à louer) ; appartement S+2 (prix médian) : 350 000 DT à l'achat, 1 100 DT par mois en location (non meublé). عقارات نابل.
+- [Immobilier Ariana](https://immobilier.clicvia.com/ariana/) : 8 976 annonces (4 921 à vendre, 4 055 à louer) ; appartement S+2 (prix médian) : 370 000 DT à l'achat, 1 200 DT par mois en location (non meublé). عقارات أريانة.
+- [Immobilier Sousse](https://immobilier.clicvia.com/sousse/) : 6 296 annonces (4 208 à vendre, 2 088 à louer) ; appartement S+2 (prix médian) : 330 000 DT à l'achat, 1 100 DT par mois en location (non meublé). عقارات سوسة.
+- [Immobilier Ben Arous](https://immobilier.clicvia.com/ben-arous/) : 4 137 annonces (2 472 à vendre, 1 665 à louer) ; appartement S+2 (prix médian) : 205 000 DT à l'achat, 850 DT par mois en location (non meublé). عقارات بن عروس.
+- [Immobilier Bizerte](https://immobilier.clicvia.com/bizerte/) : 1 527 annonces (1 160 à vendre, 367 à louer) ; appartement S+2 (prix médian) : 180 000 DT à l'achat, 720 DT par mois en location (non meublé). عقارات بنزرت.
+- [Immobilier Sfax](https://immobilier.clicvia.com/sfax/) : 1 365 annonces (1 050 à vendre, 315 à louer) ; appartement S+2 (prix médian) : 190 000 DT à l'achat, 800 DT par mois en location (non meublé). عقارات صفاقس.
+- [Immobilier Médenine](https://immobilier.clicvia.com/medenine/) : 990 annonces (829 à vendre, 161 à louer). عقارات مدنين.
+- [Immobilier La Manouba](https://immobilier.clicvia.com/manouba/) : 734 annonces (608 à vendre, 126 à louer) ; appartement S+2 (prix médian) : 189 000 DT à l'achat, 800 DT par mois en location (non meublé). عقارات منوبة.
+- [Immobilier Monastir](https://immobilier.clicvia.com/monastir/) : 644 annonces (432 à vendre, 212 à louer) ; appartement S+2 (prix médian) : 230 000 DT à l'achat, 750 DT par mois en location (non meublé). عقارات المنستير.
+- [Immobilier Mahdia](https://immobilier.clicvia.com/mahdia/) : 542 annonces (336 à vendre, 206 à louer) ; appartement S+2 (prix médian) : 380 000 DT à l'achat, 850 DT par mois en location (non meublé). عقارات المهدية.
 - [Immobilier Béja](https://immobilier.clicvia.com/beja/) : 210 annonces (186 à vendre, 24 à louer). عقارات باجة.
-- [Immobilier Zaghouan](https://immobilier.clicvia.com/zaghouan/) : 151 annonces (126 à vendre, 25 à louer). عقارات زغوان.
+- [Immobilier Zaghouan](https://immobilier.clicvia.com/zaghouan/) : 150 annonces (125 à vendre, 25 à louer). عقارات زغوان.
 - [Immobilier Le Kef](https://immobilier.clicvia.com/le-kef/) : 114 annonces (99 à vendre, 15 à louer). عقارات الكاف.
 - [Immobilier Gafsa](https://immobilier.clicvia.com/gafsa/) : 107 annonces (94 à vendre, 13 à louer). عقارات قفصة.
-- [Immobilier Gabès](https://immobilier.clicvia.com/gabes/) : 106 annonces (76 à vendre, 30 à louer). عقارات قابس.
+- [Immobilier Gabès](https://immobilier.clicvia.com/gabes/) : 105 annonces (75 à vendre, 30 à louer). عقارات قابس.
 - [Immobilier Kairouan](https://immobilier.clicvia.com/kairouan/) : 104 annonces (83 à vendre, 21 à louer). عقارات القيروان.
 - [Immobilier Jendouba](https://immobilier.clicvia.com/jendouba/) : 103 annonces (91 à vendre, 12 à louer). عقارات جندوبة.
 - [Immobilier Kasserine](https://immobilier.clicvia.com/kasserine/) : 76 annonces (74 à vendre, 2 à louer). عقارات القصرين.
-- [Immobilier Siliana](https://immobilier.clicvia.com/siliana/) : 61 annonces (58 à vendre, 3 à louer). عقارات سليانة.
+- [Immobilier Siliana](https://immobilier.clicvia.com/siliana/) : 60 annonces (57 à vendre, 3 à louer). عقارات سليانة.
 - [Immobilier Sidi Bouzid](https://immobilier.clicvia.com/sidi-bouzid/) : 56 annonces (54 à vendre, 2 à louer). عقارات سيدي بوزيد.
 - [Immobilier Tozeur](https://immobilier.clicvia.com/tozeur/) : 33 annonces (26 à vendre, 7 à louer). عقارات توزر.
 - [Immobilier Tataouine](https://immobilier.clicvia.com/tataouine/) : 22 annonces (18 à vendre, 4 à louer). عقارات تطاوين.
@@ -41,124 +43,124 @@ Langues : français (https://immobilier.clicvia.com/) et arabe (https://immobili
 
 ## Quartiers et villes (les plus fournis)
 
-- [Immobilier Hammamet (Nabeul)](https://immobilier.clicvia.com/nabeul/hammamet/) : 4 905 annonces ; appartement S+2 (prix médian) : 395 000 DT à l'achat, 1 450 DT par mois en location (non meublé).
-- [Immobilier La Marsa (Tunis)](https://immobilier.clicvia.com/tunis/la-marsa/) : 2 571 annonces ; appartement S+2 (prix médian) : 475 000 DT à l'achat, 1 850 DT par mois en location (non meublé).
-- [Immobilier Les Berges du Lac (Tunis)](https://immobilier.clicvia.com/tunis/les-berges-du-lac/) : 2 451 annonces ; appartement S+2 (prix médian) : 560 000 DT à l'achat, 2 000 DT par mois en location (non meublé).
-- [Immobilier La Soukra (Ariana)](https://immobilier.clicvia.com/ariana/la-soukra/) : 2 137 annonces ; appartement S+2 (prix médian) : 400 000 DT à l'achat, 1 400 DT par mois en location (non meublé).
-- [Immobilier Jardins de Carthage (Tunis)](https://immobilier.clicvia.com/tunis/jardins-de-carthage/) : 1 948 annonces ; appartement S+2 (prix médian) : 600 000 DT à l'achat, 2 300 DT par mois en location (non meublé).
-- [Immobilier L'Aouina (Tunis)](https://immobilier.clicvia.com/tunis/aouina/) : 1 717 annonces ; appartement S+2 (prix médian) : 320 000 DT à l'achat, 1 200 DT par mois en location (non meublé).
-- [Immobilier Nabeul (Nabeul)](https://immobilier.clicvia.com/nabeul/nabeul/) : 1 710 annonces ; appartement S+2 (prix médian) : 390 000 DT à l'achat, 1 000 DT par mois en location (non meublé).
-- [Immobilier Aïn Zaghouan (Tunis)](https://immobilier.clicvia.com/tunis/ain-zaghouan/) : 1 494 annonces ; appartement S+2 (prix médian) : 380 000 DT à l'achat, 1 480 DT par mois en location (non meublé).
-- [Immobilier Gammarth (Tunis)](https://immobilier.clicvia.com/tunis/gammarth/) : 1 154 annonces ; appartement S+2 (prix médian) : 716 000 DT à l'achat, 3 500 DT par mois en location (non meublé).
-- [Immobilier Cité Ennasr 2 (Ariana)](https://immobilier.clicvia.com/ariana/cite-ennasr-2/) : 1 003 annonces ; appartement S+2 (prix médian) : 372 000 DT à l'achat, 1 400 DT par mois en location (non meublé).
-- [Immobilier Chott Meriem (Sousse)](https://immobilier.clicvia.com/sousse/chott-meriam/) : 974 annonces ; appartement S+2 (prix médian) : 370 000 DT à l'achat, 850 DT par mois en location (non meublé).
-- [Immobilier Kélibia (Nabeul)](https://immobilier.clicvia.com/nabeul/kelibia/) : 882 annonces ; appartement S+2 (prix médian) : 200 000 DT à l'achat.
-- [Immobilier El Menzah (Tunis)](https://immobilier.clicvia.com/tunis/el-menzah/) : 866 annonces ; appartement S+2 (prix médian) : 340 000 DT à l'achat, 1 300 DT par mois en location (non meublé).
-- [Immobilier Sousse centre-ville (Sousse)](https://immobilier.clicvia.com/sousse/sousse-centre-ville/) : 847 annonces ; appartement S+2 (prix médian) : 322 000 DT à l'achat, 1 000 DT par mois en location (non meublé).
-- [Immobilier Hammam Sousse (Sousse)](https://immobilier.clicvia.com/sousse/hammam-sousse/) : 831 annonces ; appartement S+2 (prix médian) : 300 000 DT à l'achat, 980 DT par mois en location (non meublé).
-- [Immobilier Sahloul (Sousse)](https://immobilier.clicvia.com/sousse/sahloul/) : 810 annonces ; appartement S+2 (prix médian) : 330 000 DT à l'achat, 1 200 DT par mois en location (non meublé).
-- [Immobilier Chotrana (Ariana)](https://immobilier.clicvia.com/ariana/chotrana/) : 743 annonces ; appartement S+2 (prix médian) : 450 000 DT à l'achat, 1 500 DT par mois en location (non meublé).
-- [Immobilier Ennasr (Ariana)](https://immobilier.clicvia.com/ariana/ennasr/) : 664 annonces ; appartement S+2 (prix médian) : 370 000 DT à l'achat, 1 350 DT par mois en location (non meublé).
-- [Immobilier Ariana Ville (Ariana)](https://immobilier.clicvia.com/ariana/ariana/) : 599 annonces ; appartement S+2 (prix médian) : 270 000 DT à l'achat, 750 DT par mois en location (non meublé).
-- [Immobilier Le Bardo (Tunis)](https://immobilier.clicvia.com/tunis/le-bardo/) : 572 annonces ; appartement S+2 (prix médian) : 200 000 DT à l'achat, 950 DT par mois en location (non meublé).
-- [Immobilier El Mourouj (Ben Arous)](https://immobilier.clicvia.com/ben-arous/el-mourouj/) : 558 annonces ; appartement S+2 (prix médian) : 175 000 DT à l'achat, 750 DT par mois en location (non meublé).
+- [Immobilier Hammamet (Nabeul)](https://immobilier.clicvia.com/nabeul/hammamet/) : 4 842 annonces ; appartement S+2 (prix médian) : 395 000 DT à l'achat, 1 450 DT par mois en location (non meublé).
+- [Immobilier La Marsa (Tunis)](https://immobilier.clicvia.com/tunis/la-marsa/) : 2 563 annonces ; appartement S+2 (prix médian) : 475 000 DT à l'achat, 1 850 DT par mois en location (non meublé).
+- [Immobilier Les Berges du Lac (Tunis)](https://immobilier.clicvia.com/tunis/les-berges-du-lac/) : 2 440 annonces ; appartement S+2 (prix médian) : 560 000 DT à l'achat, 2 000 DT par mois en location (non meublé).
+- [Immobilier La Soukra (Ariana)](https://immobilier.clicvia.com/ariana/la-soukra/) : 2 130 annonces ; appartement S+2 (prix médian) : 400 000 DT à l'achat, 1 400 DT par mois en location (non meublé).
+- [Immobilier Jardins de Carthage (Tunis)](https://immobilier.clicvia.com/tunis/jardins-de-carthage/) : 1 942 annonces ; appartement S+2 (prix médian) : 600 000 DT à l'achat, 2 300 DT par mois en location (non meublé).
+- [Immobilier L'Aouina (Tunis)](https://immobilier.clicvia.com/tunis/aouina/) : 1 710 annonces ; appartement S+2 (prix médian) : 320 000 DT à l'achat, 1 200 DT par mois en location (non meublé).
+- [Immobilier Nabeul (Nabeul)](https://immobilier.clicvia.com/nabeul/nabeul/) : 1 703 annonces ; appartement S+2 (prix médian) : 390 000 DT à l'achat, 1 000 DT par mois en location (non meublé).
+- [Immobilier Aïn Zaghouan (Tunis)](https://immobilier.clicvia.com/tunis/ain-zaghouan/) : 1 488 annonces ; appartement S+2 (prix médian) : 380 000 DT à l'achat, 1 450 DT par mois en location (non meublé).
+- [Immobilier Gammarth (Tunis)](https://immobilier.clicvia.com/tunis/gammarth/) : 1 150 annonces ; appartement S+2 (prix médian) : 716 000 DT à l'achat, 3 500 DT par mois en location (non meublé).
+- [Immobilier Cité Ennasr 2 (Ariana)](https://immobilier.clicvia.com/ariana/cite-ennasr-2/) : 1 001 annonces ; appartement S+2 (prix médian) : 372 000 DT à l'achat, 1 400 DT par mois en location (non meublé).
+- [Immobilier Chott Meriem (Sousse)](https://immobilier.clicvia.com/sousse/chott-meriam/) : 963 annonces ; appartement S+2 (prix médian) : 370 000 DT à l'achat, 850 DT par mois en location (non meublé).
+- [Immobilier Kélibia (Nabeul)](https://immobilier.clicvia.com/nabeul/kelibia/) : 881 annonces ; appartement S+2 (prix médian) : 200 000 DT à l'achat.
+- [Immobilier El Menzah (Tunis)](https://immobilier.clicvia.com/tunis/el-menzah/) : 859 annonces ; appartement S+2 (prix médian) : 340 000 DT à l'achat, 1 300 DT par mois en location (non meublé).
+- [Immobilier Sousse centre-ville (Sousse)](https://immobilier.clicvia.com/sousse/sousse-centre-ville/) : 840 annonces ; appartement S+2 (prix médian) : 315 000 DT à l'achat, 900 DT par mois en location (non meublé).
+- [Immobilier Hammam Sousse (Sousse)](https://immobilier.clicvia.com/sousse/hammam-sousse/) : 821 annonces ; appartement S+2 (prix médian) : 304 000 DT à l'achat, 980 DT par mois en location (non meublé).
+- [Immobilier Sahloul (Sousse)](https://immobilier.clicvia.com/sousse/sahloul/) : 799 annonces ; appartement S+2 (prix médian) : 332 000 DT à l'achat, 1 200 DT par mois en location (non meublé).
+- [Immobilier Chotrana (Ariana)](https://immobilier.clicvia.com/ariana/chotrana/) : 742 annonces ; appartement S+2 (prix médian) : 450 000 DT à l'achat, 1 500 DT par mois en location (non meublé).
+- [Immobilier Ennasr (Ariana)](https://immobilier.clicvia.com/ariana/ennasr/) : 659 annonces ; appartement S+2 (prix médian) : 370 000 DT à l'achat, 1 350 DT par mois en location (non meublé).
+- [Immobilier Ariana Ville (Ariana)](https://immobilier.clicvia.com/ariana/ariana/) : 597 annonces ; appartement S+2 (prix médian) : 270 000 DT à l'achat, 750 DT par mois en location (non meublé).
+- [Immobilier Le Bardo (Tunis)](https://immobilier.clicvia.com/tunis/le-bardo/) : 566 annonces ; appartement S+2 (prix médian) : 200 000 DT à l'achat, 950 DT par mois en location (non meublé).
 - [Immobilier Carthage (Tunis)](https://immobilier.clicvia.com/tunis/carthage/) : 554 annonces ; appartement S+2 (prix médian) : 570 000 DT à l'achat, 1 850 DT par mois en location (non meublé).
+- [Immobilier El Mourouj (Ben Arous)](https://immobilier.clicvia.com/ben-arous/el-mourouj/) : 553 annonces ; appartement S+2 (prix médian) : 175 000 DT à l'achat, 750 DT par mois en location (non meublé).
 - [Immobilier Djerba Midoun (Médenine)](https://immobilier.clicvia.com/medenine/djerba-midoun/) : 538 annonces, prix du quartier et quartiers voisins.
-- [Immobilier Sousse Jawhara (Sousse)](https://immobilier.clicvia.com/sousse/sousse-jaouhara/) : 520 annonces ; appartement S+2 (prix médian) : 325 000 DT à l'achat, 980 DT par mois en location (non meublé).
-- [Immobilier Jardins d'El Menzah (Ariana)](https://immobilier.clicvia.com/ariana/jardins-d-el-menzah/) : 511 annonces ; appartement S+2 (prix médian) : 360 000 DT à l'achat, 1 200 DT par mois en location (non meublé).
-- [Immobilier Port El Kantaoui (Sousse)](https://immobilier.clicvia.com/sousse/el-kantaoui/) : 487 annonces ; appartement S+2 (prix médian) : 413 000 DT à l'achat, 1 300 DT par mois en location (non meublé).
-- [Immobilier El Manar (Tunis)](https://immobilier.clicvia.com/tunis/manar/) : 475 annonces ; appartement S+2 (prix médian) : 258 000 DT à l'achat, 900 DT par mois en location (non meublé).
-- [Immobilier Bizerte Nord (Bizerte)](https://immobilier.clicvia.com/bizerte/bizerte-nord/) : 449 annonces ; appartement S+2 (prix médian) : 185 000 DT à l'achat, 720 DT par mois en location (non meublé).
-- [Immobilier Raoued (Ariana)](https://immobilier.clicvia.com/ariana/raoued/) : 446 annonces ; appartement S+2 (prix médian) : 280 000 DT à l'achat, 700 DT par mois en location (non meublé).
-- [Immobilier Sfax Ville (Sfax)](https://immobilier.clicvia.com/sfax/sfax/) : 434 annonces ; appartement S+2 (prix médian) : 192 000 DT à l'achat, 800 DT par mois en location (non meublé).
-- [Immobilier Ezzahra (Ben Arous)](https://immobilier.clicvia.com/ben-arous/ezzahra/) : 430 annonces ; appartement S+2 (prix médian) : 130 000 DT à l'achat, 1 100 DT par mois en location (non meublé).
-- [Immobilier Khezama (Sousse)](https://immobilier.clicvia.com/sousse/khezama/) : 429 annonces ; appartement S+2 (prix médian) : 345 000 DT à l'achat, 1 200 DT par mois en location (non meublé).
+- [Immobilier Sousse Jawhara (Sousse)](https://immobilier.clicvia.com/sousse/sousse-jaouhara/) : 516 annonces ; appartement S+2 (prix médian) : 325 000 DT à l'achat, 980 DT par mois en location (non meublé).
+- [Immobilier Jardins d'El Menzah (Ariana)](https://immobilier.clicvia.com/ariana/jardins-d-el-menzah/) : 506 annonces ; appartement S+2 (prix médian) : 360 000 DT à l'achat, 1 200 DT par mois en location (non meublé).
+- [Immobilier Port El Kantaoui (Sousse)](https://immobilier.clicvia.com/sousse/el-kantaoui/) : 478 annonces ; appartement S+2 (prix médian) : 413 000 DT à l'achat, 1 300 DT par mois en location (non meublé).
+- [Immobilier El Manar (Tunis)](https://immobilier.clicvia.com/tunis/manar/) : 467 annonces ; appartement S+2 (prix médian) : 258 000 DT à l'achat, 900 DT par mois en location (non meublé).
+- [Immobilier Bizerte Nord (Bizerte)](https://immobilier.clicvia.com/bizerte/bizerte-nord/) : 445 annonces ; appartement S+2 (prix médian) : 185 000 DT à l'achat, 720 DT par mois en location (non meublé).
+- [Immobilier Raoued (Ariana)](https://immobilier.clicvia.com/ariana/raoued/) : 444 annonces ; appartement S+2 (prix médian) : 280 000 DT à l'achat, 700 DT par mois en location (non meublé).
+- [Immobilier Sfax Ville (Sfax)](https://immobilier.clicvia.com/sfax/sfax/) : 432 annonces ; appartement S+2 (prix médian) : 192 000 DT à l'achat, 800 DT par mois en location (non meublé).
+- [Immobilier Ezzahra (Ben Arous)](https://immobilier.clicvia.com/ben-arous/ezzahra/) : 426 annonces ; appartement S+2 (prix médian) : 130 000 DT à l'achat, 1 100 DT par mois en location (non meublé).
+- [Immobilier Khezama (Sousse)](https://immobilier.clicvia.com/sousse/khezama/) : 423 annonces ; appartement S+2 (prix médian) : 345 000 DT à l'achat, 1 200 DT par mois en location (non meublé).
 - [Immobilier Yasmine Hammamet (Nabeul)](https://immobilier.clicvia.com/nabeul/yasmine-hammamet/) : 416 annonces ; appartement S+2 (prix médian) : 410 000 DT à l'achat.
-- [Immobilier Medina Jedida (Ben Arous)](https://immobilier.clicvia.com/ben-arous/medina-jedida/) : 409 annonces ; appartement S+2 (prix médian) : 217 000 DT à l'achat, 1 000 DT par mois en location (non meublé).
-- [Immobilier Gammarth Village (Tunis)](https://immobilier.clicvia.com/tunis/gammarth-village/) : 408 annonces ; appartement S+2 (prix médian) : 1 490 DT par mois en location (non meublé).
-- [Immobilier Cité El Ghazala (Ariana)](https://immobilier.clicvia.com/ariana/cite-el-ghazala/) : 362 annonces ; appartement S+2 (prix médian) : 250 000 DT à l'achat, 1 100 DT par mois en location (non meublé).
-- [Immobilier Radès (Ben Arous)](https://immobilier.clicvia.com/ben-arous/rades/) : 342 annonces ; appartement S+2 (prix médian) : 800 DT par mois en location (non meublé).
-- [Immobilier Monastir (Monastir)](https://immobilier.clicvia.com/monastir/monastir/) : 342 annonces ; appartement S+2 (prix médian) : 270 000 DT à l'achat, 850 DT par mois en location (non meublé).
-- [Immobilier Tunis centre-ville (Tunis)](https://immobilier.clicvia.com/tunis/lafayette-centre-ville/) : 342 annonces ; appartement S+2 (prix médian) : 160 000 DT à l'achat, 900 DT par mois en location (non meublé).
-- [Immobilier Mahdia (Mahdia)](https://immobilier.clicvia.com/mahdia/mahdia/) : 335 annonces ; appartement S+2 (prix médian) : 380 000 DT à l'achat, 850 DT par mois en location (non meublé).
+- [Immobilier Gammarth Village (Tunis)](https://immobilier.clicvia.com/tunis/gammarth-village/) : 407 annonces ; appartement S+2 (prix médian) : 1 470 DT par mois en location (non meublé).
+- [Immobilier Medina Jedida (Ben Arous)](https://immobilier.clicvia.com/ben-arous/medina-jedida/) : 405 annonces ; appartement S+2 (prix médian) : 215 000 DT à l'achat, 1 000 DT par mois en location (non meublé).
+- [Immobilier Cité El Ghazala (Ariana)](https://immobilier.clicvia.com/ariana/cite-el-ghazala/) : 359 annonces ; appartement S+2 (prix médian) : 250 000 DT à l'achat, 1 120 DT par mois en location (non meublé).
+- [Immobilier Tunis centre-ville (Tunis)](https://immobilier.clicvia.com/tunis/lafayette-centre-ville/) : 341 annonces ; appartement S+2 (prix médian) : 160 000 DT à l'achat, 900 DT par mois en location (non meublé).
+- [Immobilier Radès (Ben Arous)](https://immobilier.clicvia.com/ben-arous/rades/) : 338 annonces ; appartement S+2 (prix médian) : 800 DT par mois en location (non meublé).
+- [Immobilier Monastir (Monastir)](https://immobilier.clicvia.com/monastir/monastir/) : 337 annonces ; appartement S+2 (prix médian) : 270 000 DT à l'achat, 850 DT par mois en location (non meublé).
+- [Immobilier Mahdia (Mahdia)](https://immobilier.clicvia.com/mahdia/mahdia/) : 334 annonces ; appartement S+2 (prix médian) : 380 000 DT à l'achat, 850 DT par mois en location (non meublé).
 
 ## Questions fréquentes : loyers et prix par gouvernorat
 
-- Quel est le loyer d’un appartement S+1 à Tunis ? Environ 1 150 DT par mois (logement non meublé) : c’est le prix médian demandé dans 788 annonces au 31 décembre 2026. La moitié des annonces est entre 950 et 1 500 DT par mois. https://immobilier.clicvia.com/tunis/#questions
-- Quel est le loyer d’un appartement S+2 à Tunis ? Environ 1 500 DT par mois (logement non meublé) : c’est le prix médian demandé dans 1 337 annonces au 31 décembre 2026. La moitié des annonces est entre 1 100 et 2 200 DT par mois. https://immobilier.clicvia.com/tunis/#questions
-- Quel est le prix d’un appartement S+1 à Tunis ? Environ 250 000 DT : c’est le prix médian demandé dans 440 annonces au 31 décembre 2026. La moitié des annonces est entre 195 000 et 360 000 DT. https://immobilier.clicvia.com/tunis/#questions
-- Quel est le prix d’un appartement S+2 à Tunis ? Environ 379 000 DT : c’est le prix médian demandé dans 923 annonces au 31 décembre 2026. La moitié des annonces est entre 280 000 et 550 000 DT. https://immobilier.clicvia.com/tunis/#questions
-- Quel est le loyer d’un appartement S+1 à Nabeul ? Environ 1 000 DT par mois (logement non meublé) : c’est le prix médian demandé dans 76 annonces au 31 décembre 2026. La moitié des annonces est entre 700 et 1 100 DT par mois. https://immobilier.clicvia.com/nabeul/#questions
-- Quel est le loyer d’un appartement S+2 à Nabeul ? Environ 1 100 DT par mois (logement non meublé) : c’est le prix médian demandé dans 190 annonces au 31 décembre 2026. La moitié des annonces est entre 850 et 1 500 DT par mois. https://immobilier.clicvia.com/nabeul/#questions
-- Quel est le prix d’un appartement S+1 à Nabeul ? Environ 280 000 DT : c’est le prix médian demandé dans 215 annonces au 31 décembre 2026. La moitié des annonces est entre 220 000 et 310 000 DT. https://immobilier.clicvia.com/nabeul/#questions
-- Quel est le prix d’un appartement S+2 à Nabeul ? Environ 350 000 DT : c’est le prix médian demandé dans 419 annonces au 31 décembre 2026. La moitié des annonces est entre 230 000 et 450 000 DT. https://immobilier.clicvia.com/nabeul/#questions
-- Quel est le loyer d’un appartement S+1 à Ariana ? Environ 1 000 DT par mois (logement non meublé) : c’est le prix médian demandé dans 508 annonces au 31 décembre 2026. La moitié des annonces est entre 850 et 1 200 DT par mois. https://immobilier.clicvia.com/ariana/#questions
-- Quel est le loyer d’un appartement S+2 à Ariana ? Environ 1 200 DT par mois (logement non meublé) : c’est le prix médian demandé dans 605 annonces au 31 décembre 2026. La moitié des annonces est entre 900 et 1 450 DT par mois. https://immobilier.clicvia.com/ariana/#questions
-- Quel est le prix d’un appartement S+1 à Ariana ? Environ 225 000 DT : c’est le prix médian demandé dans 294 annonces au 31 décembre 2026. La moitié des annonces est entre 200 000 et 265 000 DT. https://immobilier.clicvia.com/ariana/#questions
-- Quel est le prix d’un appartement S+2 à Ariana ? Environ 370 000 DT : c’est le prix médian demandé dans 570 annonces au 31 décembre 2026. La moitié des annonces est entre 280 000 et 430 000 DT. https://immobilier.clicvia.com/ariana/#questions
-- Quel est le loyer d’un appartement S+1 à Sousse ? Environ 900 DT par mois (logement non meublé) : c’est le prix médian demandé dans 96 annonces au 31 décembre 2026. La moitié des annonces est entre 650 et 1 000 DT par mois. https://immobilier.clicvia.com/sousse/#questions
-- Quel est le loyer d’un appartement S+2 à Sousse ? Environ 1 100 DT par mois (logement non meublé) : c’est le prix médian demandé dans 273 annonces au 31 décembre 2026. La moitié des annonces est entre 850 et 1 300 DT par mois. https://immobilier.clicvia.com/sousse/#questions
-- Quel est le prix d’un appartement S+1 à Sousse ? Environ 240 000 DT : c’est le prix médian demandé dans 217 annonces au 31 décembre 2026. La moitié des annonces est entre 185 000 et 298 000 DT. https://immobilier.clicvia.com/sousse/#questions
-- Quel est le prix d’un appartement S+2 à Sousse ? Environ 330 000 DT : c’est le prix médian demandé dans 679 annonces au 31 décembre 2026. La moitié des annonces est entre 250 000 et 400 000 DT. https://immobilier.clicvia.com/sousse/#questions
-- Quel est le loyer d’un appartement S+1 à Ben Arous ? Environ 700 DT par mois (logement non meublé) : c’est le prix médian demandé dans 87 annonces au 31 décembre 2026. La moitié des annonces est entre 650 et 850 DT par mois. https://immobilier.clicvia.com/ben-arous/#questions
-- Quel est le loyer d’un appartement S+2 à Ben Arous ? Environ 850 DT par mois (logement non meublé) : c’est le prix médian demandé dans 228 annonces au 31 décembre 2026. La moitié des annonces est entre 700 et 1 100 DT par mois. https://immobilier.clicvia.com/ben-arous/#questions
-- Quel est le prix d’un appartement S+1 à Ben Arous ? Environ 179 000 DT : c’est le prix médian demandé dans 48 annonces au 31 décembre 2026. La moitié des annonces est entre 155 000 et 240 000 DT. https://immobilier.clicvia.com/ben-arous/#questions
-- Quel est le prix d’un appartement S+2 à Ben Arous ? Environ 205 000 DT : c’est le prix médian demandé dans 237 annonces au 31 décembre 2026. La moitié des annonces est entre 145 000 et 260 000 DT. https://immobilier.clicvia.com/ben-arous/#questions
-- Quel est le loyer d’un appartement S+2 à Bizerte ? Environ 720 DT par mois (logement non meublé) : c’est le prix médian demandé dans 23 annonces au 31 décembre 2026. La moitié des annonces est entre 450 et 750 DT par mois. https://immobilier.clicvia.com/bizerte/#questions
-- Quel est le prix d’un appartement S+1 à Bizerte ? Environ 160 000 DT : c’est le prix médian demandé dans 6 annonces au 31 décembre 2026. La moitié des annonces est entre 115 000 et 175 000 DT. https://immobilier.clicvia.com/bizerte/#questions
-- Quel est le prix d’un appartement S+2 à Bizerte ? Environ 180 000 DT : c’est le prix médian demandé dans 43 annonces au 31 décembre 2026. La moitié des annonces est entre 150 000 et 250 000 DT. https://immobilier.clicvia.com/bizerte/#questions
-- Quel est le loyer d’un appartement S+1 à Sfax ? Environ 600 DT par mois (logement non meublé) : c’est le prix médian demandé dans 18 annonces au 31 décembre 2026. La moitié des annonces est entre 500 et 750 DT par mois. https://immobilier.clicvia.com/sfax/#questions
-- Quel est le loyer d’un appartement S+2 à Sfax ? Environ 800 DT par mois (logement non meublé) : c’est le prix médian demandé dans 36 annonces au 31 décembre 2026. La moitié des annonces est entre 650 et 1 200 DT par mois. https://immobilier.clicvia.com/sfax/#questions
-- Quel est le prix d’un appartement S+1 à Sfax ? Environ 120 000 DT : c’est le prix médian demandé dans 7 annonces au 31 décembre 2026. La moitié des annonces est entre 85 000 et 220 000 DT. https://immobilier.clicvia.com/sfax/#questions
-- Quel est le prix d’un appartement S+2 à Sfax ? Environ 190 000 DT : c’est le prix médian demandé dans 22 annonces au 31 décembre 2026. La moitié des annonces est entre 110 000 et 235 000 DT. https://immobilier.clicvia.com/sfax/#questions
-- Quel est le loyer d’un appartement S+1 à La Manouba ? Environ 700 DT par mois (logement non meublé) : c’est le prix médian demandé dans 7 annonces au 31 décembre 2026. La moitié des annonces est entre 650 et 750 DT par mois. https://immobilier.clicvia.com/manouba/#questions
-- Quel est le loyer d’un appartement S+2 à La Manouba ? Environ 800 DT par mois (logement non meublé) : c’est le prix médian demandé dans 20 annonces au 31 décembre 2026. La moitié des annonces est entre 750 et 900 DT par mois. https://immobilier.clicvia.com/manouba/#questions
-- Quel est le prix d’un appartement S+2 à La Manouba ? Environ 189 000 DT : c’est le prix médian demandé dans 37 annonces au 31 décembre 2026. La moitié des annonces est entre 140 000 et 287 000 DT. https://immobilier.clicvia.com/manouba/#questions
-- Quel est le loyer d’un appartement S+2 à Monastir ? Environ 850 DT par mois (logement non meublé) : c’est le prix médian demandé dans 23 annonces au 31 décembre 2026. La moitié des annonces est entre 550 et 1 000 DT par mois. https://immobilier.clicvia.com/monastir/#questions
-- Quel est le prix d’un appartement S+2 à Monastir ? Environ 230 000 DT : c’est le prix médian demandé dans 41 annonces au 31 décembre 2026. La moitié des annonces est entre 180 000 et 335 000 DT. https://immobilier.clicvia.com/monastir/#questions
-- Quel est le loyer d’un appartement S+1 à Mahdia ? Environ 800 DT par mois (logement non meublé) : c’est le prix médian demandé dans 44 annonces au 31 décembre 2026. La moitié des annonces est entre 660 et 950 DT par mois. https://immobilier.clicvia.com/mahdia/#questions
-- Quel est le loyer d’un appartement S+2 à Mahdia ? Environ 850 DT par mois (logement non meublé) : c’est le prix médian demandé dans 50 annonces au 31 décembre 2026. La moitié des annonces est entre 700 et 1 000 DT par mois. https://immobilier.clicvia.com/mahdia/#questions
-- Quel est le prix d’un appartement S+1 à Mahdia ? Environ 228 000 DT : c’est le prix médian demandé dans 18 annonces au 31 décembre 2026. La moitié des annonces est entre 186 000 et 293 000 DT. https://immobilier.clicvia.com/mahdia/#questions
-- Quel est le prix d’un appartement S+2 à Mahdia ? Environ 380 000 DT : c’est le prix médian demandé dans 46 annonces au 31 décembre 2026. La moitié des annonces est entre 270 000 et 390 000 DT. https://immobilier.clicvia.com/mahdia/#questions
+- Quel est le loyer d’un appartement S+1 à Tunis ? Environ 1 160 DT par mois (logement non meublé) : c’est le prix médian demandé dans 782 annonces au 1 janvier 2027. La moitié des annonces est entre 950 et 1 500 DT par mois. https://immobilier.clicvia.com/tunis/#questions
+- Quel est le loyer d’un appartement S+2 à Tunis ? Environ 1 500 DT par mois (logement non meublé) : c’est le prix médian demandé dans 1 324 annonces au 1 janvier 2027. La moitié des annonces est entre 1 100 et 2 200 DT par mois. https://immobilier.clicvia.com/tunis/#questions
+- Quel est le prix d’un appartement S+1 à Tunis ? Environ 250 000 DT : c’est le prix médian demandé dans 440 annonces au 1 janvier 2027. La moitié des annonces est entre 195 000 et 360 000 DT. https://immobilier.clicvia.com/tunis/#questions
+- Quel est le prix d’un appartement S+2 à Tunis ? Environ 379 000 DT : c’est le prix médian demandé dans 923 annonces au 1 janvier 2027. La moitié des annonces est entre 280 000 et 550 000 DT. https://immobilier.clicvia.com/tunis/#questions
+- Quel est le loyer d’un appartement S+1 à Nabeul ? Environ 980 DT par mois (logement non meublé) : c’est le prix médian demandé dans 74 annonces au 1 janvier 2027. La moitié des annonces est entre 650 et 1 100 DT par mois. https://immobilier.clicvia.com/nabeul/#questions
+- Quel est le loyer d’un appartement S+2 à Nabeul ? Environ 1 100 DT par mois (logement non meublé) : c’est le prix médian demandé dans 188 annonces au 1 janvier 2027. La moitié des annonces est entre 850 et 1 500 DT par mois. https://immobilier.clicvia.com/nabeul/#questions
+- Quel est le prix d’un appartement S+1 à Nabeul ? Environ 280 000 DT : c’est le prix médian demandé dans 215 annonces au 1 janvier 2027. La moitié des annonces est entre 220 000 et 310 000 DT. https://immobilier.clicvia.com/nabeul/#questions
+- Quel est le prix d’un appartement S+2 à Nabeul ? Environ 350 000 DT : c’est le prix médian demandé dans 418 annonces au 1 janvier 2027. La moitié des annonces est entre 230 000 et 450 000 DT. https://immobilier.clicvia.com/nabeul/#questions
+- Quel est le loyer d’un appartement S+1 à Ariana ? Environ 1 000 DT par mois (logement non meublé) : c’est le prix médian demandé dans 505 annonces au 1 janvier 2027. La moitié des annonces est entre 850 et 1 200 DT par mois. https://immobilier.clicvia.com/ariana/#questions
+- Quel est le loyer d’un appartement S+2 à Ariana ? Environ 1 200 DT par mois (logement non meublé) : c’est le prix médian demandé dans 599 annonces au 1 janvier 2027. La moitié des annonces est entre 900 et 1 450 DT par mois. https://immobilier.clicvia.com/ariana/#questions
+- Quel est le prix d’un appartement S+1 à Ariana ? Environ 225 000 DT : c’est le prix médian demandé dans 292 annonces au 1 janvier 2027. La moitié des annonces est entre 200 000 et 265 000 DT. https://immobilier.clicvia.com/ariana/#questions
+- Quel est le prix d’un appartement S+2 à Ariana ? Environ 370 000 DT : c’est le prix médian demandé dans 569 annonces au 1 janvier 2027. La moitié des annonces est entre 280 000 et 430 000 DT. https://immobilier.clicvia.com/ariana/#questions
+- Quel est le loyer d’un appartement S+1 à Sousse ? Environ 900 DT par mois (logement non meublé) : c’est le prix médian demandé dans 94 annonces au 1 janvier 2027. La moitié des annonces est entre 650 et 1 000 DT par mois. https://immobilier.clicvia.com/sousse/#questions
+- Quel est le loyer d’un appartement S+2 à Sousse ? Environ 1 100 DT par mois (logement non meublé) : c’est le prix médian demandé dans 268 annonces au 1 janvier 2027. La moitié des annonces est entre 850 et 1 300 DT par mois. https://immobilier.clicvia.com/sousse/#questions
+- Quel est le prix d’un appartement S+1 à Sousse ? Environ 240 000 DT : c’est le prix médian demandé dans 213 annonces au 1 janvier 2027. La moitié des annonces est entre 186 000 et 299 000 DT. https://immobilier.clicvia.com/sousse/#questions
+- Quel est le prix d’un appartement S+2 à Sousse ? Environ 330 000 DT : c’est le prix médian demandé dans 667 annonces au 1 janvier 2027. La moitié des annonces est entre 250 000 et 400 000 DT. https://immobilier.clicvia.com/sousse/#questions
+- Quel est le loyer d’un appartement S+1 à Ben Arous ? Environ 700 DT par mois (logement non meublé) : c’est le prix médian demandé dans 86 annonces au 1 janvier 2027. La moitié des annonces est entre 650 et 850 DT par mois. https://immobilier.clicvia.com/ben-arous/#questions
+- Quel est le loyer d’un appartement S+2 à Ben Arous ? Environ 850 DT par mois (logement non meublé) : c’est le prix médian demandé dans 227 annonces au 1 janvier 2027. La moitié des annonces est entre 700 et 1 100 DT par mois. https://immobilier.clicvia.com/ben-arous/#questions
+- Quel est le prix d’un appartement S+1 à Ben Arous ? Environ 179 000 DT : c’est le prix médian demandé dans 48 annonces au 1 janvier 2027. La moitié des annonces est entre 155 000 et 240 000 DT. https://immobilier.clicvia.com/ben-arous/#questions
+- Quel est le prix d’un appartement S+2 à Ben Arous ? Environ 205 000 DT : c’est le prix médian demandé dans 236 annonces au 1 janvier 2027. La moitié des annonces est entre 145 000 et 260 000 DT. https://immobilier.clicvia.com/ben-arous/#questions
+- Quel est le loyer d’un appartement S+2 à Bizerte ? Environ 720 DT par mois (logement non meublé) : c’est le prix médian demandé dans 23 annonces au 1 janvier 2027. La moitié des annonces est entre 450 et 750 DT par mois. https://immobilier.clicvia.com/bizerte/#questions
+- Quel est le prix d’un appartement S+1 à Bizerte ? Environ 160 000 DT : c’est le prix médian demandé dans 6 annonces au 1 janvier 2027. La moitié des annonces est entre 115 000 et 175 000 DT. https://immobilier.clicvia.com/bizerte/#questions
+- Quel est le prix d’un appartement S+2 à Bizerte ? Environ 180 000 DT : c’est le prix médian demandé dans 43 annonces au 1 janvier 2027. La moitié des annonces est entre 150 000 et 250 000 DT. https://immobilier.clicvia.com/bizerte/#questions
+- Quel est le loyer d’un appartement S+1 à Sfax ? Environ 600 DT par mois (logement non meublé) : c’est le prix médian demandé dans 18 annonces au 1 janvier 2027. La moitié des annonces est entre 500 et 750 DT par mois. https://immobilier.clicvia.com/sfax/#questions
+- Quel est le loyer d’un appartement S+2 à Sfax ? Environ 800 DT par mois (logement non meublé) : c’est le prix médian demandé dans 35 annonces au 1 janvier 2027. La moitié des annonces est entre 600 et 1 150 DT par mois. https://immobilier.clicvia.com/sfax/#questions
+- Quel est le prix d’un appartement S+1 à Sfax ? Environ 120 000 DT : c’est le prix médian demandé dans 7 annonces au 1 janvier 2027. La moitié des annonces est entre 85 000 et 220 000 DT. https://immobilier.clicvia.com/sfax/#questions
+- Quel est le prix d’un appartement S+2 à Sfax ? Environ 190 000 DT : c’est le prix médian demandé dans 22 annonces au 1 janvier 2027. La moitié des annonces est entre 110 000 et 235 000 DT. https://immobilier.clicvia.com/sfax/#questions
+- Quel est le loyer d’un appartement S+1 à La Manouba ? Environ 700 DT par mois (logement non meublé) : c’est le prix médian demandé dans 7 annonces au 1 janvier 2027. La moitié des annonces est entre 650 et 750 DT par mois. https://immobilier.clicvia.com/manouba/#questions
+- Quel est le loyer d’un appartement S+2 à La Manouba ? Environ 800 DT par mois (logement non meublé) : c’est le prix médian demandé dans 20 annonces au 1 janvier 2027. La moitié des annonces est entre 750 et 900 DT par mois. https://immobilier.clicvia.com/manouba/#questions
+- Quel est le prix d’un appartement S+2 à La Manouba ? Environ 189 000 DT : c’est le prix médian demandé dans 37 annonces au 1 janvier 2027. La moitié des annonces est entre 140 000 et 287 000 DT. https://immobilier.clicvia.com/manouba/#questions
+- Quel est le loyer d’un appartement S+2 à Monastir ? Environ 750 DT par mois (logement non meublé) : c’est le prix médian demandé dans 22 annonces au 1 janvier 2027. La moitié des annonces est entre 550 et 1 000 DT par mois. https://immobilier.clicvia.com/monastir/#questions
+- Quel est le prix d’un appartement S+2 à Monastir ? Environ 230 000 DT : c’est le prix médian demandé dans 41 annonces au 1 janvier 2027. La moitié des annonces est entre 180 000 et 335 000 DT. https://immobilier.clicvia.com/monastir/#questions
+- Quel est le loyer d’un appartement S+1 à Mahdia ? Environ 800 DT par mois (logement non meublé) : c’est le prix médian demandé dans 44 annonces au 1 janvier 2027. La moitié des annonces est entre 660 et 950 DT par mois. https://immobilier.clicvia.com/mahdia/#questions
+- Quel est le loyer d’un appartement S+2 à Mahdia ? Environ 850 DT par mois (logement non meublé) : c’est le prix médian demandé dans 50 annonces au 1 janvier 2027. La moitié des annonces est entre 700 et 1 000 DT par mois. https://immobilier.clicvia.com/mahdia/#questions
+- Quel est le prix d’un appartement S+1 à Mahdia ? Environ 228 000 DT : c’est le prix médian demandé dans 18 annonces au 1 janvier 2027. La moitié des annonces est entre 186 000 et 293 000 DT. https://immobilier.clicvia.com/mahdia/#questions
+- Quel est le prix d’un appartement S+2 à Mahdia ? Environ 380 000 DT : c’est le prix médian demandé dans 46 annonces au 1 janvier 2027. La moitié des annonces est entre 270 000 et 390 000 DT. https://immobilier.clicvia.com/mahdia/#questions
 
 ## أسئلة متكررة: الكراء والأسعار حسب الولاية
 
-- كم كراء شقة S+1 في تونس؟ حوالي 1 150 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 788 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 950 و1 500 دينار شهريًا. https://immobilier.clicvia.com/ar/tunis/#questions
-- كم كراء شقة S+2 في تونس؟ حوالي 1 500 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 1 337 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 1 100 و2 200 دينار شهريًا. https://immobilier.clicvia.com/ar/tunis/#questions
-- كم سعر شقة S+1 للبيع في تونس؟ حوالي 250 000 دينار: السعر الوسيط المطلوب في 440 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 195 000 و360 000 دينار. https://immobilier.clicvia.com/ar/tunis/#questions
-- كم سعر شقة S+2 للبيع في تونس؟ حوالي 379 000 دينار: السعر الوسيط المطلوب في 923 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 280 000 و550 000 دينار. https://immobilier.clicvia.com/ar/tunis/#questions
-- كم كراء شقة S+1 في نابل؟ حوالي 1 000 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 76 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 700 و1 100 دينار شهريًا. https://immobilier.clicvia.com/ar/nabeul/#questions
-- كم كراء شقة S+2 في نابل؟ حوالي 1 100 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 190 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 850 و1 500 دينار شهريًا. https://immobilier.clicvia.com/ar/nabeul/#questions
-- كم سعر شقة S+1 للبيع في نابل؟ حوالي 280 000 دينار: السعر الوسيط المطلوب في 215 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 220 000 و310 000 دينار. https://immobilier.clicvia.com/ar/nabeul/#questions
-- كم سعر شقة S+2 للبيع في نابل؟ حوالي 350 000 دينار: السعر الوسيط المطلوب في 419 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 230 000 و450 000 دينار. https://immobilier.clicvia.com/ar/nabeul/#questions
-- كم كراء شقة S+1 في أريانة؟ حوالي 1 000 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 508 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 850 و1 200 دينار شهريًا. https://immobilier.clicvia.com/ar/ariana/#questions
-- كم كراء شقة S+2 في أريانة؟ حوالي 1 200 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 605 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 900 و1 450 دينار شهريًا. https://immobilier.clicvia.com/ar/ariana/#questions
-- كم سعر شقة S+1 للبيع في أريانة؟ حوالي 225 000 دينار: السعر الوسيط المطلوب في 294 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 200 000 و265 000 دينار. https://immobilier.clicvia.com/ar/ariana/#questions
-- كم سعر شقة S+2 للبيع في أريانة؟ حوالي 370 000 دينار: السعر الوسيط المطلوب في 570 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 280 000 و430 000 دينار. https://immobilier.clicvia.com/ar/ariana/#questions
-- كم كراء شقة S+1 في سوسة؟ حوالي 900 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 96 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 650 و1 000 دينار شهريًا. https://immobilier.clicvia.com/ar/sousse/#questions
-- كم كراء شقة S+2 في سوسة؟ حوالي 1 100 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 273 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 850 و1 300 دينار شهريًا. https://immobilier.clicvia.com/ar/sousse/#questions
-- كم سعر شقة S+1 للبيع في سوسة؟ حوالي 240 000 دينار: السعر الوسيط المطلوب في 217 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 185 000 و298 000 دينار. https://immobilier.clicvia.com/ar/sousse/#questions
-- كم سعر شقة S+2 للبيع في سوسة؟ حوالي 330 000 دينار: السعر الوسيط المطلوب في 679 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 250 000 و400 000 دينار. https://immobilier.clicvia.com/ar/sousse/#questions
-- كم كراء شقة S+1 في بن عروس؟ حوالي 700 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 87 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 650 و850 دينار شهريًا. https://immobilier.clicvia.com/ar/ben-arous/#questions
-- كم كراء شقة S+2 في بن عروس؟ حوالي 850 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 228 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 700 و1 100 دينار شهريًا. https://immobilier.clicvia.com/ar/ben-arous/#questions
-- كم سعر شقة S+1 للبيع في بن عروس؟ حوالي 179 000 دينار: السعر الوسيط المطلوب في 48 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 155 000 و240 000 دينار. https://immobilier.clicvia.com/ar/ben-arous/#questions
-- كم سعر شقة S+2 للبيع في بن عروس؟ حوالي 205 000 دينار: السعر الوسيط المطلوب في 237 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 145 000 و260 000 دينار. https://immobilier.clicvia.com/ar/ben-arous/#questions
-- كم كراء شقة S+2 في بنزرت؟ حوالي 720 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 23 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 450 و750 دينار شهريًا. https://immobilier.clicvia.com/ar/bizerte/#questions
-- كم سعر شقة S+1 للبيع في بنزرت؟ حوالي 160 000 دينار: السعر الوسيط المطلوب في 6 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 115 000 و175 000 دينار. https://immobilier.clicvia.com/ar/bizerte/#questions
-- كم سعر شقة S+2 للبيع في بنزرت؟ حوالي 180 000 دينار: السعر الوسيط المطلوب في 43 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 150 000 و250 000 دينار. https://immobilier.clicvia.com/ar/bizerte/#questions
-- كم كراء شقة S+1 في صفاقس؟ حوالي 600 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 18 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 500 و750 دينار شهريًا. https://immobilier.clicvia.com/ar/sfax/#questions
-- كم كراء شقة S+2 في صفاقس؟ حوالي 800 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 36 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 650 و1 200 دينار شهريًا. https://immobilier.clicvia.com/ar/sfax/#questions
-- كم سعر شقة S+1 للبيع في صفاقس؟ حوالي 120 000 دينار: السعر الوسيط المطلوب في 7 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 85 000 و220 000 دينار. https://immobilier.clicvia.com/ar/sfax/#questions
-- كم سعر شقة S+2 للبيع في صفاقس؟ حوالي 190 000 دينار: السعر الوسيط المطلوب في 22 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 110 000 و235 000 دينار. https://immobilier.clicvia.com/ar/sfax/#questions
-- كم كراء شقة S+1 في منوبة؟ حوالي 700 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 7 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 650 و750 دينار شهريًا. https://immobilier.clicvia.com/ar/manouba/#questions
-- كم كراء شقة S+2 في منوبة؟ حوالي 800 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 20 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 750 و900 دينار شهريًا. https://immobilier.clicvia.com/ar/manouba/#questions
-- كم سعر شقة S+2 للبيع في منوبة؟ حوالي 189 000 دينار: السعر الوسيط المطلوب في 37 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 140 000 و287 000 دينار. https://immobilier.clicvia.com/ar/manouba/#questions
-- كم كراء شقة S+2 في المنستير؟ حوالي 850 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 23 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 550 و1 000 دينار شهريًا. https://immobilier.clicvia.com/ar/monastir/#questions
-- كم سعر شقة S+2 للبيع في المنستير؟ حوالي 230 000 دينار: السعر الوسيط المطلوب في 41 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 180 000 و335 000 دينار. https://immobilier.clicvia.com/ar/monastir/#questions
-- كم كراء شقة S+1 في المهدية؟ حوالي 800 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 44 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 660 و950 دينار شهريًا. https://immobilier.clicvia.com/ar/mahdia/#questions
-- كم كراء شقة S+2 في المهدية؟ حوالي 850 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 50 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 700 و1 000 دينار شهريًا. https://immobilier.clicvia.com/ar/mahdia/#questions
-- كم سعر شقة S+1 للبيع في المهدية؟ حوالي 228 000 دينار: السعر الوسيط المطلوب في 18 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 186 000 و293 000 دينار. https://immobilier.clicvia.com/ar/mahdia/#questions
-- كم سعر شقة S+2 للبيع في المهدية؟ حوالي 380 000 دينار: السعر الوسيط المطلوب في 46 إعلانًا بتاريخ 31 ديسمبر 2026. نصف الإعلانات بين 270 000 و390 000 دينار. https://immobilier.clicvia.com/ar/mahdia/#questions
+- كم كراء شقة S+1 في تونس؟ حوالي 1 160 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 782 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 950 و1 500 دينار شهريًا. https://immobilier.clicvia.com/ar/tunis/#questions
+- كم كراء شقة S+2 في تونس؟ حوالي 1 500 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 1 324 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 1 100 و2 200 دينار شهريًا. https://immobilier.clicvia.com/ar/tunis/#questions
+- كم سعر شقة S+1 للبيع في تونس؟ حوالي 250 000 دينار: السعر الوسيط المطلوب في 440 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 195 000 و360 000 دينار. https://immobilier.clicvia.com/ar/tunis/#questions
+- كم سعر شقة S+2 للبيع في تونس؟ حوالي 379 000 دينار: السعر الوسيط المطلوب في 923 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 280 000 و550 000 دينار. https://immobilier.clicvia.com/ar/tunis/#questions
+- كم كراء شقة S+1 في نابل؟ حوالي 980 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 74 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 650 و1 100 دينار شهريًا. https://immobilier.clicvia.com/ar/nabeul/#questions
+- كم كراء شقة S+2 في نابل؟ حوالي 1 100 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 188 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 850 و1 500 دينار شهريًا. https://immobilier.clicvia.com/ar/nabeul/#questions
+- كم سعر شقة S+1 للبيع في نابل؟ حوالي 280 000 دينار: السعر الوسيط المطلوب في 215 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 220 000 و310 000 دينار. https://immobilier.clicvia.com/ar/nabeul/#questions
+- كم سعر شقة S+2 للبيع في نابل؟ حوالي 350 000 دينار: السعر الوسيط المطلوب في 418 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 230 000 و450 000 دينار. https://immobilier.clicvia.com/ar/nabeul/#questions
+- كم كراء شقة S+1 في أريانة؟ حوالي 1 000 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 505 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 850 و1 200 دينار شهريًا. https://immobilier.clicvia.com/ar/ariana/#questions
+- كم كراء شقة S+2 في أريانة؟ حوالي 1 200 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 599 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 900 و1 450 دينار شهريًا. https://immobilier.clicvia.com/ar/ariana/#questions
+- كم سعر شقة S+1 للبيع في أريانة؟ حوالي 225 000 دينار: السعر الوسيط المطلوب في 292 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 200 000 و265 000 دينار. https://immobilier.clicvia.com/ar/ariana/#questions
+- كم سعر شقة S+2 للبيع في أريانة؟ حوالي 370 000 دينار: السعر الوسيط المطلوب في 569 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 280 000 و430 000 دينار. https://immobilier.clicvia.com/ar/ariana/#questions
+- كم كراء شقة S+1 في سوسة؟ حوالي 900 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 94 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 650 و1 000 دينار شهريًا. https://immobilier.clicvia.com/ar/sousse/#questions
+- كم كراء شقة S+2 في سوسة؟ حوالي 1 100 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 268 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 850 و1 300 دينار شهريًا. https://immobilier.clicvia.com/ar/sousse/#questions
+- كم سعر شقة S+1 للبيع في سوسة؟ حوالي 240 000 دينار: السعر الوسيط المطلوب في 213 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 186 000 و299 000 دينار. https://immobilier.clicvia.com/ar/sousse/#questions
+- كم سعر شقة S+2 للبيع في سوسة؟ حوالي 330 000 دينار: السعر الوسيط المطلوب في 667 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 250 000 و400 000 دينار. https://immobilier.clicvia.com/ar/sousse/#questions
+- كم كراء شقة S+1 في بن عروس؟ حوالي 700 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 86 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 650 و850 دينار شهريًا. https://immobilier.clicvia.com/ar/ben-arous/#questions
+- كم كراء شقة S+2 في بن عروس؟ حوالي 850 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 227 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 700 و1 100 دينار شهريًا. https://immobilier.clicvia.com/ar/ben-arous/#questions
+- كم سعر شقة S+1 للبيع في بن عروس؟ حوالي 179 000 دينار: السعر الوسيط المطلوب في 48 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 155 000 و240 000 دينار. https://immobilier.clicvia.com/ar/ben-arous/#questions
+- كم سعر شقة S+2 للبيع في بن عروس؟ حوالي 205 000 دينار: السعر الوسيط المطلوب في 236 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 145 000 و260 000 دينار. https://immobilier.clicvia.com/ar/ben-arous/#questions
+- كم كراء شقة S+2 في بنزرت؟ حوالي 720 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 23 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 450 و750 دينار شهريًا. https://immobilier.clicvia.com/ar/bizerte/#questions
+- كم سعر شقة S+1 للبيع في بنزرت؟ حوالي 160 000 دينار: السعر الوسيط المطلوب في 6 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 115 000 و175 000 دينار. https://immobilier.clicvia.com/ar/bizerte/#questions
+- كم سعر شقة S+2 للبيع في بنزرت؟ حوالي 180 000 دينار: السعر الوسيط المطلوب في 43 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 150 000 و250 000 دينار. https://immobilier.clicvia.com/ar/bizerte/#questions
+- كم كراء شقة S+1 في صفاقس؟ حوالي 600 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 18 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 500 و750 دينار شهريًا. https://immobilier.clicvia.com/ar/sfax/#questions
+- كم كراء شقة S+2 في صفاقس؟ حوالي 800 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 35 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 600 و1 150 دينار شهريًا. https://immobilier.clicvia.com/ar/sfax/#questions
+- كم سعر شقة S+1 للبيع في صفاقس؟ حوالي 120 000 دينار: السعر الوسيط المطلوب في 7 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 85 000 و220 000 دينار. https://immobilier.clicvia.com/ar/sfax/#questions
+- كم سعر شقة S+2 للبيع في صفاقس؟ حوالي 190 000 دينار: السعر الوسيط المطلوب في 22 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 110 000 و235 000 دينار. https://immobilier.clicvia.com/ar/sfax/#questions
+- كم كراء شقة S+1 في منوبة؟ حوالي 700 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 7 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 650 و750 دينار شهريًا. https://immobilier.clicvia.com/ar/manouba/#questions
+- كم كراء شقة S+2 في منوبة؟ حوالي 800 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 20 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 750 و900 دينار شهريًا. https://immobilier.clicvia.com/ar/manouba/#questions
+- كم سعر شقة S+2 للبيع في منوبة؟ حوالي 189 000 دينار: السعر الوسيط المطلوب في 37 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 140 000 و287 000 دينار. https://immobilier.clicvia.com/ar/manouba/#questions
+- كم كراء شقة S+2 في المنستير؟ حوالي 750 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 22 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 550 و1 000 دينار شهريًا. https://immobilier.clicvia.com/ar/monastir/#questions
+- كم سعر شقة S+2 للبيع في المنستير؟ حوالي 230 000 دينار: السعر الوسيط المطلوب في 41 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 180 000 و335 000 دينار. https://immobilier.clicvia.com/ar/monastir/#questions
+- كم كراء شقة S+1 في المهدية؟ حوالي 800 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 44 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 660 و950 دينار شهريًا. https://immobilier.clicvia.com/ar/mahdia/#questions
+- كم كراء شقة S+2 في المهدية؟ حوالي 850 دينار شهريًا (مسكن غير مفروش): السعر الوسيط المطلوب في 50 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 700 و1 000 دينار شهريًا. https://immobilier.clicvia.com/ar/mahdia/#questions
+- كم سعر شقة S+1 للبيع في المهدية؟ حوالي 228 000 دينار: السعر الوسيط المطلوب في 18 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 186 000 و293 000 دينار. https://immobilier.clicvia.com/ar/mahdia/#questions
+- كم سعر شقة S+2 للبيع في المهدية؟ حوالي 380 000 دينار: السعر الوسيط المطلوب في 46 إعلانًا بتاريخ 1 جانفي 2027. نصف الإعلانات بين 270 000 و390 000 دينار. https://immobilier.clicvia.com/ar/mahdia/#questions
 
 ## Outils gratuits
 

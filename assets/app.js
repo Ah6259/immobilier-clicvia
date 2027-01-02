@@ -631,6 +631,8 @@
         // le mot en cours de frappe a été trop raccourci par la clé « au son » (« enna » -> « na ») : le texte tapé décide
         var tape = brut(champ.value).trim().split(" ").pop() || "";
         var faible = mots[mots.length - 1].length < 3 && tape.length >= 3;
+        // 02/01/2027 : « enna » proposait Ennadhour (délégation, 1 annonce) avant Ennasr (1 500) : un lieu qui a 8 annonces ou plus passe devant
+        var palier = function (n) { return n >= 8 ? 2 : n > 0 ? 1 : 0; };
         var colle = mots.join("");
         var vu = {}, vOu = valeurs();
         // 19/10/2026 (vérification de 5 210 lieux après « aouina ») : on peut ajouter la ville ou la délégation (« cité erriadh bizerte ») ;
@@ -660,7 +662,7 @@
           .slice(0, 60)
           .map(function (x) { return { x: x, n: compter(x, vOu), debut: x.k.indexOf(" " + mots[0]) === 0, lit: litOk(x), ex: exact(x) }; })
           // nom exact qui a des annonces (Shotrana = Chotrana), puis lieux avec annonces, puis nom exact sans annonce ; délégation avant localité
-          .sort(function (a, b) { return ((b.ex && b.n > 0) - (a.ex && a.n > 0)) || (faible ? (b.lit - a.lit) : 0) || ((b.n > 0) - (a.n > 0)) || (b.ex - a.ex) || (a.x.r - b.x.r) || (b.debut - a.debut) || (b.n - a.n) || a.x.fr.localeCompare(b.x.fr, "fr"); });
+          .sort(function (a, b) { return ((b.ex && b.n > 0) - (a.ex && a.n > 0)) || (faible ? (b.lit - a.lit) : 0) || (palier(b.n) - palier(a.n)) || (b.ex - a.ex) || (a.x.r - b.x.r) || (b.debut - a.debut) || (b.n - a.n) || a.x.fr.localeCompare(b.x.fr, "fr"); });
         var restants = choix.length - 8;
         choix = choix.slice(0, 8);
         if (!choix.length) {

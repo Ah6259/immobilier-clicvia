@@ -119,12 +119,25 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
     var q = location.search.replace(/([?&])lang=(fr|ar)&?/, "$1").replace(/[?&]$/, "");
     return autreAdr + q + location.hash;
   };
+  // 02/01/2027 (défaut vu par le contrôle des liens : français et arabe se renvoyaient SANS FIN, pages /ar/<gouv>/<quartier>/ et lien « Cette page en
+  // arabe ») : le choix est gardé AVANT d'ouvrir l'autre langue, et une page que l'on quitte (« partie ») ne le réécrit plus.
+  var partie = false;
+  ["click", "auxclick"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[hreflang]") : null;
+      if (a && a.host === location.host && /^(fr|ar)$/.test(a.hreflang)) {
+        partie = a.hreflang !== html.lang;
+        try { localStorage.setItem("langue-immobilier", a.hreflang); } catch (x) {}
+      }
+    }, true);
+  });
   if (fixe) {
     var interne = false;
     try { interne = !!document.referrer && new URL(document.referrer).host === location.host && window.top === window.self; } catch (e) {}   // jamais dans un cadre (outils de contrôle)
     var veut = demande || (interne ? langue : fixe);
     if (veut !== fixe && autreAdr) {
       try { localStorage.setItem("langue-immobilier", veut); } catch (e) {}
+      partie = true;
       try { location.replace(window.versAutreLangue()); } catch (e) {}
     }
     langue = fixe;
@@ -338,7 +351,7 @@ window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/immobilier
   }
   function appliquer(l) {
     html.lang = l; html.dir = l === "ar" ? "rtl" : "ltr";
-    try { localStorage.setItem("langue-immobilier", l); } catch (e) {}
+    if (!partie) try { localStorage.setItem("langue-immobilier", l); } catch (e) {}
     cadre(); options(); liensTelegram();
     document.dispatchEvent(new Event("langue"));
   }
